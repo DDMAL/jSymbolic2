@@ -179,6 +179,13 @@ public class VerticalSonorityContainer {
 			sonorities_diatonic_compound[slice] = current_diatonic;
 		}
 
+
+        // System.out.println("====================================");
+        // for (int afj = 0; afj < sonorities_chromatic_compound.length; afj++) {
+        //     System.out.println(Arrays.toString(sonorities_chromatic_compound[afj]));
+        // }
+        // System.out.println("====================================");
+
 		unique_sonorities_chromatic_compound = this.getUniqueSonorities(sonorities_chromatic_compound);
         unique_sonorities_chromatic_simple = this.getUniqueSonorities(sonorities_chromatic_simple);
         unique_sonorities_diatonic_compound = this.getUniqueSonorities(sonorities_diatonic_compound);
@@ -209,12 +216,6 @@ public class VerticalSonorityContainer {
             sonorities_diatonic_simple,
             unique_sonorities_diatonic_simple,
             NUMBER_OF_SIMPLE_DIATONIC_SONORITIES);
-
-		// Normalize histograms
-		sonority_histogram_chromatic_compound = MathAndStatsMethods.normalize(sonority_histogram_chromatic_compound);
-		sonority_histogram_chromatic_simple = MathAndStatsMethods.normalize(sonority_histogram_chromatic_simple);
-		sonority_histogram_diatonic_compound = MathAndStatsMethods.normalize(sonority_histogram_diatonic_compound);
-		sonority_histogram_diatonic_simple = MathAndStatsMethods.normalize(sonority_histogram_diatonic_simple);
         
         // Get array with unique sonorities for each lowest note pitch class
         unique_sonorities_by_lowest_note_chromatic_compound = this.initializeSonoritiesByLowestNote(sonorities_chromatic_compound);
@@ -235,16 +236,6 @@ public class VerticalSonorityContainer {
         sonority_histogram_by_lowest_note_diatonic_simple = this.initializeHistogramByLowestNote(
             sonorities_diatonic_simple,
             unique_sonorities_by_lowest_note_diatonic_simple);
-
-        // Normalize histograms
-		sonority_histogram_by_lowest_note_chromatic_compound =
-        MathAndStatsMethods.normalizeEntirely(sonority_histogram_by_lowest_note_chromatic_compound);
-		sonority_histogram_by_lowest_note_chromatic_simple =
-        MathAndStatsMethods.normalizeEntirely(sonority_histogram_by_lowest_note_chromatic_simple);
-		sonority_histogram_by_lowest_note_diatonic_compound =
-        MathAndStatsMethods.normalizeEntirely(sonority_histogram_by_lowest_note_diatonic_compound);
-		sonority_histogram_by_lowest_note_diatonic_simple =
-        MathAndStatsMethods.normalizeEntirely(sonority_histogram_by_lowest_note_diatonic_simple);
 	}
 
 	/* PUBLIC METHODS **************************************************************************************/
@@ -496,9 +487,9 @@ public class VerticalSonorityContainer {
         int[][] all_sonorities,
         int[][] unique_sonorities,
         int NUMBER_OF_UNIQUE_SONORITIES) {
-
-        double[] histogram = new double[NUMBER_OF_UNIQUE_SONORITIES];
         
+        double[] histogram = new double[NUMBER_OF_UNIQUE_SONORITIES];
+        if (sonority_durations.isEmpty()) return histogram;
         // Go through all unique sonorities
         for (int i = 0; i < NUMBER_OF_UNIQUE_SONORITIES; i++){
             // Go through all sonorities
@@ -511,7 +502,7 @@ public class VerticalSonorityContainer {
                 }
             }
         }
-        return histogram;
+        return MathAndStatsMethods.normalize(histogram);
     }
 
     /**
@@ -565,6 +556,7 @@ public class VerticalSonorityContainer {
         int NUMBER_OF_PITCH_CLASSES = unique_sons_by_lowest_note.length;
 
         double[][] histogram = new double[NUMBER_OF_PITCH_CLASSES][];
+        if (sonority_durations.isEmpty()) return histogram;
         
         // Iterate through lowest note pitch classes
         for (int k = 0; k < NUMBER_OF_PITCH_CLASSES; k++){
@@ -582,7 +574,7 @@ public class VerticalSonorityContainer {
                 }
             }
         }
-        return histogram;
+        return MathAndStatsMethods.normalizeEntirely(histogram);
     }
 
 
