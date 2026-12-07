@@ -528,11 +528,13 @@ Length 12 * 5 = 60. This feature represents a 12x5 matrix that is flattened row-
 
 ### Further ideas
 
-- Triads: add augm and dim?
+- Triads: add augm and dim? -> No, already covered by diatonic & inversions of augm triads are problematic for current logic
 - Tetrads: inversions of dim7 don't make sense, but current logic sort of requires it to be taken into account. Maybe completely separate it out
 - Transitions between sonorities
 - Need to fix note onset slices to make sure that all sonorities are present, not only those where a note is being attacked (this might already be working, but just need to double check and fix if not)
 - Results for triads by lowest note don't correspond to results for triad inversions -> fix
+- Renormalize features for triads/tetrads by lowest note
+- Average duration per sonority type
 
 ## Cadence Features
 

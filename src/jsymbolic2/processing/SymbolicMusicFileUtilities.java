@@ -3,6 +3,7 @@ package jsymbolic2.processing;
 import java.io.File;
 import java.io.IOException;
 import java.io.FileFilter;
+import java.io.FileNotFoundException;
 import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -132,7 +133,7 @@ public class SymbolicMusicFileUtilities
 		else
 		{
 			error_log.add("The specified file, " + file + ", is not a valid MIDI or MEI file.");
-			throw new Exception("The specified file, " + file + ", is not a valid MIDI or MEI file.");
+			throw new FileNotFoundException("The specified file, " + file + ", is not a valid MIDI or MEI file.");
 		}
 		return sequence;
 	}
