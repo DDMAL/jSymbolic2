@@ -61,7 +61,7 @@ import javax.sound.midi.Track;
  *
  * @author radamian and Cory McKay
  */
-public class NoteOnsetAndNoteOffSliceContainer {
+public class NoteSliceContainer {
 	/*
 	 * PUBLIC FIELDS
 	 ****************************************************************************************/
@@ -72,7 +72,23 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * of all the note onset slice data structures returned by the methods of this
 	 * class.
 	 */
-	public final int NUMBER_OF_ONSET_SLICES;
+	public final int NUMBER_OF_NOTE_ON_SLICES;
+
+	/**
+	 * The total number of note onset slices that the piece of music this object was
+	 * given at instantiation was divided into. This value corresponds to the size
+	 * of all the note onset slice data structures returned by the methods of this
+	 * class.
+	 */
+	public final int NUMBER_OF_NOTE_OFF_SLICES;
+
+	/**
+	 * The total number of note onset slices that the piece of music this object was
+	 * given at instantiation was divided into. This value corresponds to the size
+	 * of all the note onset slice data structures returned by the methods of this
+	 * class.
+	 */
+	public final int TOTAL_NUMBER_OF_SLICES;
 
 	/*
 	 * PRIVATE FIELDS
@@ -90,15 +106,15 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * notes starting in it, but also notes being sustained from previous slices.
 	 * Notes from all MIDI tracks and channels are grouped together. This list has
 	 * the same number of slices and the same slice synchronization as
-	 * note_onset_slices_duplicate_pitches_included,
-	 * note_onset_slices_only_new_onsets, note_onset_slices_by_track_and_channel,
-	 * note_onset_slices_by_track_and_channel_only_new_onsets,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only, and
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
+	 * note_on_slices_duplicate_pitches_included,
+	 * note_on_slices_only_new_note_ons, note_on_slices_by_track_and_channel,
+	 * note_on_slices_by_track_and_channel_only_new_note_ons,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only, and
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
 	 */
-	private final LinkedList<LinkedList<Integer>> note_onset_slices;
+	private final LinkedList<LinkedList<Integer>> note_on_slices;
 
 	/**
 	 * The note onset slices for the music passed to this object at instantiation,
@@ -112,14 +128,14 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * includes not only the notes starting in it, but also notes being sustained
 	 * from previous slices. Notes from all MIDI tracks and channels are grouped
 	 * together. This list has the same number of slices and the same slice
-	 * synchronization as note_onset_slices, note_onset_slices_only_new_onsets,
-	 * note_onset_slices_by_track_and_channel,note_onset_slices_by_track_and_channel_only_new_onsets,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only, and
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
+	 * synchronization as note_on_slices, note_on_slices_only_new_note_ons,
+	 * note_on_slices_by_track_and_channel,note_on_slices_by_track_and_channel_only_new_note_ons,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only, and
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
 	 */
-	private final LinkedList<LinkedList<Integer>> note_onset_slices_duplicate_pitches_included;
+	private final LinkedList<LinkedList<Integer>> note_on_slices_duplicate_pitches_included;
 
 	/**
 	 * The note onset slices for the music passed to this object at instantiation,
@@ -133,16 +149,16 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * notes starting in that slice, and does NOT include notes sustained from
 	 * previous slices. Notes from all MIDI tracks and channels are grouped
 	 * together. This list has the same number of slices and the same slice
-	 * synchronization as note_onset_slices,
-	 * note_onset_slices_duplicate_pitches_included,
-	 * note_onset_slices_by_track_and_channel,
-	 * note_onset_slices_by_track_and_channel_only_new_onsets,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only, and
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
+	 * synchronization as note_on_slices,
+	 * note_on_slices_duplicate_pitches_included,
+	 * note_on_slices_by_track_and_channel,
+	 * note_on_slices_by_track_and_channel_only_new_note_ons,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only, and
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
 	 */
-	private final LinkedList<LinkedList<Integer>> note_onset_slices_only_new_onsets;
+	private final LinkedList<LinkedList<Integer>> note_on_slices_only_new_note_ons;
 
 	/**
 	 * The note onset slices for the music passed to this object at instantiation,
@@ -159,16 +175,16 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * a note occurs in any track and channel, a matching (but potentially empty)
 	 * slice will be created for every other track and channel. The list for every
 	 * track and channel has the same number of slices and the same slice
-	 * synchronization as note_onset_slices,
-	 * note_onset_slices_duplicate_pitches_included,
-	 * note_onset_slices_only_new_onsets,
-	 * note_onset_slices_by_track_and_channel_only_new_onsets,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only, and
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
+	 * synchronization as note_on_slices,
+	 * note_on_slices_duplicate_pitches_included,
+	 * note_on_slices_only_new_note_ons,
+	 * note_on_slices_by_track_and_channel_only_new_note_ons,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only, and
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
 	 */
-	private final LinkedList<LinkedList<Integer>>[][] note_onset_slices_by_track_and_channel;
+	private final LinkedList<LinkedList<Integer>>[][] note_on_slices_by_track_and_channel;
 
 	/**
 	 * The note onset slices for the music passed to this object at instantiation,
@@ -185,14 +201,14 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * occurs in any track and channel, a matching (but potentially empty) slice
 	 * will be created for every other track and channel. The list for every track
 	 * and channel has the same number of slices and the same slice synchronization
-	 * as note_onset_slices, note_onset_slices_duplicate_pitches_included,
-	 * note_onset_slices_only_new_onsets, note_onset_slices_by_track_and_channel,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only, and
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
+	 * as note_on_slices, note_on_slices_duplicate_pitches_included,
+	 * note_on_slices_only_new_note_ons, note_on_slices_by_track_and_channel,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only, and
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
 	 */
-	private final LinkedList<LinkedList<Integer>>[][] note_onset_slices_by_track_and_channel_only_new_onsets;
+	private final LinkedList<LinkedList<Integer>>[][] note_on_slices_by_track_and_channel_only_new_note_ons;
 
 	/**
 	 * The note onset slices for the music passed to this object at instantiation,
@@ -215,14 +231,14 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * simultaneous. Only pitched notes are included (which is to say that Channel
 	 * 10 unpitched instrument notes are excluded). The list for every track and
 	 * channel has the same number of slices and the same slice synchronization as
-	 * note_onset_slices, note_onset_slices_duplicate_pitches_included,
-	 * note_onset_slices_only_new_onsets, note_onset_slices_by_track_and_channel,
-	 * note_onset_slices_by_track_and_channel_only_new_onsets,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only, and
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
+	 * note_on_slices, note_on_slices_duplicate_pitches_included,
+	 * note_on_slices_only_new_note_ons, note_on_slices_by_track_and_channel,
+	 * note_on_slices_by_track_and_channel_only_new_note_ons,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only, and
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
 	 */
-	private final LinkedList<LinkedList<Integer>>[][] note_onset_slices_by_track_and_channel_only_melodic_lines;
+	private final LinkedList<LinkedList<Integer>>[][] note_on_slices_by_track_and_channel_only_melodic_lines;
 
 	/**
 	 * The note onset slices for the music passed to this object at instantiation,
@@ -234,21 +250,21 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * presumed to belong to the melody; if multiple notes occur simultaneously in
 	 * the same slice (on the same MIDI track and channel), then all notes but the
 	 * highest note in the track and channel's slice are removed from the list.
-	 * Unlike the note_onset_slices_by_track_and_channel_only_melodic_lines field,
+	 * Unlike the note_on_slices_by_track_and_channel_only_melodic_lines field,
 	 * slices of this type DO include notes belonging to the melody that are held
 	 * from previous slices. Pitches occurring very close to one another
 	 * rhythmically are merged into the same slice, despite not being simultaneous.
 	 * Only pitched notes are included (which is to say that Channel 10 unpitched
 	 * instrument notes are excluded). The list for every track and channel has the
 	 * same number of slices and the same slice synchronization as
-	 * note_onset_slices, note_onset_slices_duplicate_pitches_included,
-	 * note_onset_slices_only_new_onsets, note_onset_slices_by_track_and_channel,
-	 * note_onset_slices_by_track_and_channel_only_new_onsets,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines,
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only, and
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
+	 * note_on_slices, note_on_slices_duplicate_pitches_included,
+	 * note_on_slices_only_new_note_ons, note_on_slices_by_track_and_channel,
+	 * note_on_slices_by_track_and_channel_only_new_note_ons,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines,
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only, and
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
 	 */
-	private final LinkedList<LinkedList<Integer>>[][] note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included;
+	private final LinkedList<LinkedList<Integer>>[][] note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included;
 
 	/**
 	 * The note onset slices for the music passed to this object at instantiation,
@@ -266,16 +282,16 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * into the same slice, despite not being simultaneous. Only pitched notes are
 	 * included (which is to say that Channel 10 unpitched instrument notes are
 	 * excluded). The list for every track and channel has the same number of slices
-	 * and the same slice synchronization as note_onset_slices,
-	 * note_onset_slices_duplicate_pitches_included,
-	 * note_onset_slices_only_new_onsets, note_onset_slices_by_track_and_channel,
-	 * note_onset_slices_by_track_and_channel_only_new_onsets,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
+	 * and the same slice synchronization as note_on_slices,
+	 * note_on_slices_duplicate_pitches_included,
+	 * note_on_slices_only_new_note_ons, note_on_slices_by_track_and_channel,
+	 * note_on_slices_by_track_and_channel_only_new_note_ons,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
 	 * and
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included.
 	 */
-	private final LinkedList<LinkedList<Integer>>[][] note_onset_slices_by_track_and_channel_lowest_pitches_only;
+	private final LinkedList<LinkedList<Integer>>[][] note_on_slices_by_track_and_channel_lowest_pitches_only;
 
 	/**
 	 * The note onset slices for the music passed to this object at instantiation,
@@ -287,27 +303,27 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * lowest note sounding; if multiple notes occur simultaneously in the same
 	 * slice (on the same MIDI track and channel), then all notes but the lowest
 	 * note in the track and channel's slice are removed from the list. Unlike
-	 * note_onset_slices_by_track_and_channel_lowest_pitches_only, lowest notes held
+	 * note_on_slices_by_track_and_channel_lowest_pitches_only, lowest notes held
 	 * from previous slices ARE included in slices. Pitches occurring very close to
 	 * one another rhythmically are merged into the same slice, despite not being
 	 * simultaneous. Only pitched notes are included (which is to say that Channel
 	 * 10 unpitched instrument notes are excluded). The list for every track and
 	 * channel has the same number of slices and the same slice synchronization as
-	 * note_onset_slices, note_onset_slices_duplicate_pitches_included,
-	 * note_onset_slices_only_new_onsets, note_onset_slices_by_track_and_channel,
-	 * note_onset_slices_by_track_and_channel_only_new_onsets,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines,
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
-	 * and note_onset_slices_by_track_and_channel_lowest_pitches_only.
+	 * note_on_slices, note_on_slices_duplicate_pitches_included,
+	 * note_on_slices_only_new_note_ons, note_on_slices_by_track_and_channel,
+	 * note_on_slices_by_track_and_channel_only_new_note_ons,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines,
+	 * note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
+	 * and note_on_slices_by_track_and_channel_lowest_pitches_only.
 	 */
-	private final LinkedList<LinkedList<Integer>>[][] note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included;
+	private final LinkedList<LinkedList<Integer>>[][] note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included;
 
 	/**
 	 * Intended for sonority tracking. Adds "note-off slices" as well as onset
 	 * slices. These note-off slices track when the vertical sonority changes due to
 	 * one (or several) notes ending whilst other continue sounding.
 	 */
-	private final LinkedList<LinkedList<Integer>> note_onset_slices_note_off_slices_included;
+	private final LinkedList<LinkedList<Integer>> all_note_slices;
 
 	/**
 	 * The note onset slices and note off slices for the music passed to this object
@@ -326,11 +342,11 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * and channel. Likewise, if a note ends in any channel whilst a note is held in
 	 * at least one other channel, a slice is created for every track and channel.
 	 * The list for every track and channel has the same number of slices and the
-	 * same slice synchronization as note_onset_slices_note_off_slices_included,
-	 * rhythmic_value_slices_by_track_and_channel_note_offs_included and
+	 * same slice synchronization as all_note_slices,
+	 * all_rhythmic_value_slices_by_track_and_channel and
 	 * smallest_rhythmic_value_by_onset_and_note_off_slice
 	 */
-	private final LinkedList<LinkedList<Integer>>[][] note_onset_slices_by_track_and_channel_note_offs_included;
+	private final LinkedList<LinkedList<Integer>>[][] all_note_slices_by_track_and_channel;
 
 	/**
 	 * The notes belonging to the melodic lines (defined here as the highest pitch
@@ -343,13 +359,13 @@ public class NoteOnsetAndNoteOffSliceContainer {
 
 	/**
 	 * A structure containing the rhythmic values of the notes contained in
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines. Each rhythmic
+	 * note_on_slices_by_track_and_channel_only_melodic_lines. Each rhythmic
 	 * value specifies a tempo-independent note duration: each (quantized) duration
 	 * is expressed as a fraction of a quarter note (e.g. a value of 0.5 corresponds
 	 * to the duration of an eighth note). The supported (rhythmically quantized)
 	 * values are 0.125, 0.25, 0.33333333, 0.5, 0.66666667, 0.75, 1.0, 2.0, 3.0,
 	 * 4.0, 6.0, 8.0, 10.0 and 12.0. Like the
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines field, the rhythmic
+	 * note_on_slices_by_track_and_channel_only_melodic_lines field, the rhythmic
 	 * values are separated out by track (first array index) and by channel (second
 	 * array index). The outer list index specifies the slice (the slices are listed
 	 * in temporal order), and the inner list specifies the rhythmic value of the
@@ -364,12 +380,12 @@ public class NoteOnsetAndNoteOffSliceContainer {
 
 	/**
 	 * A structure containing the rhythmic values of the notes contained in
-	 * note_onset_slices_note_off_slices_included. Each rhythmic value specifies a
+	 * all_note_slices. Each rhythmic value specifies a
 	 * tempo-independent note duration: each (quantized) duration is expressed as a
 	 * fraction of a quarter note (e.g. a value of 0.5 corresponds to the duration
 	 * of an eighth note). The supported (rhythmically quantized) values are 0.125,
 	 * 0.25, 0.33333333, 0.5, 0.66666667, 0.75, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0
-	 * and 12.0. Like the note_onset_slices_by_track_and_channel_only_melodic_lines
+	 * and 12.0. Like the note_on_slices_by_track_and_channel_only_melodic_lines
 	 * field, the rhythmic values are separated out by track (first array index) and
 	 * by channel (second array index). The outer list index specifies the slice
 	 * (the slices are listed in temporal order), and the inner list specifies the
@@ -380,11 +396,11 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * and channel has the same number of slices and the same slice synchronization
 	 * as all varieties of note onset slice.
 	 */
-	private final LinkedList<LinkedList<Double>>[][] rhythmic_value_slices_by_track_and_channel_note_offs_included;
+	private final LinkedList<LinkedList<Double>>[][] all_rhythmic_value_slices_by_track_and_channel;
 
 	/**
 	 * A structure containing the smallest rhythmic value of each onset slice in
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines. Each rhythmic
+	 * note_on_slices_by_track_and_channel_only_melodic_lines. Each rhythmic
 	 * value specifies a tempo-independent note duration: each (quantized) duration
 	 * is expressed as a fraction of a quarter note (e.g. a value of 0.5 corresponds
 	 * to the duration of an eighth note). The supported (rhythmically quantized)
@@ -398,13 +414,19 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * and channel has the same number of slices and the same slice synchronization
 	 * as all varieties of note onset slice.
 	 */
-	private final LinkedList<Double> smallest_rhythmic_value_by_onset_and_note_off_slice;
+	private final LinkedList<Double> smallest_rhythmic_value_by_note_slice;
 
 	/**
 	 * A map that takes the midi tick and returns the notes that have their onsets
 	 * on that tick
 	 */
-	private final Map<Integer, List<NoteInfo>> note_tick_map;
+	private final Map<Integer, List<NoteInfo>> note_on_tick_map;
+
+	/**
+	 * A map that takes the midi tick and returns the notes that have their note off
+	 * on that tick
+	 */
+	private final Map<Integer, List<NoteInfo>> note_off_tick_map;
 
 	/**
 	 * The number of tracks in the midi sequence
@@ -486,7 +508,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *                                    remove_notes_held_too_long is true.
 	 *                                    Ignored if it is false.
 	 */
-	public NoteOnsetAndNoteOffSliceContainer(Sequence midi_sequence,
+	public NoteSliceContainer(Sequence midi_sequence,
 			Track[] tracks_from_sequence,
 			CollectedNoteInfo all_notes_from_sequence,
 			double note_simultaneity_threshold,
@@ -497,7 +519,8 @@ public class NoteOnsetAndNoteOffSliceContainer {
 		// slices
 		number_of_midi_tracks = tracks_from_sequence.length;
 		midi_resolution = midi_sequence.getResolution();
-		note_tick_map = all_notes_from_sequence.getStartTickNoteMap();
+		note_on_tick_map = all_notes_from_sequence.getStartTickNoteMap();
+		note_off_tick_map = all_notes_from_sequence.getEndTickNoteMap();
 
 		// The number of ticks defining the rhythmic region before and/or after the
 		// start of a new slice, in which notes will be merged into that slice (to
@@ -516,21 +539,21 @@ public class NoteOnsetAndNoteOffSliceContainer {
 		lower_bound_ticks_per_note_value = constructRhythmicLowerBounds();
 
 		// Initialize all onset_slice and note_off_slice lists
-		note_onset_slices = new LinkedList<>();
-		note_onset_slices_duplicate_pitches_included = new LinkedList<>();
-		note_onset_slices_only_new_onsets = new LinkedList<>();
-		note_onset_slices_note_off_slices_included = new LinkedList<>();
-		note_onset_slices_by_track_and_channel = initializeTnCLinkedList();
-		note_onset_slices_by_track_and_channel_only_new_onsets = initializeTnCLinkedList();
-		note_onset_slices_by_track_and_channel_only_melodic_lines = initializeTnCLinkedList();
-		note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included = initializeTnCLinkedList();
-		note_onset_slices_by_track_and_channel_lowest_pitches_only = initializeTnCLinkedList();
-		note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included = initializeTnCLinkedList();
-		note_onset_slices_by_track_and_channel_note_offs_included = initializeTnCLinkedList();
+		note_on_slices = new LinkedList<>();
+		note_on_slices_duplicate_pitches_included = new LinkedList<>();
+		note_on_slices_only_new_note_ons = new LinkedList<>();
+		all_note_slices = new LinkedList<>();
+		note_on_slices_by_track_and_channel = initializeTnCLinkedList();
+		note_on_slices_by_track_and_channel_only_new_note_ons = initializeTnCLinkedList();
+		note_on_slices_by_track_and_channel_only_melodic_lines = initializeTnCLinkedList();
+		note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included = initializeTnCLinkedList();
+		note_on_slices_by_track_and_channel_lowest_pitches_only = initializeTnCLinkedList();
+		note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included = initializeTnCLinkedList();
+		all_note_slices_by_track_and_channel = initializeTnCLinkedList();
 		rhythmic_value_slices_by_track_and_channel_only_melodic_lines = initializeTnCLinkedList();
-		rhythmic_value_slices_by_track_and_channel_note_offs_included = initializeTnCLinkedList();
+		all_rhythmic_value_slices_by_track_and_channel = initializeTnCLinkedList();
 		melodic_notes_by_track_and_channel = initializeTnCLinkedList();
-		smallest_rhythmic_value_by_onset_and_note_off_slice = new LinkedList<>();
+		smallest_rhythmic_value_by_note_slice = new LinkedList<>();
 
 		// A working list of notes sounding on a given MIDI tick, including both notes
 		// starting on this tick and notes still sounding from earlier ticks. Numbers
@@ -546,45 +569,51 @@ public class NoteOnsetAndNoteOffSliceContainer {
 		NoteInfo[][] all_notes = initializeNoteInfoArray();
 
 		// Index of note onset slice currently being built
-		int onset_slice_id = 0;
+		int note_on_slice_id = 0;
 		int all_slice_id = 0;
 
 		// Iterate through the piece tick-by-tick
 		for (int tick = 0; tick < midi_sequence.getTickLength(); tick++) {
-			List<NoteInfo> notes_starting_on_tick = note_tick_map.get(tick);
+			List<NoteInfo> notes_starting_on_tick = note_on_tick_map.get(tick);
+			List<NoteInfo> notes_ending_on_tick = note_off_tick_map.get(tick);
 
-			// Check if current tick is an onset slice by whether it has pitched notes
-			// starting on it
-			boolean is_note_onset_slice = isOnsetSlice(notes_starting_on_tick);
+			// Initialize as false
+			boolean is_note_on_slice = false; 
 			boolean is_note_off_slice = false;
 
-			// Note off logic is very inefficient: refactor later to be similar to note tick
-			// map
-			if (!is_note_onset_slice)
-				is_note_off_slice = isNoteOffSlice(tick, all_notes_from_sequence);
+			// Check if current tick requires an onset or note off slice to be created
+			if (isNoteOnSlice(notes_starting_on_tick))
+				is_note_on_slice = true;
+			else if (isNoteOffSlice(notes_ending_on_tick))
+				is_note_off_slice = true;
 
 			// Add onset slice or note off slice to expected variables
-			if (is_note_onset_slice || is_note_off_slice) {
+			if (is_note_on_slice || is_note_off_slice) {
 				// Create new onset slices
-				LinkedList<Integer> onset_slice = new LinkedList<>();
-				LinkedList<Integer> onset_slice_duplicate_pitches_included = new LinkedList<>();
-				LinkedList<Integer> onset_slice_only_new_onsets = new LinkedList<>();
+				LinkedList<Integer> note_slice = new LinkedList<>();
+				LinkedList<Integer> note_slice_duplicate_pitches_included = new LinkedList<>();
+				LinkedList<Integer> note_slice_only_new_note_ons = new LinkedList<>();
 
 				// Adds new empty linked lists to all track and channel onset slice lists. If
 				// the current slice is an onset slice, it does so to all of them, if it is a
 				// note off slice, it only adds lists to the specific note off included lists
-				if (is_note_onset_slice)
-					extendOnsetSliceTnCs();
+				if (is_note_on_slice)
+					// extend all note slice collections that contain note slice information
+					// for note on slices by track and channel
+					extendNoteOnSliceTnCs();
 				else
+					// extend all note slice collections that contain note slice information
+					// for note off slices by track and channel
 					extendNoteOffSliceTnCs();
 
-				// Gather all notes that need to be added to onset slice lists. Separates out
-				// those that only track new onsets
-				List<NoteInfo> to_add = new ArrayList<>();
-				List<NoteInfo> to_add_only_new_onsets = new ArrayList<>();
+				// Gather all notes that need to be added note slice lists. Separates lists
+				// for note on and note off slices, as well as for exlusively new note ons
+				List<NoteInfo> to_add_note_on = new ArrayList<>();
+				List<NoteInfo> to_add_note_off = new ArrayList<>();
+				List<NoteInfo> to_add_new_note_ons = new ArrayList<>();
 
 				// Remove notes no longer sounding from notes_sounding, and add notes still
-				// sounding to onset_slice and note_onset_slices_by_track_and_channel. Update
+				// sounding to onset_slice and note_on_slices_by_track_and_channel. Update
 				// melodic_notes.
 				if (!(notes_sounding.isEmpty())) {
 					// Notes to remove from notes_sounding
@@ -601,17 +630,16 @@ public class NoteOnsetAndNoteOffSliceContainer {
 
 					// Go through all the remaining notes and add them to "to_add"
 					for (NoteInfo note_sounding : notes_sounding) {
-						to_add.add(note_sounding);
+						to_add_note_on.add(note_sounding);
 					}
 				}
 
-				// Add notes starting on the current tick to the onset slice fields (except
-				// note_onset_slices_by_track_and_channel_only_melodic_lines)
-				if (is_note_onset_slice) { // if is_note_off_slice: no notes starting on this tick by definition
+				// Add notes starting on the current tick to to_add lists
+				if (is_note_on_slice) {
 					for (NoteInfo note : notes_starting_on_tick)
 						if (note.getChannel() != 10 - 1) { // Exclude Channel 10 (percussion)
-							to_add.add(note);
-							to_add_only_new_onsets.add(note);
+							to_add_note_on.add(note);
+							to_add_new_note_ons.add(note);
 						}
 				}
 
@@ -620,27 +648,27 @@ public class NoteOnsetAndNoteOffSliceContainer {
 
 				// Perform a look-ahead just past the onset of this new slice, and add pitches
 				// to the slice if they fall within the lookahead_ticks margin. (Do not add
-				// notes to note_onset_slices_by_track_and_channel_only_melodic_lines yet,
+				// notes to note_on_slices_by_track_and_channel_only_melodic_lines yet,
 				// however).
 				if (use_free_lookahead_only) {
 					for (int i = tick + 1; i < original_tick + lookahead_or_lookbehind_ticks; i++) {
 						// All notes starting on tick i
-						List<NoteInfo> notes_starting_on_this_tick = note_tick_map.get(i);
+						List<NoteInfo> notes_starting_on_this_tick = note_on_tick_map.get(i);
 
 						// If there is at least one note starting on tick i
-						if (notes_starting_on_this_tick != null) {// TO DO: add logic to merge note off slices If
-																	// lookahead finds note on for a note off slice: the
-																	// slice is now no longer a note off slice, but an
-																	// onset slice
+						if (notes_starting_on_this_tick != null) {
+
+							// If lookahead finds note on for a note off slice: the slice is now no longer a
+							// note off slice, but an onset slice
 							if (is_note_off_slice) {
 								is_note_off_slice = false;
-								is_note_onset_slice = true;
+								is_note_on_slice = true;
 							}
 							// Add all notes starting on this tick to the slice
 							for (NoteInfo note : notes_starting_on_this_tick)
 								if (note.getChannel() != 10 - 1) {// Exclude Channel 10 (percussion)
-									to_add.add(note);
-									to_add_only_new_onsets.add(note);
+									to_add_note_on.add(note);
+									to_add_new_note_ons.add(note);
 								}
 
 							// Jump to the start tick of the nearby note to avoid duplication upon next
@@ -653,7 +681,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 				// Perform lookahead and lookbehind from the next tick quantized to the division
 				// specified by the note_simultaneity_threshold, and add pitches to slices as
 				// encountered (except to
-				// note_onset_slices_by_track_and_channel_only_melodic_lines).
+				// note_on_slices_by_track_and_channel_only_melodic_lines).
 				else {
 					// The closest tick following the initialization tick of this note onset slice,
 					// which can only occur on a quantized, idealized sub-beat (as defined by the
@@ -668,7 +696,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 					for (int i = idealized_subbeat_tick - lookahead_or_lookbehind_ticks; i < idealized_subbeat_tick
 							+ lookahead_or_lookbehind_ticks; i++) {
 						// All notes starting on tick i
-						List<NoteInfo> notes_starting_on_this_tick = note_tick_map.get(i);
+						List<NoteInfo> notes_starting_on_this_tick = note_on_tick_map.get(i);
 
 						// If there is at least one note starting on tick i
 						if (notes_starting_on_this_tick != null) { // TO DO: add logic for merging note off slices If
@@ -677,14 +705,14 @@ public class NoteOnsetAndNoteOffSliceContainer {
 																	// slice
 							if (is_note_off_slice) {
 								is_note_off_slice = false;
-								is_note_onset_slice = true;
+								is_note_on_slice = true;
 							}
 							// Add all notes starting on this tick to the slice
 							for (NoteInfo note : notes_starting_on_this_tick)
 								if (note.getChannel() != 10 - 1) { // Exclude Channel 10 (percussion)
 									if (i != original_tick) {
-										to_add.add(note);
-										to_add_only_new_onsets.add(note);
+										to_add_note_on.add(note);
+										to_add_new_note_ons.add(note);
 									}
 								}
 
@@ -695,25 +723,29 @@ public class NoteOnsetAndNoteOffSliceContainer {
 						}
 					}
 				}
-
-				// PROBABLY NEEDS TO BE MOVED INSIDE "if(is onset slice)"
-				for (NoteInfo note : to_add) {
+				if (is_note_off_slice)
+					for (NoteInfo note : notes_sounding)
+						if (note.getChannel() != 10 - 1)
+							to_add_note_off.add(note);
+				
+				// Add all the notes in "to_add" to their expected lists
+				for (NoteInfo note : to_add_note_on) {
 					int pitch = note.getPitch();
 					int track = note.getTrack();
 					int channel = note.getChannel();
 
 					// Always add
-					onset_slice_duplicate_pitches_included.add(pitch);
+					note_slice_duplicate_pitches_included.add(pitch);
 
 					// Add only if not duplicate
-					addNonDuplicate(onset_slice, pitch);
+					addNonDuplicate(note_slice, pitch);
 					addNonDuplicate(notes_sounding, note);
 					addNonDuplicate(
-							note_onset_slices_by_track_and_channel[track][channel].get(onset_slice_id),
+							note_on_slices_by_track_and_channel[track][channel].get(note_on_slice_id),
 							pitch);
 					addNonDuplicate(
-							note_onset_slices_by_track_and_channel_note_offs_included[track][channel]
-									.get(onset_slice_id),
+							all_note_slices_by_track_and_channel[track][channel]
+									.get(note_on_slice_id),
 							pitch);
 
 					// Replace notes in note info arrays if they were removed or if the replacement
@@ -730,43 +762,53 @@ public class NoteOnsetAndNoteOffSliceContainer {
 							new NoteInfo[][][] { melodic_notes, lowest_notes, all_notes },
 							new Integer[] { 2, 1, 0 });
 				}
-				for (NoteInfo note : to_add_only_new_onsets) {
+
+				// Add all notes in to_add_new_note ons to lists that only track new note ons
+				for (NoteInfo note : to_add_new_note_ons) {
 					int pitch = note.getPitch();
 					int track = note.getTrack();
 					int channel = note.getChannel();
 
 					// Add only if not duplicate
-					addNonDuplicate(onset_slice_only_new_onsets, pitch);
+					addNonDuplicate(note_slice_only_new_note_ons, pitch);
 					addNonDuplicate(
-							note_onset_slices_by_track_and_channel_only_new_onsets[track][channel].get(onset_slice_id),
+							note_on_slices_by_track_and_channel_only_new_note_ons[track][channel].get(note_on_slice_id),
 							pitch);
 				}
 
-				// Add melody pitches to
-				// note_onset_slices_by_track_and_channel_only_melodic_lines and
-				// note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
-				// and the corresponding NoteInfo objects to melodic_notes_by_track_and_channel.
-				// Add the lowest pitches to
-				// note_onset_slices_by_track_and_channel_lowest_pitches_only and
-				// note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included
-				if (is_note_onset_slice) {
+				// Add notes in note off slice to expected lists
+				if (is_note_off_slice) {
+					for (NoteInfo note : to_add_note_off) {
+						int pitch = note.getPitch();
+						int track = note.getTrack();
+						int channel = note.getChannel();
+
+						// Add only if not duplicate
+						addNonDuplicate(note_slice, pitch);
+						addNonDuplicate(all_note_slices_by_track_and_channel[track][channel].get(note_on_slice_id),
+								pitch);
+					}
+				}
+
+				// Add notes to melodic lines, lowest pitches and "all notes" lists
+				// This logic should be integrated into the to_add section
+				if (is_note_on_slice) {
 					for (int n_track = 0; n_track < number_of_midi_tracks; n_track++)
 						for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++) {
 							NoteInfo melody_note = melodic_notes[n_track][chan];
 							if (melody_note != null) {
-								note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included[n_track][chan]
-										.get(onset_slice_id).add(melody_note.getPitch());
+								note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included[n_track][chan]
+										.get(note_on_slice_id).add(melody_note.getPitch());
 
 								// Check if the onset of the note belonging to the melody is between the start
 								// and end of this particular slice (i.e. exclude notes held from previous
 								// slices)
 								if (melody_note.getStartTick() >= original_tick && melody_note.getStartTick() <= tick) {
-									note_onset_slices_by_track_and_channel_only_melodic_lines[n_track][chan]
-											.get(onset_slice_id).add(melody_note.getPitch());
+									note_on_slices_by_track_and_channel_only_melodic_lines[n_track][chan]
+											.get(note_on_slice_id).add(melody_note.getPitch());
 									melodic_notes_by_track_and_channel[n_track][chan].add(melody_note);
 
-									// The duration in ticks of this melodic note + 1 needed: note that last for all
-									// of tick 1 and tick 2 is not 2 - 1 = 1 tick long, but 2 ticks long
+									// The duration in ticks of this melodic note
 									int duration_in_ticks = melody_note.getEndTick() - melody_note.getStartTick() + 1;
 
 									// Add the fraction of a quarter note corresponding to the quantized rhythmic
@@ -775,20 +817,21 @@ public class NoteOnsetAndNoteOffSliceContainer {
 									double quant_rval = quantizeRhythmicValues(duration_in_ticks);
 									if (quant_rval != 0.0)
 										rhythmic_value_slices_by_track_and_channel_only_melodic_lines[n_track][chan]
-												.get(onset_slice_id).add(quant_rval);
+												.get(note_on_slice_id).add(quant_rval);
 								}
 							}
 
 							NoteInfo lowest_note = lowest_notes[n_track][chan];
 							if (lowest_note != null) {
-								note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included[n_track][chan]
-										.get(onset_slice_id).add(lowest_note.getPitch());
+								note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included[n_track][chan]
+										.get(note_on_slice_id).add(lowest_note.getPitch());
 
 								if (lowest_note.getStartTick() >= original_tick && lowest_note.getStartTick() <= tick)
-									note_onset_slices_by_track_and_channel_lowest_pitches_only[n_track][chan]
-											.get(onset_slice_id).add(lowest_note.getPitch());
+									note_on_slices_by_track_and_channel_lowest_pitches_only[n_track][chan]
+											.get(note_on_slice_id).add(lowest_note.getPitch());
 							}
 
+							// WRONG: all_note should be a list
 							NoteInfo all_note = all_notes[n_track][chan];
 							if (all_note != null) {
 								// Check if the onset of the note is between the start and end of this
@@ -803,72 +846,50 @@ public class NoteOnsetAndNoteOffSliceContainer {
 									// rhythmic_value_slices_by_track_and_channel_only_melodic_lines
 									double quant_rval = quantizeRhythmicValues(duration_in_ticks);
 									if (quant_rval != 0.0)
-										rhythmic_value_slices_by_track_and_channel_note_offs_included[n_track][chan]
-												.get(onset_slice_id).add(quant_rval);
+										all_rhythmic_value_slices_by_track_and_channel[n_track][chan]
+												.get(note_on_slice_id).add(quant_rval);
 								}
 							}
 
 						}
 				} else {
-					for (int n_track = 0; n_track < number_of_midi_tracks; n_track++)
-						for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++) {
-							for (int curr_note_id = 0; curr_note_id < note_onset_slices_by_track_and_channel_note_offs_included[n_track][chan]
-									.get(all_slice_id).size(); curr_note_id++) {
-								break;
-								// NoteInfo current_note = ; // impossible with current logic
-
-							}
-
-						}
+					// logic for note off slice
 				}
 				// Get smallest rhythmic value on each onset
-				for (int n_onset = 0; n_onset < note_onset_slices.size(); n_onset++) {
-					double smallest_rhythmic_value = 12.0;
-					for (int n_track = 0; n_track < rhythmic_value_slices_by_track_and_channel_note_offs_included.length; n_track++) {
-						for (int n_chan = 0; n_chan < rhythmic_value_slices_by_track_and_channel_note_offs_included[n_track].length; n_chan++) {
-							LinkedList<Double> current_onset = rhythmic_value_slices_by_track_and_channel_note_offs_included[n_track][n_chan]
-									.get(n_onset);
-							if (current_onset.size() > 0) {
-								if (current_onset.get(0) < smallest_rhythmic_value) {
-									smallest_rhythmic_value = rhythmic_value_slices_by_track_and_channel_note_offs_included[n_track][n_chan]
-											.get(n_onset).get(0);
-								}
-							}
-						}
-					}
-					smallest_rhythmic_value_by_onset_and_note_off_slice.add(smallest_rhythmic_value);
+				for (int n_onset = 0; n_onset < note_on_slices.size(); n_onset++) {
+					double smallest_rhythmic_value = getSmallesRhythmicValue(
+						all_rhythmic_value_slices_by_track_and_channel,
+						n_onset);
+					smallest_rhythmic_value_by_note_slice.add(smallest_rhythmic_value);
 				}
 
-				// Sort pitches in each slices to be in order of increasing pitch
-				onset_slice.sort((s1, s2) -> s1.compareTo(s2));
-				onset_slice_duplicate_pitches_included.sort((s1, s2) -> s1.compareTo(s2));
-				onset_slice_only_new_onsets.sort((s1, s2) -> s1.compareTo(s2));
-				for (int n_track = 0; n_track < number_of_midi_tracks; n_track++)
-					for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++) {
-						note_onset_slices_by_track_and_channel[n_track][chan].get(onset_slice_id)
-								.sort((s1, s2) -> s1.compareTo(s2));
-						note_onset_slices_by_track_and_channel_only_new_onsets[n_track][chan].get(onset_slice_id)
-								.sort((s1, s2) -> s1.compareTo(s2));
-					}
+				// Sort pitches in each slice to be in order of increasing pitch
+				sortSlice(note_slice);
+				sortSlice(note_slice_duplicate_pitches_included);
+				sortSlice(note_slice_only_new_note_ons);
+				sortSlicesTnC(note_on_slices_by_track_and_channel, note_on_slice_id);
+				sortSlicesTnC(note_on_slices_by_track_and_channel_only_new_note_ons, note_on_slice_id);
+				sortSlicesTnC(all_note_slices_by_track_and_channel, all_slice_id);
 
 				// Add onset slices not by track and channel to their respective fields
-				if (is_note_onset_slice) {
-					note_onset_slices.add(onset_slice);
-					note_onset_slices_duplicate_pitches_included.add(onset_slice_duplicate_pitches_included);
-					note_onset_slices_only_new_onsets.add(onset_slice_only_new_onsets);
-					note_onset_slices_note_off_slices_included.add(onset_slice);
-					onset_slice_id++;
+				if (is_note_on_slice) {
+					note_on_slices.add(note_slice);
+					note_on_slices_duplicate_pitches_included.add(note_slice_duplicate_pitches_included);
+					note_on_slices_only_new_note_ons.add(note_slice_only_new_note_ons);
+					all_note_slices.add(note_slice);
+					note_on_slice_id++;
 					all_slice_id++;
-				} else {
-					note_onset_slices_note_off_slices_included.add(onset_slice);
+				} else { // is_note_off_slice
+					all_note_slices.add(note_slice);
 					all_slice_id++;
 				}
 			}
 		}
 
-		// Set the NUMBER_OF_ONSET_SLICES field equal to the number of slices created
-		// for the music as a whole
-		NUMBER_OF_ONSET_SLICES = note_onset_slices.size();
+		// Set the NUMBER_OF_ONSET_SLICES, TOTAL_NUMBER_OF_SLICES and NUMBER_OF_NOTE_OFF_SLICES fields
+		NUMBER_OF_NOTE_ON_SLICES = note_on_slices.size();
+		TOTAL_NUMBER_OF_SLICES = all_note_slices.size();
+		NUMBER_OF_NOTE_OFF_SLICES = TOTAL_NUMBER_OF_SLICES - NUMBER_OF_NOTE_ON_SLICES;
 	}
 
 	/*
@@ -959,7 +980,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 * @param notes_starting_on_tick
 	 * @return
 	 */
-	private boolean isOnsetSlice(List<NoteInfo> notes_starting_on_tick) {
+	private boolean isNoteOnSlice(List<NoteInfo> notes_starting_on_tick) {
 		if (notes_starting_on_tick != null) {
 			// Check that there is at least one pitched note for which an onset slice should
 			// be created.
@@ -975,42 +996,17 @@ public class NoteOnsetAndNoteOffSliceContainer {
 		return false;
 	}
 
-	private boolean isNoteOffSlice(
-			int tick,
-			CollectedNoteInfo all_notes) {
-		List<NoteInfo> current_sounding_notes = new ArrayList<>();
-		List<NoteInfo> previous_sounding_notes = new ArrayList<>();
-		for (int n_track = 0; n_track < number_of_midi_tracks; n_track++) {
-			for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++) {
-				current_sounding_notes.addAll(all_notes.getNotesSoundingAtTickOnTrackAndChannel(
-						tick, n_track, chan));
-				previous_sounding_notes.addAll(all_notes.getNotesSoundingAtTickOnTrackAndChannel(
-						tick - 1, n_track, chan));
-			}
-		}
-		boolean note_off_occured = false;
-		for (int n_track = 0; n_track < number_of_midi_tracks; n_track++) {
-			for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++) {
-				if (!previous_sounding_notes.equals(current_sounding_notes)) {
-					note_off_occured = true;
-					break;
-				}
-			}
-			if (note_off_occured)
-				break;
-		}
-		if (note_off_occured) {
-			LinkedList<Integer> note_off_slice = new LinkedList<>();
-			for (int n_track = 0; n_track < number_of_midi_tracks; n_track++) {
-				for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++) {
-					if (current_sounding_notes.size() != 0) {
-						for (NoteInfo current_note : current_sounding_notes) {
-							note_off_slice.add(current_note.getPitch());
-						}
-					}
-				}
-			}
-			if (note_off_slice.size() != 0)
+	private boolean isNoteOffSlice(List<NoteInfo> notes_ending_on_tick) {
+		if (notes_ending_on_tick != null) {
+			// Check that there is at least one pitched note for which a note off slice should
+			// be created.
+			boolean pitched_note_on_tick = false;
+			for (NoteInfo note : notes_ending_on_tick)
+				if (note.getChannel() != 10 - 1)
+					pitched_note_on_tick = true;
+
+			// Populate the slice if there is a pitched note starting on this tick
+			if (pitched_note_on_tick)
 				return true;
 		}
 		return false;
@@ -1032,28 +1028,29 @@ public class NoteOnsetAndNoteOffSliceContainer {
 		return ninf_array;
 	}
 
-	private void extendOnsetSliceTnCs() {
+	// Next to functions are inconsistent with other logic
+	private void extendNoteOnSliceTnCs() {
 		for (int n_track = 0; n_track < number_of_midi_tracks; n_track++)
 			for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++) {
-				note_onset_slices_by_track_and_channel[n_track][chan].add(new LinkedList<>());
-				note_onset_slices_by_track_and_channel_only_new_onsets[n_track][chan].add(new LinkedList<>());
-				note_onset_slices_by_track_and_channel_only_melodic_lines[n_track][chan].add(new LinkedList<>());
-				note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included[n_track][chan]
+				note_on_slices_by_track_and_channel[n_track][chan].add(new LinkedList<>());
+				note_on_slices_by_track_and_channel_only_new_note_ons[n_track][chan].add(new LinkedList<>());
+				note_on_slices_by_track_and_channel_only_melodic_lines[n_track][chan].add(new LinkedList<>());
+				note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included[n_track][chan]
 						.add(new LinkedList<>());
-				note_onset_slices_by_track_and_channel_lowest_pitches_only[n_track][chan].add(new LinkedList<>());
-				note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included[n_track][chan]
+				note_on_slices_by_track_and_channel_lowest_pitches_only[n_track][chan].add(new LinkedList<>());
+				note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included[n_track][chan]
 						.add(new LinkedList<>());
-				note_onset_slices_by_track_and_channel_note_offs_included[n_track][chan].add(new LinkedList<>());
+				all_note_slices_by_track_and_channel[n_track][chan].add(new LinkedList<>());
 				rhythmic_value_slices_by_track_and_channel_only_melodic_lines[n_track][chan].add(new LinkedList<>());
-				rhythmic_value_slices_by_track_and_channel_note_offs_included[n_track][chan].add(new LinkedList<>());
+				all_rhythmic_value_slices_by_track_and_channel[n_track][chan].add(new LinkedList<>());
 			}
 	}
 
 	private void extendNoteOffSliceTnCs() {
 		for (int n_track = 0; n_track < number_of_midi_tracks; n_track++)
 			for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++) {
-				note_onset_slices_by_track_and_channel_note_offs_included[n_track][chan].add(new LinkedList<>());
-				rhythmic_value_slices_by_track_and_channel_note_offs_included[n_track][chan].add(new LinkedList<>());
+				all_note_slices_by_track_and_channel[n_track][chan].add(new LinkedList<>());
+				all_rhythmic_value_slices_by_track_and_channel[n_track][chan].add(new LinkedList<>());
 			}
 	}
 
@@ -1132,7 +1129,33 @@ public class NoteOnsetAndNoteOffSliceContainer {
 							+ replacement_criteria[i] + ".");
 			}
 		}
+	}
 
+	private void sortSlice(LinkedList<Integer> slice) {
+		slice.sort((s1, s2) -> s1.compareTo(s2));	
+	}
+
+	private void sortSlicesTnC(LinkedList<LinkedList<Integer>>[][] tnc_slices, int slice_id) {
+		for (int n_track = 0; n_track < number_of_midi_tracks; n_track++)
+			for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++)
+				sortSlice(tnc_slices[n_track][chan].get(slice_id));
+	}
+
+	private double getSmallesRhythmicValue(
+		LinkedList<LinkedList<Double>>[][] rhythmic_values_by_TnC,
+		int n_slice) {
+			// Initialize smallest rhythmic value to largest possible value
+			double smallest_rhythmic_value = 12.0;
+
+			// Iterate through list of rhythmic values in the current slice to find the smallest
+			for (LinkedList<LinkedList<Double>>[] vals_in_track: rhythmic_values_by_TnC)
+				for (LinkedList<LinkedList<Double>> vals_in_channel: vals_in_track) {
+					LinkedList<Double> vals_in_slice = vals_in_channel.get(n_slice);
+					for (double current_val: vals_in_slice)
+						if (current_val < smallest_rhythmic_value)
+							smallest_rhythmic_value = current_val;
+				}
+			return smallest_rhythmic_value;
 	}
 
 	/*
@@ -1158,7 +1181,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         parsed by this object at instantiation.
 	 */
 	public LinkedList<LinkedList<Integer>> getNoteOnsetSlices() {
-		return note_onset_slices;
+		return note_on_slices;
 	}
 
 	/**
@@ -1180,7 +1203,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         parsed by this object at instantiation.
 	 */
 	public LinkedList<LinkedList<Integer>> getNoteOnsetSlicesDuplicatePitchesIncluded() {
-		return note_onset_slices_duplicate_pitches_included;
+		return note_on_slices_duplicate_pitches_included;
 	}
 
 	/**
@@ -1202,7 +1225,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         parsed by this object at instantiation.
 	 */
 	public LinkedList<LinkedList<Integer>> getNoteOnsetSlicesOnlyNewOnsets() {
-		return note_onset_slices_only_new_onsets;
+		return note_on_slices_only_new_note_ons;
 	}
 
 	/**
@@ -1227,7 +1250,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         parsed by this object at instantiation.
 	 */
 	public LinkedList<LinkedList<Integer>>[][] getNoteOnsetSlicesByTrackAndChannel() {
-		return note_onset_slices_by_track_and_channel;
+		return note_on_slices_by_track_and_channel;
 	}
 
 	/**
@@ -1251,7 +1274,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         parsed by this object at instantiation.
 	 */
 	public LinkedList<LinkedList<Integer>>[][] getNoteOnsetSlicesByTrackAndChannelOnlyNewOnsets() {
-		return note_onset_slices_by_track_and_channel_only_new_onsets;
+		return note_on_slices_by_track_and_channel_only_new_note_ons;
 	}
 
 	/**
@@ -1279,7 +1302,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         parsed by this object at instantiation.
 	 */
 	public LinkedList<LinkedList<Integer>>[][] getNoteOnsetSlicesByTrackAndChannelMelodicLinesOnly() {
-		return note_onset_slices_by_track_and_channel_only_melodic_lines;
+		return note_on_slices_by_track_and_channel_only_melodic_lines;
 	}
 
 	/**
@@ -1306,7 +1329,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         parsed by this object at instantiation.
 	 */
 	public LinkedList<LinkedList<Integer>>[][] getNoteOnsetSlicesByTrackAndChannelMelodicLinesOnlyHeldNotesIncluded() {
-		return note_onset_slices_by_track_and_channel_only_melodic_lines_held_notes_included;
+		return note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included;
 	}
 
 	/**
@@ -1336,7 +1359,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         parsed by this object at instantiation.
 	 */
 	public LinkedList<LinkedList<Integer>>[][] getNoteOnsetSlicesByTrackAndChannelLowestPitchesOnly() {
-		return note_onset_slices_by_track_and_channel_lowest_pitches_only;
+		return note_on_slices_by_track_and_channel_lowest_pitches_only;
 	}
 
 	/**
@@ -1363,7 +1386,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         parsed by this object at instantiation.
 	 */
 	public LinkedList<LinkedList<Integer>>[][] getNoteOnsetSlicesByTrackAndChannelLowestPitchesOnlyHeldNotesIncluded() {
-		return note_onset_slices_by_track_and_channel_lowest_pitches_only_held_notes_included;
+		return note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included;
 	}
 
 	/**
@@ -1385,7 +1408,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         parsed by this object at instantiation.
 	 */
 	public LinkedList<LinkedList<Integer>> getNoteOnsetAndNoteOffSlices() {
-		return note_onset_slices_note_off_slices_included;
+		return all_note_slices;
 	}
 
 	/**
@@ -1405,13 +1428,13 @@ public class NoteOnsetAndNoteOffSliceContainer {
 
 	/**
 	 * Returns the structure containing the rhythmic values of the notes contained
-	 * in note_onset_slices_by_track_and_channel_only_melodic_lines. Each rhythmic
+	 * in note_on_slices_by_track_and_channel_only_melodic_lines. Each rhythmic
 	 * value specifies a tempo-independent note duration: each (quantized) duration
 	 * is expressed as a fraction of a quarter note (e.g. a value of 0.5 corresponds
 	 * to the duration of an eighth note). The possible (rhythmically quantized)
 	 * values are 0.125, 0.25, 0.33333333, 0.5, 0.66666667, 0.75, 1.0, 2.0, 3.0,
 	 * 4.0, 6.0, 8.0, 10.0 and 12.0. Like the
-	 * note_onset_slices_by_track_and_channel_only_melodic_lines field, the rhythmic
+	 * note_on_slices_by_track_and_channel_only_melodic_lines field, the rhythmic
 	 * values are separated out by track (first array index) and by channel (second
 	 * array index). The outer list index specifies the slice (the slices are listed
 	 * in temporal order), and the inner list specifies the rhythmic value of the
@@ -1431,7 +1454,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 
 	/**
 	 * Returns the structure containing the smallest rhythmic value of each onset
-	 * slice in note_onset_slices_by_track_and_channel_only_melodic_lines. Each
+	 * slice in note_on_slices_by_track_and_channel_only_melodic_lines. Each
 	 * rhythmic value specifies a tempo-independent note duration: each (quantized)
 	 * duration is expressed as a fraction of a quarter note (e.g. a value of 0.5
 	 * corresponds to the duration of an eighth note). The supported (rhythmically
@@ -1449,7 +1472,7 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         of each onset slice
 	 */
 	public LinkedList<Double> getSmallestRhythmicValueByOnsetSlice() {
-		return smallest_rhythmic_value_by_onset_and_note_off_slice;
+		return smallest_rhythmic_value_by_note_slice;
 	}
 
 	/**
@@ -1477,11 +1500,11 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	public LinkedList<LinkedList<Integer>> getNoteOnsetSlicesUsingPitchClasses() {
 		LinkedList<LinkedList<Integer>> result = new LinkedList<>();
 
-		for (int slice = 0; slice < note_onset_slices.size(); slice++) {
+		for (int slice = 0; slice < note_on_slices.size(); slice++) {
 			LinkedList<Integer> onset_slice = new LinkedList<>();
 			result.add(onset_slice);
-			for (int i = 0; i < note_onset_slices.get(slice).size(); i++) {
-				int pitch_class = note_onset_slices.get(slice).get(i) % 12;
+			for (int i = 0; i < note_on_slices.get(slice).size(); i++) {
+				int pitch_class = note_on_slices.get(slice).get(i) % 12;
 				if (!onset_slice.contains(pitch_class)) // Check pitch class added is not a duplicate
 					onset_slice.add(pitch_class);
 			}
@@ -1517,11 +1540,11 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	public LinkedList<LinkedList<Integer>> getNoteOnsetSlicesOnlyNewOnsetsUsingPitchClasses() {
 		LinkedList<LinkedList<Integer>> result = new LinkedList<>();
 
-		for (int slice = 0; slice < note_onset_slices_only_new_onsets.size(); slice++) {
+		for (int slice = 0; slice < note_on_slices_only_new_note_ons.size(); slice++) {
 			LinkedList<Integer> onset_slice = new LinkedList<>();
 			result.add(onset_slice);
-			for (int i = 0; i < note_onset_slices_only_new_onsets.get(slice).size(); i++) {
-				int pitch_class = note_onset_slices_only_new_onsets.get(slice).get(i) % 12;
+			for (int i = 0; i < note_on_slices_only_new_note_ons.get(slice).size(); i++) {
+				int pitch_class = note_on_slices_only_new_note_ons.get(slice).get(i) % 12;
 				if (!onset_slice.contains(pitch_class)) // Check pitch class added is not a duplicate
 					onset_slice.add(pitch_class);
 			}
@@ -1558,16 +1581,16 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         etc.).
 	 */
 	public LinkedList<LinkedList<Integer>>[][] getNoteOnsetSlicesByTrackAndChannelUsingPitchClasses() {
-		LinkedList<LinkedList<Integer>>[][] result = new LinkedList[note_onset_slices_by_track_and_channel.length][NUMBER_OF_MIDI_CHANNELS];
+		LinkedList<LinkedList<Integer>>[][] result = new LinkedList[note_on_slices_by_track_and_channel.length][NUMBER_OF_MIDI_CHANNELS];
 
-		for (int n_track = 0; n_track < note_onset_slices_by_track_and_channel.length; n_track++)
+		for (int n_track = 0; n_track < note_on_slices_by_track_and_channel.length; n_track++)
 			for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++) {
 				result[n_track][chan] = new LinkedList<>();
-				for (int slice = 0; slice < note_onset_slices_by_track_and_channel[n_track][chan].size(); slice++) {
+				for (int slice = 0; slice < note_on_slices_by_track_and_channel[n_track][chan].size(); slice++) {
 					LinkedList<Integer> onset_slice = new LinkedList<>();
 					result[n_track][chan].add(onset_slice);
-					for (int i = 0; i < note_onset_slices_by_track_and_channel[n_track][chan].get(slice).size(); i++) {
-						int pitch_class = note_onset_slices_by_track_and_channel[n_track][chan].get(slice).get(i) % 12;
+					for (int i = 0; i < note_on_slices_by_track_and_channel[n_track][chan].get(slice).size(); i++) {
+						int pitch_class = note_on_slices_by_track_and_channel[n_track][chan].get(slice).get(i) % 12;
 						if (!onset_slice.contains(pitch_class)) // Check pitch class added is not a duplicate
 							onset_slice.add(pitch_class);
 					}
@@ -1605,18 +1628,18 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         etc.).
 	 */
 	public LinkedList<LinkedList<Integer>>[][] getNoteOnsetSlicesByTrackAndChannelOnlyNewOnsetsUsingPitchClasses() {
-		LinkedList<LinkedList<Integer>>[][] result = new LinkedList[note_onset_slices_by_track_and_channel_only_new_onsets.length][NUMBER_OF_MIDI_CHANNELS];
+		LinkedList<LinkedList<Integer>>[][] result = new LinkedList[note_on_slices_by_track_and_channel_only_new_note_ons.length][NUMBER_OF_MIDI_CHANNELS];
 
-		for (int n_track = 0; n_track < note_onset_slices_by_track_and_channel_only_new_onsets.length; n_track++)
+		for (int n_track = 0; n_track < note_on_slices_by_track_and_channel_only_new_note_ons.length; n_track++)
 			for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++) {
 				result[n_track][chan] = new LinkedList<>();
-				for (int slice = 0; slice < note_onset_slices_by_track_and_channel_only_new_onsets[n_track][chan]
+				for (int slice = 0; slice < note_on_slices_by_track_and_channel_only_new_note_ons[n_track][chan]
 						.size(); slice++) {
 					LinkedList<Integer> onset_slice = new LinkedList<>();
 					result[n_track][chan].add(onset_slice);
-					for (int i = 0; i < note_onset_slices_by_track_and_channel_only_new_onsets[n_track][chan].get(slice)
+					for (int i = 0; i < note_on_slices_by_track_and_channel_only_new_note_ons[n_track][chan].get(slice)
 							.size(); i++) {
-						int pitch_class = note_onset_slices_by_track_and_channel_only_new_onsets[n_track][chan]
+						int pitch_class = note_on_slices_by_track_and_channel_only_new_note_ons[n_track][chan]
 								.get(slice).get(i) % 12;
 						if (!onset_slice.contains(pitch_class)) // Check pitch class added is not a duplicate
 							onset_slice.add(pitch_class);
@@ -1644,10 +1667,10 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         slice as a new note attack.
 	 */
 	public boolean isPitchInSliceNewOnset(int pitch, int slice_index, int track, int channel) {
-		if (note_onset_slices_by_track_and_channel_only_new_onsets[track][channel].get(slice_index).isEmpty())
+		if (note_on_slices_by_track_and_channel_only_new_note_ons[track][channel].get(slice_index).isEmpty())
 			return false;
 		else
-			return note_onset_slices_by_track_and_channel_only_new_onsets[track][channel].get(slice_index)
+			return note_on_slices_by_track_and_channel_only_new_note_ons[track][channel].get(slice_index)
 					.contains(pitch);
 	}
 
@@ -1665,14 +1688,14 @@ public class NoteOnsetAndNoteOffSliceContainer {
 	 *         from a previous slice.
 	 */
 	public boolean isHighestPitchInSliceNewOnset(int slice_index, int track, int channel) {
-		if (note_onset_slices_by_track_and_channel[track][channel].get(slice_index).isEmpty())
+		if (note_on_slices_by_track_and_channel[track][channel].get(slice_index).isEmpty())
 			return false;
 		else {
-			int index_of_highest_pitch = note_onset_slices_by_track_and_channel[track][channel].get(slice_index).size()
+			int index_of_highest_pitch = note_on_slices_by_track_and_channel[track][channel].get(slice_index).size()
 					- 1;
-			int highest_pitch = note_onset_slices_by_track_and_channel[track][channel].get(slice_index)
+			int highest_pitch = note_on_slices_by_track_and_channel[track][channel].get(slice_index)
 					.get(index_of_highest_pitch);
-			return note_onset_slices_by_track_and_channel_only_new_onsets[track][channel].get(slice_index)
+			return note_on_slices_by_track_and_channel_only_new_note_ons[track][channel].get(slice_index)
 					.contains(highest_pitch);
 		}
 	}

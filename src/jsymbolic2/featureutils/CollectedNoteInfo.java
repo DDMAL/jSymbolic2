@@ -1,6 +1,7 @@
 package jsymbolic2.featureutils;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +34,13 @@ public class CollectedNoteInfo
 	 * any channel. The particular ordering of notes in this List value is not necessarily meaningful.
 	 */
 	private final Map<Integer, List<NoteInfo>> start_tick_note_map;
+
+	/**
+	 * A map indicating all notes ending on any given MIDI tick, where the end tick value serves as the
+	 * map key and the map value is a list of all notes ending on the specified tick, on any track and on
+	 * any channel. The particular ordering of notes in this List value is not necessarily meaningful.
+	 */
+	private final Map<Integer, List<NoteInfo>> end_tick_note_map;
 	
 	
 	/* CONSTRUCTORS *****************************************************************************************/
@@ -45,6 +53,7 @@ public class CollectedNoteInfo
 	{
 		note_list = new ArrayList<>();
 		start_tick_note_map = new HashMap<>();
+		end_tick_note_map = new HashMap<>();
 	}
 	
 	
@@ -58,6 +67,7 @@ public class CollectedNoteInfo
 		// Initialize fields
 		note_list = new ArrayList<>();
 		start_tick_note_map = new HashMap<>();
+		end_tick_note_map = new HashMap<>();
 		
 		// Go through all tracks and all events in each track, looking for note ons and note offs, and adding
 		// each note to the class fields
@@ -143,14 +153,17 @@ public class CollectedNoteInfo
 	{
 		note_list.add(this_note);
 		
+		// Add to start_tick_note_map
 		int start_tick = this_note.getStartTick();
 		if (start_tick_note_map.get(start_tick) == null)
-		{
-			List<NoteInfo> temp = new ArrayList<>();
-			temp.add(this_note);
-			start_tick_note_map.put(start_tick, temp);
-		}
+			start_tick_note_map.put(start_tick, new ArrayList<>(Arrays.asList(this_note)));
 		else start_tick_note_map.get(start_tick).add(this_note);
+
+		// Add to end_tick_note_map
+		int end_tick = this_note.getEndTick();
+		if (end_tick_note_map.get(end_tick) == null)
+			end_tick_note_map.put(end_tick, new ArrayList<>(Arrays.asList(this_note)));
+		else start_tick_note_map.get(end_tick).add(this_note);
 	}
 
 	
@@ -173,6 +186,18 @@ public class CollectedNoteInfo
 	public Map<Integer, List<NoteInfo>> getStartTickNoteMap()
 	{
 		return start_tick_note_map;
+	}
+
+	
+	/**
+	 * @return	A map holding all notes parsed from a MIDI stream so far. It stores all notes ending on any
+	 *			given MIDI tick, where the end tick value serves as the map key and the map value is a list
+	 *			of all notes ending on the specified tick, on any track and on any channel. The particular
+	 *			ordering of notes in this List value is not necessarily meaningful.
+	 */
+	public Map<Integer, List<NoteInfo>> getEndTickNoteMap()
+	{
+		return end_tick_note_map;
 	}
 
 	
@@ -219,6 +244,19 @@ public class CollectedNoteInfo
 	
 	
 	/**
+	 * Get a list of notes ending on the given MIDI end_tick.
+	 * 
+	 * @param tick	The MIDI end_tick to find notes ending on.
+	 * @return		A list holding all notes parsed from a MIDI stream so far that end at the specified MIDI
+					tick. The particular ordering of notes in this list is not necessarily meaningful.
+	 */
+	public List<NoteInfo> getNotesEndingOnTick(int tick)
+	{
+		return end_tick_note_map.get(tick);
+	}
+	
+	
+	/**
 	 * Get a list of notes sounding at the given MIDI tick, in the combination of the given MIDI track and 
 	 * channel.
 	 * 
@@ -261,11 +299,9 @@ public class CollectedNoteInfo
 	public static Map<Integer, List<NoteInfo>> noteListToStartTickNoteMap(List<NoteInfo> note_list)
 	{
 		Map<Integer, List<NoteInfo>> this_map = new HashMap<>();
-		for (NoteInfo note : note_list)
-		{
+		for (NoteInfo note : note_list) {
 			int start_tick = note.getStartTick();
-			if (this_map.get(start_tick) == null)
-			{
+			if (this_map.get(start_tick) == null) {
 				List<NoteInfo> temp = new ArrayList<>();
 				temp.add(note);
 				this_map.put(start_tick, temp);
@@ -274,6 +310,28 @@ public class CollectedNoteInfo
 		}
 		return this_map;
 	}
+
+
+	/**
+	 * Convert a list of notes into a map indicating all notes ending on any given MIDI tick, where the
+	 * end tick value serves as the map key and the map value is a list of all notes ending on the
+	 * specified tick, on any track and on any channel. The particular ordering of notes in this List value is
+	 * not necessarily meaningful.
+	 *
+	 * @param note_list	The list of notes to populate the returned object with.
+	 * @return			The map linking MIDI ticks to the notes that end on those ticks.
+	 */
+	public static Map<Integer, List<NoteInfo>> noteListToEndTickNoteMap(List<NoteInfo> note_list)
+	{
+		Map<Integer, List<NoteInfo>> this_map = new HashMap<>();
+		for (NoteInfo note : note_list) {
+			int end_tick = note.getEndTick();
+			if (this_map.get(end_tick) == null)
+				this_map.put(end_tick, new ArrayList<>(Arrays.asList(note)));
+			else this_map.get(end_tick).add(note);
+		}
+		return this_map;
+	}	
 
 
 	/**
