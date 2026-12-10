@@ -1,6 +1,8 @@
 package jsymbolic2.featureutils;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Hashtable;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -566,7 +568,6 @@ public class NoteSliceContainer {
 		// sounding in each slice for each track and channel.
 		NoteInfo[][] melodic_notes = initializeNoteInfoArray();
 		NoteInfo[][] lowest_notes = initializeNoteInfoArray();
-		NoteInfo[][] all_notes = initializeNoteInfoArray();
 
 		// Index of note onset slice currently being built
 		int note_on_slice_id = 0;
@@ -607,10 +608,11 @@ public class NoteSliceContainer {
 					extendNoteOffSliceTnCs();
 
 				// Gather all notes that need to be added note slice lists. Separates lists
-				// for note on and note off slices, as well as for exlusively new note ons
-				List<NoteInfo> to_add_note_on = new ArrayList<>();
-				List<NoteInfo> to_add_note_off = new ArrayList<>();
-				List<NoteInfo> to_add_new_note_ons = new ArrayList<>();
+				// for note on and note off slices, as well as for exlusively new note ons.
+				// These lists are gathered inside a dictionary so that they are all easily
+				// accessible through to_add.get("note_on") or equivalents
+				Map<String, List<NoteInfo>> to_add = initializeNodesToBeAdded(
+					new String[] {"all_notes", "only_new_notes", "melody", "lowest"});
 
 				// Remove notes no longer sounding from notes_sounding, and add notes still
 				// sounding to onset_slice and note_on_slices_by_track_and_channel. Update
@@ -625,23 +627,18 @@ public class NoteSliceContainer {
 
 					// Remove from notes_sounding notes marked as no longer sounding
 					notes_sounding.removeAll(to_remove);
-					removeFromNoteInfoArrays(to_remove, new NoteInfo[][][] {
-							melodic_notes, lowest_notes, all_notes });
+					removeFromNoteInfoArray(to_remove, melodic_notes);
+					removeFromNoteInfoArray(to_remove, lowest_notes);
 
 					// Go through all the remaining notes and add them to "to_add"
-					for (NoteInfo note_sounding : notes_sounding) {
-						to_add_note_on.add(note_sounding);
-					}
+					expandNotesToBeAddedWithNoteList(to_add, notes_sounding,
+						new String[] {"all_notes"});
 				}
 
 				// Add notes starting on the current tick to to_add lists
-				if (is_note_on_slice) {
-					for (NoteInfo note : notes_starting_on_tick)
-						if (note.getChannel() != 10 - 1) { // Exclude Channel 10 (percussion)
-							to_add_note_on.add(note);
-							to_add_new_note_ons.add(note);
-						}
-				}
+				if (is_note_on_slice)
+					expandNotesToBeAddedWithNoteList(to_add, notes_starting_on_tick,
+						new String[] {"all_notes", "only_new_notes"});
 
 				// Note the tick at which the new onset window was initiated
 				int original_tick = tick;
@@ -665,11 +662,8 @@ public class NoteSliceContainer {
 								is_note_on_slice = true;
 							}
 							// Add all notes starting on this tick to the slice
-							for (NoteInfo note : notes_starting_on_this_tick)
-								if (note.getChannel() != 10 - 1) {// Exclude Channel 10 (percussion)
-									to_add_note_on.add(note);
-									to_add_new_note_ons.add(note);
-								}
+							expandNotesToBeAddedWithNoteList(to_add, notes_starting_on_this_tick,
+								new String[] {"all_notes", "only_new_notes"});
 
 							// Jump to the start tick of the nearby note to avoid duplication upon next
 							// outer loop iteration
@@ -699,22 +693,17 @@ public class NoteSliceContainer {
 						List<NoteInfo> notes_starting_on_this_tick = note_on_tick_map.get(i);
 
 						// If there is at least one note starting on tick i
-						if (notes_starting_on_this_tick != null) { // TO DO: add logic for merging note off slices If
-																	// note on found for a note off slice: the slice is
-																	// now no longer a note off slice, but an onset
-																	// slice
+						if (notes_starting_on_this_tick != null) {
+							// If note on found for a note off slice: the slice is now no longer a
+							// note off slice, but a note on slice
 							if (is_note_off_slice) {
 								is_note_off_slice = false;
 								is_note_on_slice = true;
 							}
 							// Add all notes starting on this tick to the slice
-							for (NoteInfo note : notes_starting_on_this_tick)
-								if (note.getChannel() != 10 - 1) { // Exclude Channel 10 (percussion)
-									if (i != original_tick) {
-										to_add_note_on.add(note);
-										to_add_new_note_ons.add(note);
-									}
-								}
+							if (i != original_tick)
+								expandNotesToBeAddedWithNoteList(to_add, notes_starting_on_this_tick,
+									new String[] {"all_notes", "only_new_notes"});
 
 							// Jump to the start tick of the nearby note to avoid duplication upon next
 							// outer loop iteration.
@@ -723,138 +712,90 @@ public class NoteSliceContainer {
 						}
 					}
 				}
-				if (is_note_off_slice)
-					for (NoteInfo note : notes_sounding)
-						if (note.getChannel() != 10 - 1)
-							to_add_note_off.add(note);
+
+				if (is_note_on_slice) {
+					// Update note info arrays firs. Held notes already there, so only needs new ons
+					for (NoteInfo note : to_add.get("only_new_notes")) {
+						// Replace notes in note info arrays if they were removed or if the replacement
+						// criteria is met. For lowest notes this is if the note is lower than the one
+						// currently in the array, for melodic notes if it is higher. No such criteria
+						// exists for "all notes". These criteria are passed to the helper routine with
+						// "1" for the lowest note criterion, "2" for melodic notes and "0" for all
+						// notes.
+						updateNoteInfoArray(note, melodic_notes, "melody");
+						updateNoteInfoArray(note, lowest_notes, "lowest");
+					}
+
+					// After the note slice has been defined and the note info arrays have been updated,
+					// add the required notes to melodic/lowest/all notes lists
+					expandNotesToBeAddedWithTnCList(to_add, melodic_notes, new String[] {"melody"});
+					expandNotesToBeAddedWithTnCList(to_add, lowest_notes, new String[] {"lowest"});
+				} 
 				
 				// Add all the notes in "to_add" to their expected lists
-				for (NoteInfo note : to_add_note_on) {
-					int pitch = note.getPitch();
-					int track = note.getTrack();
-					int channel = note.getChannel();
+				for (NoteInfo note : to_add.get("all_notes")) {
+					// Add only if not duplicate
+					addNonDuplicate(notes_sounding, note);
+					addNonDuplicate(note_slice, note.getPitch());
+					addNonDuplicateTnC(all_note_slices_by_track_and_channel, note, note_on_slice_id);
 
 					// Always add
-					note_slice_duplicate_pitches_included.add(pitch);
+					note_slice_duplicate_pitches_included.add(note.getPitch());
+					
+					// Calculate and store rhythmic values
+					addRhythmicValue(all_rhythmic_value_slices_by_track_and_channel,
+						note, all_slice_id);
+					
+					// Add to lists only tracking note on slices and not note off slices
+					if (is_note_on_slice) {
+						addNonDuplicateTnC(note_on_slices_by_track_and_channel, note, note_on_slice_id);
 
-					// Add only if not duplicate
-					addNonDuplicate(note_slice, pitch);
-					addNonDuplicate(notes_sounding, note);
-					addNonDuplicate(
-							note_on_slices_by_track_and_channel[track][channel].get(note_on_slice_id),
-							pitch);
-					addNonDuplicate(
-							all_note_slices_by_track_and_channel[track][channel]
-									.get(note_on_slice_id),
-							pitch);
-
-					// Replace notes in note info arrays if they were removed or if the replacement
-					// criteria is met. For lowest notes this is if the note is lower than the one
-					// currently in the array, for melodic notes if it is higher. No such criteria
-					// exists for "all notes". These criteria are passed to the helper routine with
-					// "1" for the lowest note criterion, "2" for melodic notes and "0" for all
-					// notes.
-					replaceInNoteInfoArrays(
-							track,
-							channel,
-							pitch,
-							note,
-							new NoteInfo[][][] { melodic_notes, lowest_notes, all_notes },
-							new Integer[] { 2, 1, 0 });
-				}
-
-				// Add all notes in to_add_new_note ons to lists that only track new note ons
-				for (NoteInfo note : to_add_new_note_ons) {
-					int pitch = note.getPitch();
-					int track = note.getTrack();
-					int channel = note.getChannel();
-
-					// Add only if not duplicate
-					addNonDuplicate(note_slice_only_new_note_ons, pitch);
-					addNonDuplicate(
-							note_on_slices_by_track_and_channel_only_new_note_ons[track][channel].get(note_on_slice_id),
-							pitch);
-				}
-
-				// Add notes in note off slice to expected lists
-				if (is_note_off_slice) {
-					for (NoteInfo note : to_add_note_off) {
-						int pitch = note.getPitch();
-						int track = note.getTrack();
-						int channel = note.getChannel();
-
-						// Add only if not duplicate
-						addNonDuplicate(note_slice, pitch);
-						addNonDuplicate(all_note_slices_by_track_and_channel[track][channel].get(note_on_slice_id),
-								pitch);
+						// Add to melody lists if this note is a melodic note
+						if (to_add.get("melody").contains(note)) {
+							addNonDuplicateTnC(
+								note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included,
+								note, note_on_slice_id);
+						}
+						
+						// Add to lowest notes lists if this note is a lowest note
+						if (to_add.get("lowest").contains(note)) {
+							addNonDuplicateTnC(
+								note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included,
+								note, note_on_slice_id);
+						}
 					}
 				}
 
-				// Add notes to melodic lines, lowest pitches and "all notes" lists
-				// This logic should be integrated into the to_add section
-				if (is_note_on_slice) {
-					for (int n_track = 0; n_track < number_of_midi_tracks; n_track++)
-						for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++) {
-							NoteInfo melody_note = melodic_notes[n_track][chan];
-							if (melody_note != null) {
-								note_on_slices_by_track_and_channel_only_melodic_lines_held_notes_included[n_track][chan]
-										.get(note_on_slice_id).add(melody_note.getPitch());
+				// Add all notes in to_add_new_note ons to lists that only track new note ons
+				for (NoteInfo note : to_add.get("only_new_notes")) {
+					// Add only if not duplicate
+					addNonDuplicate(note_slice_only_new_note_ons, note.getPitch());
+					addNonDuplicateTnC(
+						note_on_slices_by_track_and_channel_only_new_note_ons,
+						note, note_on_slice_id);
+					
+					// Add to melody lists if this note is a melodic note
+					if (to_add.get("melody").contains(note)) {
+						addNonDuplicate(
+							melodic_notes_by_track_and_channel[note.getTrack()][note.getChannel()],
+							note);
 
-								// Check if the onset of the note belonging to the melody is between the start
-								// and end of this particular slice (i.e. exclude notes held from previous
-								// slices)
-								if (melody_note.getStartTick() >= original_tick && melody_note.getStartTick() <= tick) {
-									note_on_slices_by_track_and_channel_only_melodic_lines[n_track][chan]
-											.get(note_on_slice_id).add(melody_note.getPitch());
-									melodic_notes_by_track_and_channel[n_track][chan].add(melody_note);
+						addNonDuplicateTnC(
+							note_on_slices_by_track_and_channel_only_melodic_lines,
+							note, note_on_slice_id);
 
-									// The duration in ticks of this melodic note
-									int duration_in_ticks = melody_note.getEndTick() - melody_note.getStartTick() + 1;
-
-									// Add the fraction of a quarter note corresponding to the quantized rhythmic
-									// value of the melodic note to
-									// rhythmic_value_slices_by_track_and_channel_only_melodic_lines
-									double quant_rval = quantizeRhythmicValues(duration_in_ticks);
-									if (quant_rval != 0.0)
-										rhythmic_value_slices_by_track_and_channel_only_melodic_lines[n_track][chan]
-												.get(note_on_slice_id).add(quant_rval);
-								}
-							}
-
-							NoteInfo lowest_note = lowest_notes[n_track][chan];
-							if (lowest_note != null) {
-								note_on_slices_by_track_and_channel_lowest_pitches_only_held_notes_included[n_track][chan]
-										.get(note_on_slice_id).add(lowest_note.getPitch());
-
-								if (lowest_note.getStartTick() >= original_tick && lowest_note.getStartTick() <= tick)
-									note_on_slices_by_track_and_channel_lowest_pitches_only[n_track][chan]
-											.get(note_on_slice_id).add(lowest_note.getPitch());
-							}
-
-							// WRONG: all_note should be a list
-							NoteInfo all_note = all_notes[n_track][chan];
-							if (all_note != null) {
-								// Check if the onset of the note is between the start and end of this
-								// particular slice (i.e. exclude notes held from previous slices)
-								if (all_note.getStartTick() >= original_tick &&
-										all_note.getStartTick() <= tick) {
-									// The duration in ticks of this note
-									int duration_in_ticks = all_note.getEndTick() - all_note.getStartTick() + 1;
-
-									// Add the fraction of a quarter note corresponding to the quantized rhythmic
-									// value of the melodic note to
-									// rhythmic_value_slices_by_track_and_channel_only_melodic_lines
-									double quant_rval = quantizeRhythmicValues(duration_in_ticks);
-									if (quant_rval != 0.0)
-										all_rhythmic_value_slices_by_track_and_channel[n_track][chan]
-												.get(note_on_slice_id).add(quant_rval);
-								}
-							}
-
-						}
-				} else {
-					// logic for note off slice
+						addRhythmicValue(rhythmic_value_slices_by_track_and_channel_only_melodic_lines,
+							note, note_on_slice_id);
+					}
+					
+					// Add to lowest notes lists if this note is a lowest note
+					if (to_add.get("lowest").contains(note)) {
+						addNonDuplicateTnC(
+							note_on_slices_by_track_and_channel_lowest_pitches_only,
+							note, note_on_slice_id);
+					}
 				}
+
 				// Get smallest rhythmic value on each onset
 				for (int n_onset = 0; n_onset < note_on_slices.size(); n_onset++) {
 					double smallest_rhythmic_value = getSmallesRhythmicValue(
@@ -865,7 +806,7 @@ public class NoteSliceContainer {
 
 				// Sort pitches in each slice to be in order of increasing pitch
 				sortSlice(note_slice);
-				sortSlice(note_slice_duplicate_pitches_included);
+				sortSlice(note_slice_duplicate_pitches_included); // MAY NEED TO BE MORE THINGS ADDED
 				sortSlice(note_slice_only_new_note_ons);
 				sortSlicesTnC(note_on_slices_by_track_and_channel, note_on_slice_id);
 				sortSlicesTnC(note_on_slices_by_track_and_channel_only_new_note_ons, note_on_slice_id);
@@ -879,7 +820,7 @@ public class NoteSliceContainer {
 					all_note_slices.add(note_slice);
 					note_on_slice_id++;
 					all_slice_id++;
-				} else { // is_note_off_slice
+				} else if (is_note_off_slice) {
 					all_note_slices.add(note_slice);
 					all_slice_id++;
 				}
@@ -972,6 +913,24 @@ public class NoteSliceContainer {
 				return 1.0 * 12.0;
 		}
 		return 0.0;
+	}
+
+	private void addRhythmicValue (LinkedList<LinkedList<Double>>[][] rvals_by_tnc,
+		NoteInfo note, int slice_id) {
+			int track = note.getTrack();
+			int channel = note.getChannel();
+
+			// The duration in ticks of this melodic note
+			int duration_in_ticks = note.getEndTick() - note.getStartTick() + 1;
+
+			// Get the fraction of a quarter note corresponding to the quantized rhythmic
+			// value of the note
+			double quant_rval = quantizeRhythmicValues(duration_in_ticks);
+
+			// Add to linkedlist
+			if (quant_rval != 0.0)
+				rvals_by_tnc[track][channel].get(slice_id).add(quant_rval);
+		
 	}
 
 	/**
@@ -1078,58 +1037,64 @@ public class NoteSliceContainer {
 		return to_remove;
 	}
 
-	private void removeFromNoteInfoArrays(
-			List<NoteInfo> to_remove,
-			NoteInfo[][][] note_info_arrays) {
-		for (NoteInfo note : to_remove)
-			for (NoteInfo[][] note_info_array : note_info_arrays)
-				if (note_info_array[note.getTrack()][note.getChannel()] == note)
-					note_info_array[note.getTrack()][note.getChannel()] = null;
-	}
-
-	private <T> LinkedList<T> addNonDuplicate(
+	private <T> void addNonDuplicate(
 			LinkedList<T> slice_list,
 			T element_to_add) {
 		if (!slice_list.contains(element_to_add))
 			slice_list.add(element_to_add);
-		return slice_list;
 	}
 
-	private void replaceInNoteInfoArrays(
-			int track,
-			int channel,
-			int pitch,
-			NoteInfo note,
-			NoteInfo[][][] note_info_arrays,
-			Integer[] replacement_criteria) throws IllegalArgumentException {
-		if (note_info_arrays.length != replacement_criteria.length)
-			throw new IllegalArgumentException(
-					note_info_arrays.length + " replacement criteria expected, but " +
-							replacement_criteria.length + "were supplied.");
-		for (int i = 0; i < note_info_arrays.length; i++) {
-			switch (replacement_criteria[i]) {
-				case 0:
-					if (note_info_arrays[i] == null)
-						note_info_arrays[i][track][channel] = note;
-					break;
-				case 1:
-					if (note_info_arrays[i] == null ||
-							pitch < note_info_arrays[i][track][channel].getPitch()) {
-						note_info_arrays[i][track][channel] = note;
-					}
-					break;
-				case 2:
-					if (note_info_arrays[i] == null ||
-							pitch > note_info_arrays[i][track][channel].getPitch()) {
-						note_info_arrays[i][track][channel] = note;
-					}
-					break;
-				default:
-					throw new IllegalArgumentException("Unexpected replacement criterion encountered: "
-							+ replacement_criteria[i] + ".");
-			}
-		}
+	private void addNonDuplicateTnC(
+			LinkedList<LinkedList<Integer>>[][] tnc_list,
+			NoteInfo note_to_add, int slice_id) {
+				int t = note_to_add.getTrack();
+				int c = note_to_add.getChannel();
+				int p = note_to_add.getPitch();
+
+				addNonDuplicate(tnc_list[t][c].get(slice_id), p);
 	}
+
+	private void removeFromNoteInfoArray(
+			List<NoteInfo> to_remove,
+			NoteInfo[][] note_info_array) {
+		for (NoteInfo note : to_remove)
+			if (note_info_array[note.getTrack()][note.getChannel()] == note)
+				note_info_array[note.getTrack()][note.getChannel()] = null;
+	}
+
+	private void updateNoteInfoArray(
+			NoteInfo note,
+			NoteInfo[][] note_info_array,
+			String replacement_criterion) throws IllegalArgumentException {
+				// Get note info
+				int track = note.getTrack();
+				int channel = note.getChannel();
+				int pitch = note.getPitch();
+
+				// Execute replacement criterion
+				switch (replacement_criterion) {
+					case "lower":
+						// Replace if pitch lower
+						if (note_info_array == null ||
+								pitch < note_info_array[track][channel].getPitch()) {
+							note_info_array[track][channel] = note;
+						}
+						break;
+					case "melody":
+						// Replace if pitch higher
+						if (note_info_array == null ||
+								pitch > note_info_array[track][channel].getPitch()) {
+							note_info_array[track][channel] = note;
+						}
+						break;
+
+					// If an unknown replacement criterion is passed
+					default:
+						throw new IllegalArgumentException(
+							"Unknown replacement criterion encountered: "
+								+ replacement_criterion + ".");
+				}
+		}
 
 	private void sortSlice(LinkedList<Integer> slice) {
 		slice.sort((s1, s2) -> s1.compareTo(s2));	
@@ -1156,6 +1121,36 @@ public class NoteSliceContainer {
 							smallest_rhythmic_value = current_val;
 				}
 			return smallest_rhythmic_value;
+	}
+
+	private Map<String, List<NoteInfo>> initializeNodesToBeAdded(
+		String[] keys
+	) {
+		Map<String, List<NoteInfo>> new_map = new HashMap<>();
+		for (String key: keys) {
+			new_map.put(key, new ArrayList<NoteInfo>());
+		}
+		return new_map;
+	}
+
+	private void expandNotesToBeAddedWithNoteList(
+		Map<String, List<NoteInfo>> note_map, List<NoteInfo> notes, String[] keys
+	) {
+		for (NoteInfo note : notes)
+			for (String key: keys)
+				if (note.getChannel() != 10 - 1)
+					note_map.get(key).add(note);
+	}
+
+	private void expandNotesToBeAddedWithTnCList(
+		Map<String, List<NoteInfo>> note_map, NoteInfo[][] TnC_notes, String[] keys
+	) {
+		for (NoteInfo[] notes_in_track: TnC_notes)
+			for (NoteInfo note: notes_in_track)
+				if (note != null)
+					for (String key: keys)
+						if (note.getChannel() != 10 - 1)
+							note_map.get(key).add(note);
 	}
 
 	/*
