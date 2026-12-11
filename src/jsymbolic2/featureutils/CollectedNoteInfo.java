@@ -163,7 +163,7 @@ public class CollectedNoteInfo
 		int end_tick = this_note.getEndTick();
 		if (end_tick_note_map.get(end_tick) == null)
 			end_tick_note_map.put(end_tick, new ArrayList<>(Arrays.asList(this_note)));
-		else start_tick_note_map.get(end_tick).add(this_note);
+		else end_tick_note_map.get(end_tick).add(this_note);
 	}
 
 	

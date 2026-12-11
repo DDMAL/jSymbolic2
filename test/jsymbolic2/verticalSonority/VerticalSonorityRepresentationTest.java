@@ -2,10 +2,6 @@ package jsymbolic2.verticalSonority;
 
 import org.junit.Test;
 
-import jsymbolic2.features.verticalintervals.VerticalIntervalHistogramFeature;
-import jsymbolic2.features.verticalintervals.VerticalUnisonsFeature;
-import jsymbolic2.features.verticalintervals.WrappedVerticalIntervalHistogramFeature;
-import jsymbolic2.featureutils.MIDIFeatureExtractor;
 import jsymbolic2.processing.MIDIIntermediateRepresentations;
 
 import static org.junit.Assert.*;
