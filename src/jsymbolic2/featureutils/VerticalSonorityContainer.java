@@ -129,11 +129,20 @@ public class VerticalSonorityContainer {
 			
 			// Initialize current vertical sonority and vertical sonority without duplicate intervals
 			int[] current_chromatic = new int[current_slice.size()];
+			Arrays.fill(current_chromatic, -1);
 			ArrayList<Integer> current_chromatic_no_dupes = new ArrayList<>();
 
-			// Set first element of vertical sonority to lowest pitch
-			current_chromatic[0] = current_slice.get(0);
-			current_chromatic_no_dupes.add(current_slice.get(0));
+
+			// Translate to diatonic
+			int[] current_diatonic = new int[n_vson];
+			Arrays.fill(current_diatonic, -1);
+
+            if (current_slice.size() != 0){
+                // Set first element of vertical sonority to lowest pitch
+                current_chromatic[0] = current_slice.get(0);
+                current_chromatic_no_dupes.add(current_slice.get(0));
+			    current_diatonic[0] = current_chromatic_no_dupes.get(0);
+            }
 
 			// Set other elements to chromatic intervals
 			if (current_slice.size() > 1){
@@ -158,10 +167,6 @@ public class VerticalSonorityContainer {
 				}
 			}
 
-			// Translate to diatonic
-			int[] current_diatonic = new int[n_vson];
-			Arrays.fill(current_diatonic, -1);
-			current_diatonic[0] = current_chromatic_no_dupes.get(0);
 			for (int j=1; j < Math.min(n_vson -1, current_chromatic_no_dupes.size()); j++){
 				current_diatonic[j] = diatonic_translator.get(current_chromatic_no_dupes.get(j));
 			}
@@ -174,14 +179,8 @@ public class VerticalSonorityContainer {
 			sonorities_chromatic_simple[slice] = current_chromatic_simple;
 			sonorities_diatonic_simple[slice] = current_diatonic_simple;
 			sonorities_diatonic_compound[slice] = current_diatonic;
+
 		}
-
-
-        // System.out.println("====================================");
-        // for (int afj = 0; afj < sonorities_chromatic_compound.length; afj++) {
-        //     System.out.println(Arrays.toString(sonorities_chromatic_compound[afj]));
-        // }
-        // System.out.println("====================================");
 
 		unique_sonorities_chromatic_compound = this.getUniqueSonorities(sonorities_chromatic_compound);
         unique_sonorities_chromatic_simple = this.getUniqueSonorities(sonorities_chromatic_simple);
@@ -394,7 +393,8 @@ public class VerticalSonorityContainer {
 		Arrays.fill(simple_sonority, -1);
 
         // Set first element to lowest note
-        simple_sonority[0] = compound_sonority[0];
+        if (compound_sonority.length != 0)
+            simple_sonority[0] = compound_sonority[0];
 
         // Fill the rest of the array, upto size n_vson, with simple intervals
         int j = 1;
@@ -523,8 +523,10 @@ public class VerticalSonorityContainer {
 }           
         // Populate the sets with the interval contents of the vertical sonorities
         for (int i = 0; i < all_sons.length; i++) {
-            unique_sons_by_lowest_pitch.get(all_sons[i][0] % 12).add(
-                Arrays.copyOfRange(all_sons[i], 1, all_sons[i].length));
+            int p_class = all_sons[i][0] % 12;
+            if (p_class != -1)
+                unique_sons_by_lowest_pitch.get(p_class).add(
+                    Arrays.copyOfRange(all_sons[i], 1, all_sons[i].length));
         }
 
         // Copy to integer array
