@@ -13,7 +13,7 @@ import mckay.utilities.staticlibraries.MathAndStatsMethods;
 
 /**
  * This class bundles all functionality related to vertical sonority. Objects of this class consist of the vertical
- * sonority sounding at every note onset slice, represented in several different ways.
+ * sonority sounding at every note slice, represented in several different ways.
  * 
  * @author Jasper Teunen
  */
@@ -98,37 +98,34 @@ public class VerticalSonorityContainer {
 	
 	
 	/**
-	 * Parse the onset slices into the vertical sonority information contained within this object.
-	 *
-	 * @param	onset_slices				A list of pitches sounding at each onset slice
-     * @param   n_vson                      The number of intervals included in each vertical sonority.
+	 * Parse the note slices into the vertical sonority information contained within this object.
 	 */
 	public VerticalSonorityContainer(
-        NoteOnsetSliceContainer onset_slice_container,
+        NoteSliceContainer slice_container,
         int n_vson,
         boolean count_tritones_as_fifths)
 	{
-        sonority_durations = onset_slice_container.getSmallestRhythmicValueByOnsetSlice();
+        sonority_durations = slice_container.getSmallestRhythmicValueByNoteSlice();
         this.n_vson = n_vson;
         this.count_tritones_as_fifths = count_tritones_as_fifths;
 
-		// Initialize intermediate representations of sonority by onset slice to correct size
-		basic_sonority_by_slice = new int[onset_slice_container.NUMBER_OF_ONSET_SLICES][];
-		sonorities_chromatic_compound = new int[onset_slice_container.NUMBER_OF_ONSET_SLICES][n_vson];
-		sonorities_chromatic_simple = new int[onset_slice_container.NUMBER_OF_ONSET_SLICES][n_vson];
-		sonorities_diatonic_compound = new int[onset_slice_container.NUMBER_OF_ONSET_SLICES][n_vson];
-		sonorities_diatonic_simple = new int[onset_slice_container.NUMBER_OF_ONSET_SLICES][n_vson];
+		// Initialize intermediate representations of sonority by note slice to correct size
+		basic_sonority_by_slice = new int[slice_container.TOTAL_NUMBER_OF_SLICES][];
+		sonorities_chromatic_compound = new int[slice_container.TOTAL_NUMBER_OF_SLICES][n_vson];
+		sonorities_chromatic_simple = new int[slice_container.TOTAL_NUMBER_OF_SLICES][n_vson];
+		sonorities_diatonic_compound = new int[slice_container.TOTAL_NUMBER_OF_SLICES][n_vson];
+		sonorities_diatonic_simple = new int[slice_container.TOTAL_NUMBER_OF_SLICES][n_vson];
 
         // Initialize hashmap that translated chormatic intervals to diatonic intervals
         HashMap<Integer, Integer> diatonic_translator = this.createDiatonicHashmap();
 
-        // Initialize onset_slices
-        LinkedList<LinkedList<Integer>> onset_slices = onset_slice_container.getNoteOnsetSlicesDuplicatePitchesIncluded();
+        // Initialize note_slices
+        LinkedList<LinkedList<Integer>> note_slices = slice_container.getAllNoteSlices();
 
-		// Iterate through note onset slices
-		for (int slice = 0; slice < onset_slice_container.NUMBER_OF_ONSET_SLICES; slice++){
+		// Iterate through note slices
+		for (int slice = 0; slice < slice_container.TOTAL_NUMBER_OF_SLICES; slice++){
 			// Get slice, slices are already sorted low to high
-			LinkedList<Integer> current_slice = onset_slices.get(slice);
+			LinkedList<Integer> current_slice = note_slices.get(slice);
 			
 			// Initialize current vertical sonority and vertical sonority without duplicate intervals
 			int[] current_chromatic = new int[current_slice.size()];

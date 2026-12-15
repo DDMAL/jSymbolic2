@@ -955,7 +955,7 @@ public class NoteSliceContainer {
 		double quant_rval = quantizeRhythmicValues(duration_in_ticks);
 
 		// Add to linkedlist
-		if (quant_rval != 0.0)
+		if (quant_rval != 0.0 && rvals_by_tnc[track][channel].size() > slice_id)
 			rvals_by_tnc[track][channel].get(slice_id).add(quant_rval);
 
 	}
@@ -1096,8 +1096,9 @@ public class NoteSliceContainer {
 		int t = note_to_add.getTrack();
 		int c = note_to_add.getChannel();
 		int p = note_to_add.getPitch();
-
-		addNonDuplicate(tnc_list[t][c].get(slice_id), p);
+		
+		if(tnc_list[t][c].size() > slice_id)
+			addNonDuplicate(tnc_list[t][c].get(slice_id), p);
 	}
 
 	private void removeFromNoteInfoArray(
@@ -1147,9 +1148,10 @@ public class NoteSliceContainer {
 	}
 
 	private void sortSlicesTnC(LinkedList<LinkedList<Integer>>[][] tnc_slices, int slice_id) {
-		for (int n_track = 0; n_track < number_of_midi_tracks; n_track++)
-			for (int chan = 0; chan < NUMBER_OF_MIDI_CHANNELS; chan++)
-				sortSlice(tnc_slices[n_track][chan].get(slice_id));
+		for (int t = 0; t < number_of_midi_tracks; t++)
+			for (int c = 0; c < NUMBER_OF_MIDI_CHANNELS; c++)
+				if(tnc_slices[t][c].size() > slice_id)
+					sortSlice(tnc_slices[t][c].get(slice_id));
 	}
 
 	private double getSmallesRhythmicValue(

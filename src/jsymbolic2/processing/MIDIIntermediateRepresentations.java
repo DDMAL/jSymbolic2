@@ -19,6 +19,7 @@ import jsymbolic2.featureutils.CollectedNoteInfo;
 import jsymbolic2.ngrams.*;
 import jsymbolic2.featureutils.NoteInfo;
 import jsymbolic2.featureutils.NoteOnsetSliceContainer;
+import jsymbolic2.featureutils.NoteSliceContainer;
 import jsymbolic2.featureutils.VerticalSonorityContainer;
 import mckay.utilities.staticlibraries.ArrayMethods;
 import mckay.utilities.staticlibraries.MathAndStatsMethods;
@@ -383,6 +384,27 @@ public class MIDIIntermediateRepresentations
 	 * consequence that some variants include empty slices as placeholders.
 	 */
 	public NoteOnsetSliceContainer note_onset_slice_container;
+	
+	/**
+	 * Newer version of note_onset_slice_container that tracks note on and note off slices
+	 * 
+	 * The music divided into a variety of different kinds of sequentially ordered note slices: such a
+	 * slice is generally defined as a list of MIDI pitches that sound together (with pitches sorted in
+	 * increasing order with duplicates removed), and a new slice is created whenever a new pitched note
+	 * attack occurs or whenever a pitched note ends without a new attack occurring to replace it.
+	 * A lookahead is performed during slice formation so that slightly desynchronized notes
+	 * (e.g. due imperfectly quantized rhythms in MIDI files that are transcriptions of human performances)
+	 * are merged into the same slice (this merge threshold is set to the duration of a thirty-second note).
+	 *
+	 * <p> Several different versions of these slices are generated. Some are calculated separately for each
+	 * MIDI track and channel, and some are calculated across all voices simultaneously. Some versions only
+	 * includes pitches starting in the given slice, and others also include notes still sounding from
+	 * previous slices. Further variants filter out all but the highest note in each slice, or all but the
+	 * lowest note in each slice. It is also possible to access lists of pitch classes (rather than MIDI
+	 * pitches) for each slice. The indexes of all these note onset slice variants are synchronized, with the
+	 * consequence that some variants include empty slices as placeholders.
+	 */
+	public NoteSliceContainer note_slice_container;
 
 	/**
 	 * Each bin corresponds to a melodic interval, and the bin index indicates the number of semitones
@@ -1168,6 +1190,8 @@ public class MIDIIntermediateRepresentations
 		System.out.print("\n\n--\n\n");*/
 		
 		generateNoteOnsetSliceContainer();
+		
+		generateNoteSliceContainer();
 		/*
 		System.out.println("\n\n\n\n\nGENERATING NOTE ONSET SLICES\n");
 		for (int slice = 0; slice < note_onset_slice_container.getNoteOnsetSlices().size(); slice++)
@@ -2388,6 +2412,21 @@ public class MIDIIntermediateRepresentations
 	private void generateNoteOnsetSliceContainer() 
 	{
 		note_onset_slice_container = new NoteOnsetSliceContainer(sequence, tracks, all_notes, .125, false, true, .125);
+	}
+
+
+	/**
+	 * Fill the note_slice_container field. This method specifies the particular settings used to merge
+	 * slightly desynchronized note attacks into single note onset slices. Both a lookahead and a lookbehind
+	 * are performed, each with a threshold corresponding to the duration of a 32nd note, starting on the next
+	 * tick past the precise onset of the first new note corresponding to an idealized 32nd note division in
+	 * the music. Additionally, in order to filter out notes from previous slices that are held only sightly
+	 * past the point at which a new note onset slice is created, a threshold corresponding to a 32nd note's
+	 * duration is set; notes from previous slices ending before this slice are not included in the new slice.
+	 */
+	private void generateNoteSliceContainer() 
+	{
+		note_slice_container = new NoteSliceContainer(sequence, tracks, all_notes, .125, false, true, .125);
 	}
 	
 	
@@ -3853,7 +3892,7 @@ public class MIDIIntermediateRepresentations
 		List<Integer> final_pitch_by_track_and_channel = new LinkedList<>();
 
 		// Get note slices
-		LinkedList<LinkedList<Integer>>[][] slices_by_track_and_channel = note_onset_slice_container.getNoteOnsetSlicesByTrackAndChannelMelodicLinesOnly();
+		LinkedList<LinkedList<Integer>>[][] slices_by_track_and_channel = note_slice_container.getNoteOnsetSlicesByTrackAndChannel();
 
 		// Get final pitches
 		for (int n_track = 0; n_track < slices_by_track_and_channel.length; n_track++)
@@ -3894,7 +3933,7 @@ public class MIDIIntermediateRepresentations
 		// Count tritones as fifths or forths
 		boolean count_tritones_as_fifths = true;
 
-		VerticalSonorityContainer vertical_sonority_container = new VerticalSonorityContainer(note_onset_slice_container, n_vson, count_tritones_as_fifths);
+		VerticalSonorityContainer vertical_sonority_container = new VerticalSonorityContainer(note_slice_container, n_vson, count_tritones_as_fifths);
 
 		// Initialize vertical sonority by onset slice arrays
 		vertical_sonorities_chromatic_compound = vertical_sonority_container.getChromaticCompoundSonorities();
