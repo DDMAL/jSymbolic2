@@ -139,6 +139,8 @@ public class TetradInversionsByLowestNoteChromaticFeature
                 }
             }
         }
+        // for debugging:
+        // System.out.println("by lowest: " + Arrays.toString(IntStream.range(0, 8).mapToDouble(j -> IntStream.range(0, 12).mapToDouble(i -> result[(i + 1) * 40 - 8 + j]).sum()).mapToObj(x -> String.format("%.7f", x)).toArray()));
 		return result;
 	}
 }

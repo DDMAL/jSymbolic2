@@ -81,6 +81,8 @@ public class TetradAllChromaticFeature
 				}
             }
         }
+		// for debugging:
+		// System.out.println("all feat : " + Arrays.stream(result).mapToObj(x -> String.format("%.7f", x)).toList());
 		return result;
 	}
 }

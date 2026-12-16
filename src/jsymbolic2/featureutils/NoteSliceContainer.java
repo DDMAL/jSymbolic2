@@ -1158,7 +1158,7 @@ public class NoteSliceContainer {
 			LinkedList<LinkedList<Double>>[][] rhythmic_values_by_TnC,
 			int n_slice) {
 		// Initialize smallest rhythmic value to largest possible value
-		double smallest_rhythmic_value = 48.0;
+		double smallest_rhythmic_value = 0;
 
 		// Iterate through list of rhythmic values in the current slice to find the
 		// smallest
@@ -1167,6 +1167,8 @@ public class NoteSliceContainer {
 				LinkedList<Double> vals_in_slice = vals_in_channel.get(n_slice);
 				for (double current_val : vals_in_slice)
 					if (current_val < smallest_rhythmic_value)
+						smallest_rhythmic_value = current_val;
+					else if (smallest_rhythmic_value == 0)
 						smallest_rhythmic_value = current_val;
 			}
 		return smallest_rhythmic_value;

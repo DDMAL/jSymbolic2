@@ -76,6 +76,8 @@ public class TriadAllChromaticFeature
                 result[i] += other_feature_values[0][i] + other_feature_values[1][i] + other_feature_values[2][i];
             }
         }
+		// for debugging:
+		// System.out.println("all feat : " + Arrays.stream(result).mapToObj(x -> String.format("%.7f", x)).toList());
 		return result;
 	}
 }

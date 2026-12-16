@@ -535,7 +535,6 @@ public class VerticalSonorityContainer {
         for (int i = 0; i < result.length; i++){
             result[i] = unique_sons_by_lowest_pitch.get(i).toArray(new int[0][]);
         }
-
         return result;
     }
 
@@ -549,14 +548,14 @@ public class VerticalSonorityContainer {
      * @return                              A weighted histogram of the prevalence of the unique sonorities
      */
     private double[][] initializeHistogramByLowestNote(
-        int[][] all_sonorities,
-        int[][][] unique_sons_by_lowest_note) {
-        
+            int[][] all_sonorities,
+            int[][][] unique_sons_by_lowest_note) {
+
         int NUMBER_OF_PITCH_CLASSES = unique_sons_by_lowest_note.length;
 
         double[][] histogram = new double[NUMBER_OF_PITCH_CLASSES][];
         if (sonority_durations.isEmpty()) return histogram;
-        
+
         // Iterate through lowest note pitch classes
         for (int k = 0; k < NUMBER_OF_PITCH_CLASSES; k++){
             histogram[k] = new double[unique_sons_by_lowest_note[k].length];
@@ -564,12 +563,14 @@ public class VerticalSonorityContainer {
             for (int i = 0; i < unique_sons_by_lowest_note[k].length; i++){
                 // Iterate through all sonorities
                 for (int j= 0; j < all_sonorities.length; j++){
-                    // Check if the intervals in unique_sonorities match those from sonorities
-                    if (Arrays.equals(unique_sons_by_lowest_note[k][i],
-                        Arrays.copyOfRange(all_sonorities[j], 1, n_vson))){
-                        // Scale by duration
-                        histogram[k][i] += sonority_durations.get(j);
-                    }
+                    if (all_sonorities[j][0] % 12 == k) // if lowest note matches
+                        // System.out.println("son= " + Arrays.toString(unique_sons_by_lowest_note[k][i]) + " | all_son = " + Arrays.toString(Arrays.copyOfRange(all_sonorities[j], 1, n_vson)) + " ==> " + (Arrays.equals(unique_sons_by_lowest_note[k][i], Arrays.copyOfRange(all_sonorities[j], 1, n_vson))));
+                        // Check if the intervals in unique_sonorities match those from sonorities
+                        if (Arrays.equals(unique_sons_by_lowest_note[k][i],
+                            Arrays.copyOfRange(all_sonorities[j], 1, n_vson))){
+                                // Scale by duration
+                                histogram[k][i] += sonority_durations.get(j);
+                        }
                 }
             }
         }
@@ -676,9 +677,12 @@ public class VerticalSonorityContainer {
                 return false;
             }
 
-            // If all allowed intervals were checked, but not all intervals in the sonority
+            // If all allowed intervals were checked
             if (alwd_id == allowed_intervals.length) {
-                return false;
+                if((son_id < sonority.length - 1 && sonority[son_id + 1] == -1)
+                    || son_id == sonority.length - 1)
+                    return true; // returns true if all sonority intervals were checked
+                return false; // returns false if unchecked intervals remain
             }
         }
 

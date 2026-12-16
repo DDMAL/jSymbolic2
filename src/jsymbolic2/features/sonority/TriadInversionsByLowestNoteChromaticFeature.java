@@ -105,6 +105,8 @@ public class TriadInversionsByLowestNoteChromaticFeature
                 }
             }
         }
+		// For debugging:
+		// System.out.println("by lowest: " + Arrays.toString(IntStream.range(9, 12).mapToDouble(j -> IntStream.iterate(j, x -> x + 12).limit(12).mapToDouble(x -> result[x]).sum()).mapToObj(x -> String.format("%.7f", x)).toArray()));
 		return result;
 	}
 }

@@ -73,7 +73,7 @@ public class TriadRootPositionChromaticFeature
 		Arrays.fill(result, 0.0);
 		if (sequence_info != null)
 		{   
-            // Only looks at simple intervals, this will get accurate results for large sonorities
+            // Only looks at simple intervals, this will get more accurate results for large sonorities
             int[][] unique_sonorities = sequence_info.unique_vertical_sonorities_chromatic_simple;
             double[] sonority_prevalence = sequence_info.vertical_sonority_histogram_chromatic_simple;
 
@@ -89,10 +89,10 @@ public class TriadRootPositionChromaticFeature
                 if (count_min) {
                     result[0] += sonority_prevalence[i];
                 } else {
-                // Boolean that determines whether or not the current sonority is a major triad in root position.
-				// Checks if it contains a major third and a perfect fifth. Octaves are allowed but not required.
-                boolean count_maj = VerticalSonorityContainer.containsAllOf(unique_sonorities[i], new int[] {4, 7}) &&
-				VerticalSonorityContainer.containsOnly(unique_sonorities[i], new int[] {0, 4, 7, 12});
+					// Boolean that determines whether or not the current sonority is a major triad in root position.
+					// Checks if it contains a major third and a perfect fifth. Octaves are allowed but not required.
+					boolean count_maj = VerticalSonorityContainer.containsAllOf(unique_sonorities[i], new int[] {4, 7}) &&
+					VerticalSonorityContainer.containsOnly(unique_sonorities[i], new int[] {0, 4, 7, 12});
 
 					// If it is a major triad in root position, add it to the second element of result
 					if (count_maj) {
