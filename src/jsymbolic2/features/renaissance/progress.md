@@ -530,7 +530,6 @@ Length 12 * 5 = 60. This feature represents a 12x5 matrix that is flattened row-
 
 - Tetrads: inversions of dim7 don't make sense, but current logic sort of requires it to be taken into account. Maybe completely separate it out
 - Transitions between sonorities
-- Renormalize features for triads/tetrads by lowest note
 - Average duration per sonority type
 
 ## Cadence Features
