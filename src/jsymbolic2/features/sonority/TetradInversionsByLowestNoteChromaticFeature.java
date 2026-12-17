@@ -29,7 +29,7 @@ public class TetradInversionsByLowestNoteChromaticFeature
 		String code = "Son-62";
 		String description = "to do";
 		boolean is_sequential = true;
-		int dimensions = 480;
+		int dimensions = 420;
 		definition = new FeatureDefinition(name, code, description, is_sequential, dimensions, jsymbolic2.Main.SOFTWARE_NAME_AND_VERSION);
 		dependencies = null;
 		offsets = null;
