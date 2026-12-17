@@ -732,6 +732,7 @@ public final class FeatureExtractorAccess
 			new TetradSecondInversionDiatonicFeature(),
 			new TetradThirdInversionChromaticFeature(),
 			new TetradThirdInversionDiatonicFeature(),
+			new TetradDiminishedSeventhChromaticFeature(),
 			new TetradAllChromaticFeature(),
 			new TetradAllDiatonicFeature(),
 			new SonorityWithSpecificCompoundChromaticIntervalFeature(),

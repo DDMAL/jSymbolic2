@@ -25,7 +25,7 @@ public class SparseChromaticSonorityByLowestNoteSimpleFeature
 	public SparseChromaticSonorityByLowestNoteSimpleFeature()
 	{
 		String name = "Sparsity of Chromatic Sonorities by Lowest Note Pitch Class (Simple)";
-		String code = "Son-54";
+		String code = "Son-55";
 		String description = "to do";
 		boolean is_sequential = true;
 		int dimensions = 72;

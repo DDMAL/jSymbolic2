@@ -48,7 +48,7 @@ public class TetradThirdInversionChromaticFeature
 		String code = "Son-39";
 		String description = "Proportion of simple chromatic sonorities whose intervals consist of a second, a fourth, a sixth and (optionally) an octave.";
 		boolean is_sequential = true;
-		int dimensions = 8;
+		int dimensions = 7;
 		definition = new FeatureDefinition(name, code, description, is_sequential, dimensions, jsymbolic2.Main.SOFTWARE_NAME_AND_VERSION);
 		dependencies = null;
 		offsets = null;
@@ -79,7 +79,7 @@ public class TetradThirdInversionChromaticFeature
 									double[][] other_feature_values )
 	throws Exception
 	{
-		double[] result = new double[8];
+		double[] result = new double[7];
 		Arrays.fill(result, 0.0);
 		if (sequence_info != null)
 		{   
@@ -93,7 +93,7 @@ public class TetradThirdInversionChromaticFeature
 				{2, 5, 9}, // Minor Seventh
 				{2, 5, 8}, // Half-diminished Seventh
 				{1, 5, 8}, // Major Seventh
-				{3, 6, 9}, // Diminished Seventh
+				// {3, 6, 9},  Diminished Seventh not included as inversions are not distinguishable from midi pitch information
 				{1, 4, 8}, // Minor Major Seventh
 				{1, 5, 9}, // Augmented Major Seventh
 			};
@@ -127,7 +127,7 @@ public class TetradThirdInversionChromaticFeature
                 }
             }
 			// Set last element of result to combined prevalence of tetrads
-			result[7] = Arrays.stream(result).sum();
+			result[6] = Arrays.stream(result).sum();
         }
 		return result;
 	}

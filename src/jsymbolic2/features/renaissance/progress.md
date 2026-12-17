@@ -62,28 +62,29 @@
     - [Son-38: Prevalence of Second Inversion Tetrads (Diatonic) ✓](#son-38-prevalence-of-second-inversion-tetrads-diatonic-)
     - [Son-39: Prevalence of Third Inversion Tetrads (Chromatic) ✓](#son-39-prevalence-of-third-inversion-tetrads-chromatic-)
     - [Son-40: Prevalence of Third Inversion Tetrads (Diatonic) ✓](#son-40-prevalence-of-third-inversion-tetrads-diatonic-)
-    - [Son-41: Prevalence of All Tetrads (Chromatic) ✓](#son-41-prevalence-of-all-tetrads-chromatic-)
-    - [Son-42: Prevalence of All Tetrads (Diatonic) ✓](#son-42-prevalence-of-all-tetrads-diatonic-)
-    - [Son-43: Prevalence of Sonorities With Specific Chromatic Intervals (Compound) ✓](#son-43-prevalence-of-sonorities-with-specific-chromatic-intervals-compound-)
-    - [Son-44: Prevalence of Sonorities With Specific Chromatic Intervals (Simple) ✓](#son-44-prevalence-of-sonorities-with-specific-chromatic-intervals-simple-)
-    - [Son-45: Prevalence of Sonorities With Specific Diatonic Intervals (Compound) ✓](#son-45-prevalence-of-sonorities-with-specific-diatonic-intervals-compound-)
-    - [Son-46: Prevalence of Sonorities With Specific Diatonic Intervals (Simple) ✓](#son-46-prevalence-of-sonorities-with-specific-diatonic-intervals-simple-)
-    - [Son-47: Prevalence of Sonorities With Two Specific Chromatic Intervals (Simple) ✓](#son-47-prevalence-of-sonorities-with-two-specific-chromatic-intervals-simple-)
-    - [Son-48: Prevalence of Sonorities With Two Specific Diatonic Intervals (Simple) ✓](#son-48-prevalence-of-sonorities-with-two-specific-diatonic-intervals-simple-)
-    - [Son-49: Unique Chromatic Sonorities by Lowest Note Pitch Class (Compound) ✓](#son-49-unique-chromatic-sonorities-by-lowest-note-pitch-class-compound-)
-    - [Son-50: Unique Chromatic Sonorities by Lowest Note Pitch Class (Simple) ✓](#son-50-unique-chromatic-sonorities-by-lowest-note-pitch-class-simple-)
-    - [Son-51: Unique Diatonic Sonorities by Lowest Note Pitch Class (Compound) ✓](#son-51-unique-diatonic-sonorities-by-lowest-note-pitch-class-compound-)
-    - [Son-52: Unique Diatonic Sonorities by Lowest Note Pitch Class (Simple) ✓](#son-52-unique-diatonic-sonorities-by-lowest-note-pitch-class-simple-)
-    - [Son-53: Sparsity of Chromatic Sonorities by Lowest Note Pitch Class (Compound) ✓](#son-53-sparsity-of-chromatic-sonorities-by-lowest-note-pitch-class-compound-)
-    - [Son-54: Sparsity of Chromatic Sonorities by Lowest Note Pitch Class (Simple) ✓](#son-54-sparsity-of-chromatic-sonorities-by-lowest-note-pitch-class-simple-)
-    - [Son-55: Sparsity of Diatonic Sonorities by Lowest Note Pitch Class (Compound) ✓](#son-55-sparsity-of-diatonic-sonorities-by-lowest-note-pitch-class-compound-)
-    - [Son-56: Sparsity of Diatonic Sonorities by Lowest Note Pitch Class (Simple) ✓](#son-56-sparsity-of-diatonic-sonorities-by-lowest-note-pitch-class-simple-)
-    - [Son-57: Prevalence of Chromatic Intervals by Lowest Note Pitch Class](#son-57-prevalence-of-chromatic-intervals-by-lowest-note-pitch-class)
-    - [Son-58: Prevalence of Diatonic Intervals by Lowest Note Pitch Class](#son-58-prevalence-of-diatonic-intervals-by-lowest-note-pitch-class)
-    - [Son-59: Prevalence of Chromatic Triad Inversions by Lowest Note Pitch Class](#son-59-prevalence-of-chromatic-triad-inversions-by-lowest-note-pitch-class)
-    - [Son-60: Prevalence of Diatonic Triad Inversions by Lowest Note Pitch Class](#son-60-prevalence-of-diatonic-triad-inversions-by-lowest-note-pitch-class)
-    - [Son-61: Prevalence of Chromatic Tetrad Inversions by Lowest Note Pitch Class](#son-61-prevalence-of-chromatic-tetrad-inversions-by-lowest-note-pitch-class)
-    - [Son-62: Prevalence of Diatonic Tetrad Inversions by Lowest Note Pitch Class](#son-62-prevalence-of-diatonic-tetrad-inversions-by-lowest-note-pitch-class)
+    - [Son-41: Prevalence of Diminished Seventh Tetrads (Chromatic) ✓](#son-41-prevalence-of-diminished-seventh-tetrads-chromatic-)
+    - [Son-42: Prevalence of All Tetrads (Chromatic) ✓](#son-42-prevalence-of-all-tetrads-chromatic-)
+    - [Son-43: Prevalence of All Tetrads (Diatonic) ✓](#son-43-prevalence-of-all-tetrads-diatonic-)
+    - [Son-44: Prevalence of Sonorities With Specific Chromatic Intervals (Compound) ✓](#son-44-prevalence-of-sonorities-with-specific-chromatic-intervals-compound-)
+    - [Son-45: Prevalence of Sonorities With Specific Chromatic Intervals (Simple) ✓](#son-45-prevalence-of-sonorities-with-specific-chromatic-intervals-simple-)
+    - [Son-46: Prevalence of Sonorities With Specific Diatonic Intervals (Compound) ✓](#son-46-prevalence-of-sonorities-with-specific-diatonic-intervals-compound-)
+    - [Son-47: Prevalence of Sonorities With Specific Diatonic Intervals (Simple) ✓](#son-47-prevalence-of-sonorities-with-specific-diatonic-intervals-simple-)
+    - [Son-48: Prevalence of Sonorities With Two Specific Chromatic Intervals (Simple) ✓](#son-48-prevalence-of-sonorities-with-two-specific-chromatic-intervals-simple-)
+    - [Son-49: Prevalence of Sonorities With Two Specific Diatonic Intervals (Simple) ✓](#son-49-prevalence-of-sonorities-with-two-specific-diatonic-intervals-simple-)
+    - [Son-50: Unique Chromatic Sonorities by Lowest Note Pitch Class (Compound) ✓](#son-50-unique-chromatic-sonorities-by-lowest-note-pitch-class-compound-)
+    - [Son-51: Unique Chromatic Sonorities by Lowest Note Pitch Class (Simple) ✓](#son-51-unique-chromatic-sonorities-by-lowest-note-pitch-class-simple-)
+    - [Son-52: Unique Diatonic Sonorities by Lowest Note Pitch Class (Compound) ✓](#son-52-unique-diatonic-sonorities-by-lowest-note-pitch-class-compound-)
+    - [Son-53: Unique Diatonic Sonorities by Lowest Note Pitch Class (Simple) ✓](#son-53-unique-diatonic-sonorities-by-lowest-note-pitch-class-simple-)
+    - [Son-54: Sparsity of Chromatic Sonorities by Lowest Note Pitch Class (Compound) ✓](#son-54-sparsity-of-chromatic-sonorities-by-lowest-note-pitch-class-compound-)
+    - [Son-55: Sparsity of Chromatic Sonorities by Lowest Note Pitch Class (Simple) ✓](#son-55-sparsity-of-chromatic-sonorities-by-lowest-note-pitch-class-simple-)
+    - [Son-56: Sparsity of Diatonic Sonorities by Lowest Note Pitch Class (Compound) ✓](#son-56-sparsity-of-diatonic-sonorities-by-lowest-note-pitch-class-compound-)
+    - [Son-57: Sparsity of Diatonic Sonorities by Lowest Note Pitch Class (Simple) ✓](#son-57-sparsity-of-diatonic-sonorities-by-lowest-note-pitch-class-simple-)
+    - [Son-58: Prevalence of Chromatic Intervals by Lowest Note Pitch Class](#son-58-prevalence-of-chromatic-intervals-by-lowest-note-pitch-class)
+    - [Son-59: Prevalence of Diatonic Intervals by Lowest Note Pitch Class](#son-59-prevalence-of-diatonic-intervals-by-lowest-note-pitch-class)
+    - [Son-60: Prevalence of Chromatic Triad Inversions by Lowest Note Pitch Class](#son-60-prevalence-of-chromatic-triad-inversions-by-lowest-note-pitch-class)
+    - [Son-61: Prevalence of Diatonic Triad Inversions by Lowest Note Pitch Class](#son-61-prevalence-of-diatonic-triad-inversions-by-lowest-note-pitch-class)
+    - [Son-62: Prevalence of Chromatic Tetrad Inversions by Lowest Note Pitch Class](#son-62-prevalence-of-chromatic-tetrad-inversions-by-lowest-note-pitch-class)
+    - [Son-63: Prevalence of Diatonic Tetrad Inversions by Lowest Note Pitch Class](#son-63-prevalence-of-diatonic-tetrad-inversions-by-lowest-note-pitch-class)
     - [Further ideas](#further-ideas)
   - [Cadence Features](#cadence-features)
     - [Number of Candidate Cadences ==\> should probably be scaled to something](#number-of-candidate-cadences--should-probably-be-scaled-to-something)
@@ -364,18 +365,19 @@ Combined prevalence of simple diatonic sonorities that represent triads in root 
 
 ### Son-33: Prevalence of Root Position Tetrads (Chromatic) ✓
 
-Proportion of simple chromatic sonorities whose intervals consist of a third, a fifth, a seventh and (optionally) an octave. Returns an array with eight elements: the first seven represent the prevalences of specific types of tetrads in root position, whilst the eighth element corresponds to their combined prevalence. The array can be represented as follows:
+Proportion of simple chromatic sonorities whose intervals consist of a third, a fifth, a seventh and (optionally) an octave. Returns an array with seven elements: the first six represent the prevalences of specific types of tetrads in root position, whilst the eighth element corresponds to their combined prevalence. The array can be represented as follows:
 
 0: "Dominanth seventh"       -> 4, 7, 10, (12)  
 1: "Minor seventh"           -> 3, 7, 10, (12)  
 2: "Half-diminished seventh" -> 3, 6, 10, (12)  
 3: "Major seventh"           -> 4, 7, 11, (12)  
-4: "Diminished seventh"      -> 3, 6, 9,  (12)  
-5: "Minor-major seventh"     -> 3, 7, 11, (12)  
-6: "Augmented major seventh" -> 4, 8, 11, (12)  
-7: Combined
+4: "Minor-major seventh"     -> 3, 7, 11, (12)  
+5: "Augmented major seventh" -> 4, 8, 11, (12)  
+6: Combined
 
 Where the index in the feature array is listed first, followed by the type of tetrad and the required intervals. The chromatic interval of 12, i.e. the octave, is always included in brackets because it is allowed, but not required. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority represents a tetrad in the desired inversion. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
+
+Diminished seventh chords are excluded for the reason that all inversions of diminished seventh chords are enharmonically identical to eachother. This means that within the logic of this feature, it is impossible to determine the specific inversion of the diminished seventh chord.
 
 ### Son-34: Prevalence of Root Position Tetrads (Diatonic) ✓
 
@@ -383,18 +385,19 @@ Proportion of simple diatonic sonorities whose intervals consist of a third, a f
 
 ### Son-35: Prevalence of First Inversion Tetrads (Chromatic) ✓
 
-Proportion of simple chromatic sonorities whose intervals consist of a third, a fifth, a sixth and (optionally) an octave. Returns an array with eight elements: the first seven represent the prevalences of specific types of tetrads in first inversion, whilst the eighth element corresponds to their combined prevalence. The array can be represented as follows:
+Proportion of simple chromatic sonorities whose intervals consist of a third, a fifth, a sixth and (optionally) an octave. Returns an array with seven elements: the first six represent the prevalences of specific types of tetrads in first inversion, whilst the eighth element corresponds to their combined prevalence. The array can be represented as follows:
 
 0: "Dominanth seventh"       -> 3, 6, 8, (12)  
 1: "Minor seventh"           -> 4, 7, 9, (12)  
 2: "Half-diminished seventh" -> 3, 7, 9, (12)  
 3: "Major seventh"           -> 3, 7, 8, (12)  
-4: "Diminished seventh"      -> 3, 6, 9, (12)  
-5: "Minor-major seventh"     -> 4, 8, 9, (12)  
-6: "Augmented major seventh" -> 4, 7, 8, (12)  
-7: Combined
+4: "Minor-major seventh"     -> 4, 8, 9, (12)  
+5: "Augmented major seventh" -> 4, 7, 8, (12)  
+6: Combined
 
 Where the index in the feature array is listed first, followed by the type of tetrad and the required intervals. The chromatic interval of 12, i.e. the octave, is always included in brackets because it is allowed, but not required. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority represents a tetrad in the desired inversion. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
+
+Diminished seventh chords are excluded for the reason that all inversions of diminished seventh chords are enharmonically identical to eachother. This means that within the logic of this feature, it is impossible to determine the specific inversion of the diminished seventh chord.
 
 ### Son-36: Prevalence of First Inversion Tetrads (Diatonic) ✓
 
@@ -402,18 +405,19 @@ Proportion of simple diatonic sonorities whose intervals consist of a third, a f
 
 ### Son-37: Prevalence of Second Inversion Tetrads (Chromatic) ✓
 
-Proportion of simple chromatic sonorities whose intervals consist of a third, a fourth, a sixth and (optionally) an octave. Returns an array with eight elements: the first seven represent the prevalences of specific types of tetrads in second inversion, whilst the eighth element corresponds to their combined prevalence. The array can be represented as follows:
+Proportion of simple chromatic sonorities whose intervals consist of a third, a fourth, a sixth and (optionally) an octave. Returns an array with seven elements: the first six represent the prevalences of specific types of tetrads in second inversion, whilst the eighth element corresponds to their combined prevalence. The array can be represented as follows:
 
 0: "Dominanth seventh"       -> 3, 5, 9, (12)  
 1: "Minor seventh"           -> 3, 5, 8, (12)  
 2: "Half-diminished seventh" -> 4, 6, 9, (12)  
 3: "Major seventh"           -> 4, 5, 9, (12)  
-4: "Diminished seventh"      -> 3, 6, 9, (12)  
-5: "Minor-major seventh"     -> 4, 5, 8, (12)  
-6: "Augmented major seventh" -> 3, 4, 8, (12)  
-7: Combined
+4: "Minor-major seventh"     -> 4, 5, 8, (12)  
+5: "Augmented major seventh" -> 3, 4, 8, (12)  
+6: Combined
 
 Where the index in the feature array is listed first, followed by the type of tetrad and the required intervals. The chromatic interval of 12, i.e. the octave, is always included in brackets because it is allowed, but not required. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority represents a tetrad in the desired inversion. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
+
+Diminished seventh chords are excluded for the reason that all inversions of diminished seventh chords are enharmonically identical to eachother. This means that within the logic of this feature, it is impossible to determine the specific inversion of the diminished seventh chord.
 
 ### Son-38: Prevalence of Second Inversion Tetrads (Diatonic) ✓
 
@@ -421,114 +425,118 @@ Proportion of simple diatonic sonorities whose intervals consist of a third, a f
 
 ### Son-39: Prevalence of Third Inversion Tetrads (Chromatic) ✓
 
-Proportion of simple chromatic sonorities whose intervals consist of a second, a fourth, a sixth and (optionally) an octave. Returns an array with eight elements: the first seven represent the prevalences of specific types of tetrads in third inversion, whilst the eighth element corresponds to their combined prevalence. The array can be represented as follows:
+Proportion of simple chromatic sonorities whose intervals consist of a second, a fourth, a sixth and (optionally) an octave. Returns an array with seven elements: the first six represent the prevalences of specific types of tetrads in third inversion, whilst the eighth element corresponds to their combined prevalence. The array can be represented as follows:
 
 0: "Dominanth seventh"       -> 2, 6, 9, (12)  
 1: "Minor seventh"           -> 2, 5, 9, (12)  
 2: "Half-diminished seventh" -> 2, 5, 8, (12)  
 3: "Major seventh"           -> 1, 5, 8, (12)  
-4: "Diminished seventh"      -> 3, 6, 9, (12)  
-5: "Minor-major seventh"     -> 1, 4, 8, (12)  
-6: "Augmented major seventh" -> 1, 5, 9, (12)  
-7: Combined
+4: "Minor-major seventh"     -> 1, 4, 8, (12)  
+5: "Augmented major seventh" -> 1, 5, 9, (12)  
+6: Combined
 
 Where the index in the feature array is listed first, followed by the type of tetrad and the required intervals. The chromatic interval of 12, i.e. the octave, is always included in brackets because it is allowed, but not required. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority represents a tetrad in the desired inversion. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
+
+Diminished seventh chords are excluded for the reason that all inversions of diminished seventh chords are enharmonically identical to eachother. This means that within the logic of this feature, it is impossible to determine the specific inversion of the diminished seventh chord.
 
 ### Son-40: Prevalence of Third Inversion Tetrads (Diatonic) ✓
 
 Proportion of simple diatonic sonorities whose intervals consist of a second, a fourth, a sixth and (optionally) an octave. Returns an array with only one element, as diatonic intervals don't distinguish between minor/major variants. Thirds inversion tetrads are defined as vertical sonorities that must contain diatonic intervals 2, 4 and 6 and that may contain diatonic interval 8 as well, but no others. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority represents a tetrad in the desired inversion. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
 
-### Son-41: Prevalence of All Tetrads (Chromatic) ✓
+### Son-41: Prevalence of Diminished Seventh Tetrads (Chromatic) ✓
 
-Sum of the prevalences of simple chromatic sonorities that represent tetrads in root position, first inversion, second inversion and third inversion. Returns an array with eight elements: the first seven represent the prevalences of specific types of tetrads in third inversion, whilst the eighth element corresponds to their combined prevalence. The seven types of tetrads are, respectively, dominanth seventh, minor seventh, half-diminished seventh, major seventh, diminshed seventh, minor-major seventh and augmented major seventh. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority represents a tetrad of the desired type. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
+Proportion of simple chromatic sonorities whose intervals consist of a minor third, tritone, major sixth and (optionally) an octave. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority represents a tetrad in the desired inversion. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
 
-### Son-42: Prevalence of All Tetrads (Diatonic) ✓
+### Son-42: Prevalence of All Tetrads (Chromatic) ✓
+
+Sum of the prevalences of simple chromatic sonorities that represent tetrads in root position, first inversion, second inversion and third inversion. Returns an array with seven elements: the first six represent the prevalences of specific types of tetrads in third inversion, whilst the eighth element corresponds to their combined prevalence. The seven types of tetrads are, respectively, dominanth seventh, minor seventh, half-diminished seventh, major seventh, minor-major seventh and augmented major seventh. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority represents a tetrad of the desired type. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
+
+### Son-43: Prevalence of All Tetrads (Diatonic) ✓
 
 Sum of the prevalences of simple diatonic sonorities that represent tetrads in root position, first inversion, second inversion and third inversion Returns an array with only one element, as diatonic intervals don't distinguish between minor/major variants. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority represents a tetrad. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
 
-### Son-43: Prevalence of Sonorities With Specific Chromatic Intervals (Compound) ✓
+### Son-44: Prevalence of Sonorities With Specific Chromatic Intervals (Compound) ✓
 
 Returns an array with 111 elements where element i indicates the prevalence of all sonorities containing compound chromatic interval i+1. Intervals larger than 111 (10 octaves) are ignored. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority contains compound chromatic interval i+1. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
 
-### Son-44: Prevalence of Sonorities With Specific Chromatic Intervals (Simple) ✓
+### Son-45: Prevalence of Sonorities With Specific Chromatic Intervals (Simple) ✓
 
 Returns an array with 12 elements where element i indicates the prevalence of all sonorities containing simple chromatic interval i+1. Unisons are not included, as the vertical sonority representations exclude duplicate pitch classes, but octaves are included, so that simple chromatic intervals 1 through 12 are represented. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority contains simple chromatic interval i+1. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
 
-### Son-45: Prevalence of Sonorities With Specific Diatonic Intervals (Compound) ✓
+### Son-46: Prevalence of Sonorities With Specific Diatonic Intervals (Compound) ✓
 
 Returns an array with 70 elements where element i indicates the prevalence of all sonorities containing compound diatonic interval i+2. Intervals larger than 71 (10 octaves) are ignored. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority contains compound diatonic interval i+1. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
 
-### Son-46: Prevalence of Sonorities With Specific Diatonic Intervals (Simple) ✓
+### Son-47: Prevalence of Sonorities With Specific Diatonic Intervals (Simple) ✓
 
 Returns an array with 7 elements where element i indicates the prevalence of all sonorities containing simple diatonic interval i+2. Unisons are not included, as the vertical sonority representations exclude duplicate pitch classes, but octaves are included, so that simple diatonic intervals 2 through 8 are represented. Prevalence of sonorities is calculated in relation to the piece duration. Values returned by this function should therefore be interpreted as percentages of the total duration of the piece for which the sonority contains simple diatonic interval i+2. Note that sonorities consisting of 0 pitches (i.e. where all voices are resting) are not considered, not for this feature, nor for the total duration of the piece.
 
-### Son-47: Prevalence of Sonorities With Two Specific Chromatic Intervals (Simple) ✓
+### Son-48: Prevalence of Sonorities With Two Specific Chromatic Intervals (Simple) ✓
 
 Returns a list with 66 elements, that each represent the prevalence of a combination of two specific simple chromatic intervals. This can be seen as constructing a strictly upper-triangular 12x12 matrix of all possible combinations of two different simple chromatic intervals (1-12). This matrix is then converted to a list in a row-wise manner. In the resulting array, each element i corresponds to the prevalence of a sonority that contains interval x = 11 - (sqrt(521 - 8i)-1) // 2, and a second interval y = x(x-23)/2+13+i. Or, more simply: the first element represents matrix coordinate (0,1), and the following elements are found by traversing the strictly upper triangular matrix row-wise, this means that elements 0 -> 10 (the first 11 elements) contain interval combinations (1,2) through (1,12), elements 11 -> 20 (the next 10 elements) contain interval combinations (2, 3) through (2,12), elements 21 -> 29 (the next 9 elements) contain interval combinations (3,4) through (3,12) and so on.
 
-### Son-48: Prevalence of Sonorities With Two Specific Diatonic Intervals (Simple) ✓
+### Son-49: Prevalence of Sonorities With Two Specific Diatonic Intervals (Simple) ✓
 
 Returns a list with 21 elements, where element i indicates the prevalence of all sonorities containing two specific simple chromatic intervals. This can be seen as constructing a strictly upper-triangular 7x7 matrix of all possible combinations of two different simple diatonic intervals (2-8). This matrix is then converted to a list in a row-wise manner. In the resulting array, each element i corresponds to the prevalence of a sonority with interval x = 7 - (sqrt(161 - 8i)-1) // 2, and a second interval y = x(x-15)/2+16+i. Or, more simply: the first element represents matrix coordinate (0,1), and the following elements are found by traversing the strictly upper triangular matrix row-wise, this means that elements 0 -> 5 (the first 6 elements) contain interval combinations (2,3) through (2,8), elements 5 -> 10 (the next 5 elements) contain interval combinations (3, 4) through (3,8), elements 11 -> 14 (the next 4 elements) hold interval combinations (4,5) through (4,8) and so on.
 
-### Son-49: Unique Chromatic Sonorities by Lowest Note Pitch Class (Compound) ✓
+### Son-50: Unique Chromatic Sonorities by Lowest Note Pitch Class (Compound) ✓
 
 Length 12, element i represents total number of unique chromatic sonorities consisting of compound intervals that have a lowest note of pitch class i.
 
-### Son-50: Unique Chromatic Sonorities by Lowest Note Pitch Class (Simple) ✓
+### Son-51: Unique Chromatic Sonorities by Lowest Note Pitch Class (Simple) ✓
 
 Length 12, element i represents total number of unique chromatic sonorities consisting of simple intervals that have a lowest note of pitch class i.
 
-### Son-51: Unique Diatonic Sonorities by Lowest Note Pitch Class (Compound) ✓
+### Son-52: Unique Diatonic Sonorities by Lowest Note Pitch Class (Compound) ✓
 
 Length 12, element i represents total number of unique diatonic sonorities consisting of compound intervals that have a lowest note of pitch class i.
 
-### Son-52: Unique Diatonic Sonorities by Lowest Note Pitch Class (Simple) ✓
+### Son-53: Unique Diatonic Sonorities by Lowest Note Pitch Class (Simple) ✓
 
 Length 12, element i represents total number of unique diatonic sonorities consisting of simple intervals that have a lowest note of pitch class i.
 
-### Son-53: Sparsity of Chromatic Sonorities by Lowest Note Pitch Class (Compound) ✓
+### Son-54: Sparsity of Chromatic Sonorities by Lowest Note Pitch Class (Compound) ✓
 
 Length 12 * 6 = 72. Elements 0-5 represent the prevalence of sonorities with 1-6 unique compound chromatic intervals that have a lowest note with pitch class 0. Elements 6-11 represent the prevalence of sonorities with 1-6 unique compound chromatic intervals that have a lowest note with pitch class 1 and so on. Essentially, the feature value is a 12 x 6 matrix where the row index represents the lowest note pitch class, whilst the column index represents the number of unique intervals. This matrix is flattened row-wise to obtain the feature values.
 
-### Son-54: Sparsity of Chromatic Sonorities by Lowest Note Pitch Class (Simple) ✓
+### Son-55: Sparsity of Chromatic Sonorities by Lowest Note Pitch Class (Simple) ✓
 
 Length 12 * 6 = 72. Elements 0-5 represent the prevalence of sonorities with 1-6 unique simple chromatic intervals that have a lowest note with pitch class 0. Elements 6-11 represent the prevalence of sonorities with 1-6 unique simple chromatic intervals that have a lowest note with pitch class 1 and so on. Essentially, the feature value is a 12 x 6 matrix where the row index represents the lowest note pitch class, whilst the column index represents the number of unique intervals. This matrix is flattened row-wise to obtain the feature values.
 
-### Son-55: Sparsity of Diatonic Sonorities by Lowest Note Pitch Class (Compound) ✓
+### Son-56: Sparsity of Diatonic Sonorities by Lowest Note Pitch Class (Compound) ✓
 
 Length 12 * 6 = 72. Elements 0-5 represent the prevalence of sonorities with 1-6 unique compound diatonic intervals that have a lowest note with pitch class 0. Elements 6-11 represent the prevalence of sonorities with 1-6 unique compound diatonic intervals that have a lowest note with pitch class 1 and so on. Essentially, the feature value is a 12 x 6 matrix where the row index represents the lowest note pitch class, whilst the column index represents the number of unique intervals. This matrix is flattened row-wise to obtain the feature values.
 
-### Son-56: Sparsity of Diatonic Sonorities by Lowest Note Pitch Class (Simple) ✓
+### Son-57: Sparsity of Diatonic Sonorities by Lowest Note Pitch Class (Simple) ✓
 
 Length 12 * 6 = 72. Elements 0-5 represent the prevalence of sonorities with 1-6 unique simple diatonic intervals that have a lowest note with pitch class 0. Elements 6-11 represent the prevalence of sonorities with 1-6 unique simple diatonic intervals that have a lowest note with pitch class 1 and so on. Essentially, the feature represebts a 12 x 6 matrix where the row index represents the lowest note pitch class, whilst the column index represents the number of unique intervals. This matrix is flattened row-wise to obtain the feature values.
 
-### Son-57: Prevalence of Chromatic Intervals by Lowest Note Pitch Class
+### Son-58: Prevalence of Chromatic Intervals by Lowest Note Pitch Class
 
 Length 12 * 12 = 144. Elements 0-11 represent the prevalence of sonorities with simple chromatic intervals 1-12 that have a lowest note with pitch class 0. Elements 12-23 represent the prevalence of sonorities with simple chromatic intervals 1-12 that have a lowest note with pitch class 1 and so on. Essentially, the feature represents a 12x12 matrix where the row index represents the lowest note pitch class, whilst the column index represents the specific chromatic interval contained in the sonority. This matrix is flattened row-wise to obtain the feature values.
 
-### Son-58: Prevalence of Diatonic Intervals by Lowest Note Pitch Class
+### Son-59: Prevalence of Diatonic Intervals by Lowest Note Pitch Class
 
 Length 12 * 7 = 84. Elements 0-6 represent the prevalence of sonorities with simple diatonic intervals 2-8 that have a lowest note with pitch class 0. Elements 7-13 represent the prevalence of sonorities with simple diatonic intervals 2-8 that have a lowest note with pitch class 1 and so on. Essentially, the feature represents a 12x7 matrix where the row index represents the lowest note pitch class, whilst the column index represents the specific diatonic interval contained in the sonority. This matrix is flattened row-wise to obtain the feature values.
 
-### Son-59: Prevalence of Chromatic Triad Inversions by Lowest Note Pitch Class
+### Son-60: Prevalence of Chromatic Triad Inversions by Lowest Note Pitch Class
 
 Length 12 * 12 = 144. This feature represents a 12x12 matrix that is flattened row-wise to obtain the feature values. Each row index of the matrix corresponds to the pitch class of the lowest note. The elements of each row represent the following, in order: the prevalence of root position minor triads, the prevalence of root position major triads, the combined prevalence of root position triads, the prevalence of first inversion minor triads, the prevalence of first inversion major triads, the combined prevalence of first inversion triads, the prevalence of second inversion minor triads, the prevalence of second inversion major triads, the combined prevalence of second inversion triads, the combined prevalence of all minor triads, the combined prevalence of all major triads and the total combined prevalence of minor and major triads. Every group of three elements therefore represents the prevalence of minor triads in the specified inversion, followed by the prevalence of major triads in the specified inversion, followed by the sum of these previous two values.
 
-### Son-60: Prevalence of Diatonic Triad Inversions by Lowest Note Pitch Class
+### Son-61: Prevalence of Diatonic Triad Inversions by Lowest Note Pitch Class
 
 Length 12 * 4 = 48. This feature represents a 12x4 matrix that is flattened row-wise to obtain the feature values. Each row index of the matrix corresponds to the pitch class of the lowest note. The elements of each row correspond to the prevalence of diatonic triads in root position, first inversion, second inversion and their combined prevalence, in that order.
 
-### Son-61: Prevalence of Chromatic Tetrad Inversions by Lowest Note Pitch Class
+### Son-62: Prevalence of Chromatic Tetrad Inversions by Lowest Note Pitch Class
 
 Length 12 * 40 = 480. This feature represents a 12x40 matrix that is flattened row-wise to obtain the feature values. Each row index of the matrix corresponds to the pitch class of the lowest note. Every group of eight elements on each row represents the prevalence of dominanth seventh tetrads in the specified inversion, followed by the prevalence of minor seventh tetrads, half-diminished seventh tetrads, major seventh tetrads, diminished seventh tetrads, minor major seventh tetrads, augmented major seventh tetrads and finally followed by the sum of the previous seven values. Element 0-7 of each row correspond to the prevalence of tetrad types in root position, 8-15 to those in first inversion, 16-23 in second inversion, 24-31 in third inversion and elements 32-39 correspond to the combined prevalence for each tetrad type.
 
-### Son-62: Prevalence of Diatonic Tetrad Inversions by Lowest Note Pitch Class
+### Son-63: Prevalence of Diatonic Tetrad Inversions by Lowest Note Pitch Class
 
 Length 12 * 5 = 60. This feature represents a 12x5 matrix that is flattened row-wise to obtain the feature values. Each row index of the matrix corresponds to the pitch class of the lowest note. Element 0 of each row correspond to the prevalence of tetrads in root position, 1 to those in first inversion, 2 in second inversion, 3 in third inversion and 4 corresponds to the combined prevalence for tetrads with the specified lowest note pitch class.
 
 ### Further ideas
 
-- Tetrads: inversions of dim7 don't make sense, but current logic sort of requires it to be taken into account. Maybe completely separate it out
 - Transitions between sonorities
 - Average duration per sonority type
 

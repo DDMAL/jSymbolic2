@@ -576,7 +576,7 @@ public class VerticalSonorityContainer {
         }
         // normalize for every lowest note to allow for easy comparison
         for (int i = 0; i < histogram.length; i++)
-            MathAndStatsMethods.normalize(histogram[i]);
+            histogram[i] = MathAndStatsMethods.normalize(histogram[i]);
         return histogram;
     }
 

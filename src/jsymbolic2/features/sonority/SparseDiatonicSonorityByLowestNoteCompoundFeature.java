@@ -25,7 +25,7 @@ public class SparseDiatonicSonorityByLowestNoteCompoundFeature
 	public SparseDiatonicSonorityByLowestNoteCompoundFeature()
 	{
 		String name = "Sparsity of Diatonic Sonorities by Lowest Note Pitch Class (Compound)";
-		String code = "Son-55";
+		String code = "Son-56";
 		String description = "to do";
 		boolean is_sequential = true;
 		int dimensions = 72;

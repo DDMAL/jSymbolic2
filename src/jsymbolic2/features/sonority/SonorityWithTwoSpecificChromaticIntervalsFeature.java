@@ -33,7 +33,7 @@ public class SonorityWithTwoSpecificChromaticIntervalsFeature
 	public SonorityWithTwoSpecificChromaticIntervalsFeature()
 	{
 		String name = "Prevalence of Sonorities With Two Specific Chromatic Intervals (Simple)";
-		String code = "Son-47";
+		String code = "Son-48";
 		String description = "Returns a list with 66 elements, that each represent the prevalence of a combination of two specific simple chromatic intervals.";
 		boolean is_sequential = true;
 		int dimensions = 66;

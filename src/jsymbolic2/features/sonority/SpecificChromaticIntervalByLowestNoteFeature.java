@@ -24,7 +24,7 @@ public class SpecificChromaticIntervalByLowestNoteFeature
 	public SpecificChromaticIntervalByLowestNoteFeature()
 	{
 		String name = "Prevalence of Chromatic Intervals by Lowest Note Pitch Class";
-		String code = "Son-57";
+		String code = "Son-58";
 		String description = "to do";
 		boolean is_sequential = true;
 		int dimensions = 144;

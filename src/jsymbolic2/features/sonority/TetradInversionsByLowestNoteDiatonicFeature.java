@@ -26,7 +26,7 @@ public class TetradInversionsByLowestNoteDiatonicFeature
 	public TetradInversionsByLowestNoteDiatonicFeature()
 	{
 		String name = "Prevalence of Diatonic Tetrad Inversions by Lowest Note Pitch Class";
-		String code = "Son-62";
+		String code = "Son-63";
 		String description = "to do";
 		boolean is_sequential = true;
 		int dimensions = 60;

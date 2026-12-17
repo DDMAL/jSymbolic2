@@ -25,7 +25,7 @@ public class UniqueDiatonicSonoritiesByLowestNoteSimpleFeature
 	public UniqueDiatonicSonoritiesByLowestNoteSimpleFeature()
 	{
 		String name = "Unique Diatonic Sonorities by Lowest Note Pitch Class (Simple)";
-		String code = "Son-52";
+		String code = "Son-53";
 		String description = "to do";
 		boolean is_sequential = true;
 		int dimensions = 12;

@@ -26,7 +26,7 @@ public class TriadInversionsByLowestNoteChromaticFeature
 	public TriadInversionsByLowestNoteChromaticFeature()
 	{
 		String name = "Prevalence of Chromatic Triad Inversions by Lowest Note Pitch Class";
-		String code = "Son-59";
+		String code = "Son-60";
 		String description = "to do";
 		boolean is_sequential = true;
 		int dimensions = 144;

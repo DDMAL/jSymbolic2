@@ -33,10 +33,10 @@ public class TetradAllChromaticFeature
 	public TetradAllChromaticFeature()
 	{
 		String name = "Prevalence of All Tetrads (Chromatic)";
-		String code = "Son-41";
+		String code = "Son-42";
 		String description = "Sum of the prevalences of simple chromatic sonorities that represent tetrads in root position, first inversion, second inversion and third inversion.";
 		boolean is_sequential = true;
-		int dimensions = 8;
+		int dimensions = 7;
 		definition = new FeatureDefinition(name, code, description, is_sequential, dimensions, jsymbolic2.Main.SOFTWARE_NAME_AND_VERSION);
 		dependencies = new String[4];
 		dependencies[0] = "Prevalence of Root Position Tetrads (Chromatic)";
@@ -71,7 +71,7 @@ public class TetradAllChromaticFeature
 									double[][] other_feature_values )
 	throws Exception
 	{
-		double[] result = new double[8];
+		double[] result = new double[7];
 		Arrays.fill(result, 0.0);
 		if (sequence_info != null)
 		{   

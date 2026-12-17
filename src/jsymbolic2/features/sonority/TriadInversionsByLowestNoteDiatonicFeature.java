@@ -26,7 +26,7 @@ public class TriadInversionsByLowestNoteDiatonicFeature
 	public TriadInversionsByLowestNoteDiatonicFeature()
 	{
 		String name = "Prevalence of Diatonic Triad Inversions by Lowest Note Pitch Class";
-		String code = "Son-60";
+		String code = "Son-61";
 		String description = "to do";
 		boolean is_sequential = true;
 		int dimensions = 48;

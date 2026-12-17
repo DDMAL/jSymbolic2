@@ -29,7 +29,7 @@ public class SonorityWithSpecificCompoundChromaticIntervalFeature
 	public SonorityWithSpecificCompoundChromaticIntervalFeature()
 	{
 		String name = "Prevalence of Sonorities With Specific Chromatic Intervals (Compound)";
-		String code = "Son-43";
+		String code = "Son-44";
 		String description = "Returns an array with 111 elements where element i indicates the prevalence of all sonorities containing chromatic compound interval i+1. ";
 		boolean is_sequential = true;
 		int dimensions = 111;

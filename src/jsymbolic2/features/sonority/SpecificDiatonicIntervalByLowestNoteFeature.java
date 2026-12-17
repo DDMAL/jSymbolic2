@@ -24,7 +24,7 @@ public class SpecificDiatonicIntervalByLowestNoteFeature
 	public SpecificDiatonicIntervalByLowestNoteFeature()
 	{
 		String name = "Prevalence of Diatonic Intervals by Lowest Note Pitch Class";
-		String code = "Son-58";
+		String code = "Son-59";
 		String description = "to do";
 		boolean is_sequential = true;
 		int dimensions = 84;

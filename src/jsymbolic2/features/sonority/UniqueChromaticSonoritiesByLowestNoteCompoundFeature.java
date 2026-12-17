@@ -25,7 +25,7 @@ public class UniqueChromaticSonoritiesByLowestNoteCompoundFeature
 	public UniqueChromaticSonoritiesByLowestNoteCompoundFeature()
 	{
 		String name = "Unique Chromatic Sonorities by Lowest Note Pitch Class (Compound)";
-		String code = "Son-49";
+		String code = "Son-50";
 		String description = "to do";
 		boolean is_sequential = true;
 		int dimensions = 12;

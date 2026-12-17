@@ -29,7 +29,7 @@ public class SonorityWithSpecificCompoundDiatonicIntervalFeature
 	public SonorityWithSpecificCompoundDiatonicIntervalFeature()
 	{
 		String name = "Prevalence of Sonorities With Specific Diatonic Intervals (Compound)";
-		String code = "Son-45";
+		String code = "Son-46";
 		String description = "Returns an array with 70 elements where element i indicates the prevalence of all sonorities containing diatonic compound interval i+2.";
 		boolean is_sequential = true;
 		int dimensions = 70;

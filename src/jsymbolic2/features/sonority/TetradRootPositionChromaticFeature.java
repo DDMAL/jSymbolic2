@@ -48,7 +48,7 @@ public class TetradRootPositionChromaticFeature
 		String code = "Son-33";
 		String description = "Proportion of simple chromatic sonorities whose intervals consist of a third, a fifth, a seventh and (optionally) an octave.";
 		boolean is_sequential = true;
-		int dimensions = 8;
+		int dimensions = 7;
 		definition = new FeatureDefinition(name, code, description, is_sequential, dimensions, jsymbolic2.Main.SOFTWARE_NAME_AND_VERSION);
 		dependencies = null;
 		offsets = null;
@@ -79,7 +79,7 @@ public class TetradRootPositionChromaticFeature
 									double[][] other_feature_values )
 	throws Exception
 	{
-		double[] result = new double[8];
+		double[] result = new double[7];
 		Arrays.fill(result, 0.0);
 		if (sequence_info != null)
 		{   
@@ -93,7 +93,7 @@ public class TetradRootPositionChromaticFeature
 				{3, 7, 10}, // Minor Seventh
 				{3, 6, 10}, // Half-diminished Seventh
 				{4, 7, 11}, // Major Seventh
-				{3, 6, 9},  // Diminished Seventh
+				// {3, 6, 9},  Diminished Seventh not included as inversions are not distinguishable from midi pitch information
 				{3, 7, 11}, // Minor Major Seventh
 				{4, 8, 11}, // Augmented Major Seventh
 			};
@@ -127,7 +127,7 @@ public class TetradRootPositionChromaticFeature
                 }
             }
 			// Set last element of result to combined prevalence of tetrads
-			result[7] = Arrays.stream(result).sum();
+			result[6] = Arrays.stream(result).sum();
         }
 		return result;
 	}

@@ -31,7 +31,7 @@ public class SonorityWithSpecificSimpleChromaticIntervalFeature
 	public SonorityWithSpecificSimpleChromaticIntervalFeature()
 	{
 		String name = "Prevalence of Sonorities With Specific Chromatic Intervals (Simple)";
-		String code = "Son-44";
+		String code = "Son-45";
 		String description = "Returns an array with 12 elements where element i indicates the prevalence of all sonorities containing chromatic simple interval i+1.";
 		boolean is_sequential = true;
 		int dimensions = 12;
