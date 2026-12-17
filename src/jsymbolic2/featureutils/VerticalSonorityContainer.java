@@ -6,6 +6,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -86,6 +88,14 @@ public class VerticalSonorityContainer {
 	private double[][] sonority_histogram_by_lowest_note_diatonic_compound;
 
 	private double[][] sonority_histogram_by_lowest_note_diatonic_simple;
+
+	private HashMap<int[][], Integer> transition_histogram_chromatic_compound;
+
+	private HashMap<int[][], Integer> transition_histogram_chromatic_simple;
+
+	private HashMap<int[][], Integer> transition_histogram_diatonic_compound;
+
+	private HashMap<int[][], Integer> transition_histogram_diatonic_simple;
 
     private LinkedList<Double> sonority_durations;
 
@@ -232,6 +242,13 @@ public class VerticalSonorityContainer {
         sonority_histogram_by_lowest_note_diatonic_simple = this.initializeHistogramByLowestNote(
             sonorities_diatonic_simple,
             unique_sonorities_by_lowest_note_diatonic_simple);
+
+
+        // Make transition histograms
+        transition_histogram_chromatic_compound = this.intializeTransitionHistogram(sonorities_chromatic_compound);
+        transition_histogram_chromatic_simple = this.intializeTransitionHistogram(sonorities_chromatic_simple);
+        transition_histogram_diatonic_compound = this.intializeTransitionHistogram(sonorities_diatonic_compound);
+        transition_histogram_diatonic_simple = this.intializeTransitionHistogram(sonorities_diatonic_simple);
 	}
 
 	/* PUBLIC METHODS **************************************************************************************/
@@ -314,6 +331,38 @@ public class VerticalSonorityContainer {
 
 	public double[][] getDiatonicSimpleSonorityHistogramByLowestNote(){
         return this.sonority_histogram_by_lowest_note_diatonic_simple;
+    }
+
+	public HashMap<int[][], Integer> getChromaticCompoundTransitionHistogram(){
+        return this.transition_histogram_chromatic_compound;
+    }
+
+	public HashMap<int[][], Integer> getChromaticSimpleTransitionHistogram(){
+        return this.transition_histogram_chromatic_simple;
+    }
+
+	public HashMap<int[][], Integer> getDiatonicCompoundTransitionHistogram(){
+        return this.transition_histogram_diatonic_compound;
+    }
+
+	public HashMap<int[][], Integer> getDiatonicSimpleTransitionHistogram(){
+        return this.transition_histogram_diatonic_simple;
+    }
+
+	public int getUniqueChromaticCompoundTransitions(){
+        return this.transition_histogram_chromatic_compound.size();
+    }
+
+	public int getUniqueChromaticSimpleTransitions(){
+        return this.transition_histogram_chromatic_simple.size();
+    }
+
+	public int getUniqueDiatonicCompoundTransitions(){
+        return this.transition_histogram_diatonic_compound.size();
+    }
+
+	public int getUniqueDiatonicSimpleTransitions(){
+        return this.transition_histogram_diatonic_simple.size();
     }
 
     /**
@@ -449,7 +498,7 @@ public class VerticalSonorityContainer {
      * @return          comparison between first value that differs between the sonorities
      */
 	private static int compareSonorities(int[] son_1, int[] son_2) {
-		for (int i = 0; i <= son_1.length; i++) {
+		for (int i = 0; i < son_1.length; i++) {
 			int result = Integer.compare(son_1[i], son_2[i]);
 			if (result != 0) {return result;}
 		}
@@ -578,6 +627,29 @@ public class VerticalSonorityContainer {
         for (int i = 0; i < histogram.length; i++)
             histogram[i] = MathAndStatsMethods.normalize(histogram[i]);
         return histogram;
+    }
+
+    public HashMap<int[][], Integer> intializeTransitionHistogram(int[][] all_sons) {
+        HashMap<int[][], Integer> trans_hist = new HashMap<>();
+
+        for (int i = 1; i < all_sons.length; i++) {
+            int[][] trans = {all_sons[i-1], all_sons[i]};
+
+            boolean in_map = false;
+            
+            // add 1 to count if the transition is already in the histogram
+            for (int[][] key: trans_hist.keySet())
+                if (Arrays.deepEquals(key, trans)) {
+                    trans_hist.put(key, trans_hist.get(key) + 1);
+                    in_map = true;
+                    break;
+                }
+
+            // Create new key value pair if needed
+            if (!in_map) trans_hist.put(trans, 1);
+        }
+
+        return trans_hist;
     }
 
 

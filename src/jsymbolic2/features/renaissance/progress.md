@@ -79,32 +79,32 @@
     - [Son-55: Sparsity of Chromatic Sonorities by Lowest Note Pitch Class (Simple) ✓](#son-55-sparsity-of-chromatic-sonorities-by-lowest-note-pitch-class-simple-)
     - [Son-56: Sparsity of Diatonic Sonorities by Lowest Note Pitch Class (Compound) ✓](#son-56-sparsity-of-diatonic-sonorities-by-lowest-note-pitch-class-compound-)
     - [Son-57: Sparsity of Diatonic Sonorities by Lowest Note Pitch Class (Simple) ✓](#son-57-sparsity-of-diatonic-sonorities-by-lowest-note-pitch-class-simple-)
-    - [Son-58: Prevalence of Chromatic Intervals by Lowest Note Pitch Class](#son-58-prevalence-of-chromatic-intervals-by-lowest-note-pitch-class)
-    - [Son-59: Prevalence of Diatonic Intervals by Lowest Note Pitch Class](#son-59-prevalence-of-diatonic-intervals-by-lowest-note-pitch-class)
-    - [Son-60: Prevalence of Chromatic Triad Inversions by Lowest Note Pitch Class](#son-60-prevalence-of-chromatic-triad-inversions-by-lowest-note-pitch-class)
-    - [Son-61: Prevalence of Diatonic Triad Inversions by Lowest Note Pitch Class](#son-61-prevalence-of-diatonic-triad-inversions-by-lowest-note-pitch-class)
-    - [Son-62: Prevalence of Chromatic Tetrad Inversions by Lowest Note Pitch Class](#son-62-prevalence-of-chromatic-tetrad-inversions-by-lowest-note-pitch-class)
-    - [Son-63: Prevalence of Diatonic Tetrad Inversions by Lowest Note Pitch Class](#son-63-prevalence-of-diatonic-tetrad-inversions-by-lowest-note-pitch-class)
-    - [Son-64: Unique Chromatic Sonority Transitions (Compound)](#son-64-unique-chromatic-sonority-transitions-compound)
-    - [Son-65: Unique Chromatic Sonority Transitions (Simple)](#son-65-unique-chromatic-sonority-transitions-simple)
-    - [Son-66: Unique Diatonic Sonority Transitions (Compound)](#son-66-unique-diatonic-sonority-transitions-compound)
-    - [Son-67: Unique Diatonic Sonority Transitions (Simple)](#son-67-unique-diatonic-sonority-transitions-simple)
-    - [Son-68: Transition Sparsity Change (Chromatic Compound)](#son-68-transition-sparsity-change-chromatic-compound)
-    - [Son-69: Transition Sparsity Change (Chromatic Simple)](#son-69-transition-sparsity-change-chromatic-simple)
-    - [Son-70: Transition Sparsity Change (Diatonic Compound)](#son-70-transition-sparsity-change-diatonic-compound)
-    - [Son-71: Transition Sparsity Change (Diatonic Simple)](#son-71-transition-sparsity-change-diatonic-simple)
-    - [Son-72: Transition Sparsity - Fewer Notes (Chromatic Compound)](#son-72-transition-sparsity---fewer-notes-chromatic-compound)
-    - [Son-73: Transition Sparsity - Fewer Notes (Chromatic Simple)](#son-73-transition-sparsity---fewer-notes-chromatic-simple)
-    - [Son-74: Transition Sparsity - Fewer Notes (Diatonic Compound)](#son-74-transition-sparsity---fewer-notes-diatonic-compound)
-    - [Son-75: Transition Sparsity - Fewer Notes (Diatonic Simple)](#son-75-transition-sparsity---fewer-notes-diatonic-simple)
-    - [Son-76: Transition Sparsity - More Notes (Chromatic Compound)](#son-76-transition-sparsity---more-notes-chromatic-compound)
-    - [Son-77: Transition Sparsity - More Notes (Chromatic Simple)](#son-77-transition-sparsity---more-notes-chromatic-simple)
-    - [Son-78: Transition Sparsity - More Notes (Diatonic Compound)](#son-78-transition-sparsity---more-notes-diatonic-compound)
-    - [Son-79: Transition Sparsity - More Notes (Diatonic Simple)](#son-79-transition-sparsity---more-notes-diatonic-simple)
-    - [Son-80: Transition Chromatic Consonance Change (Fourths Consonant)](#son-80-transition-chromatic-consonance-change-fourths-consonant)
-    - [Son-81: Transition Diatonic Consonance Change (Fourths Consonant)](#son-81-transition-diatonic-consonance-change-fourths-consonant)
-    - [Son-82: Transition Chromatic Consonance Change (Fourths Dissonant)](#son-82-transition-chromatic-consonance-change-fourths-dissonant)
-    - [Son-83: Transition Diatonic Consonance Change (Fourths Dissonant)](#son-83-transition-diatonic-consonance-change-fourths-dissonant)
+    - [Son-58: Prevalence of Chromatic Intervals by Lowest Note Pitch Class ✓](#son-58-prevalence-of-chromatic-intervals-by-lowest-note-pitch-class-)
+    - [Son-59: Prevalence of Diatonic Intervals by Lowest Note Pitch Class ✓](#son-59-prevalence-of-diatonic-intervals-by-lowest-note-pitch-class-)
+    - [Son-60: Prevalence of Chromatic Triad Inversions by Lowest Note Pitch Class ✓](#son-60-prevalence-of-chromatic-triad-inversions-by-lowest-note-pitch-class-)
+    - [Son-61: Prevalence of Diatonic Triad Inversions by Lowest Note Pitch Class ✓](#son-61-prevalence-of-diatonic-triad-inversions-by-lowest-note-pitch-class-)
+    - [Son-62: Prevalence of Chromatic Tetrad Inversions by Lowest Note Pitch Class ✓](#son-62-prevalence-of-chromatic-tetrad-inversions-by-lowest-note-pitch-class-)
+    - [Son-63: Prevalence of Diatonic Tetrad Inversions by Lowest Note Pitch Class ✓](#son-63-prevalence-of-diatonic-tetrad-inversions-by-lowest-note-pitch-class-)
+    - [Son-64: Unique Chromatic Sonority Transitions (Compound) ✓](#son-64-unique-chromatic-sonority-transitions-compound-)
+    - [Son-65: Unique Chromatic Sonority Transitions (Simple) ✓](#son-65-unique-chromatic-sonority-transitions-simple-)
+    - [Son-66: Unique Diatonic Sonority Transitions (Compound) ✓](#son-66-unique-diatonic-sonority-transitions-compound-)
+    - [Son-67: Unique Diatonic Sonority Transitions (Simple) ✓](#son-67-unique-diatonic-sonority-transitions-simple-)
+    - [Son-68: Transition Sparsity Change (Chromatic Compound) ✓](#son-68-transition-sparsity-change-chromatic-compound-)
+    - [Son-69: Transition Sparsity Change (Chromatic Simple) ✓](#son-69-transition-sparsity-change-chromatic-simple-)
+    - [Son-70: Transition Sparsity Change (Diatonic Compound) ✓](#son-70-transition-sparsity-change-diatonic-compound-)
+    - [Son-71: Transition Sparsity Change (Diatonic Simple) ✓](#son-71-transition-sparsity-change-diatonic-simple-)
+    - [Son-72: Transition Sparsity - Fewer Notes (Chromatic Compound) ✓](#son-72-transition-sparsity---fewer-notes-chromatic-compound-)
+    - [Son-73: Transition Sparsity - Fewer Notes (Chromatic Simple) ✓](#son-73-transition-sparsity---fewer-notes-chromatic-simple-)
+    - [Son-74: Transition Sparsity - Fewer Notes (Diatonic Compound) ✓](#son-74-transition-sparsity---fewer-notes-diatonic-compound-)
+    - [Son-75: Transition Sparsity - Fewer Notes (Diatonic Simple) ✓](#son-75-transition-sparsity---fewer-notes-diatonic-simple-)
+    - [Son-76: Transition Sparsity - More Notes (Chromatic Compound) ✓](#son-76-transition-sparsity---more-notes-chromatic-compound-)
+    - [Son-77: Transition Sparsity - More Notes (Chromatic Simple) ✓](#son-77-transition-sparsity---more-notes-chromatic-simple-)
+    - [Son-78: Transition Sparsity - More Notes (Diatonic Compound) ✓](#son-78-transition-sparsity---more-notes-diatonic-compound-)
+    - [Son-79: Transition Sparsity - More Notes (Diatonic Simple) ✓](#son-79-transition-sparsity---more-notes-diatonic-simple-)
+    - [Son-80: Transition Chromatic Consonance Change (Fourths Consonant) ✓](#son-80-transition-chromatic-consonance-change-fourths-consonant-)
+    - [Son-81: Transition Diatonic Consonance Change (Fourths Consonant) ✓](#son-81-transition-diatonic-consonance-change-fourths-consonant-)
+    - [Son-82: Transition Chromatic Consonance Change (Fourths Dissonant) ✓](#son-82-transition-chromatic-consonance-change-fourths-dissonant-)
+    - [Son-83: Transition Diatonic Consonance Change (Fourths Dissonant) ✓](#son-83-transition-diatonic-consonance-change-fourths-dissonant-)
     - [Son-84?: Transition Between Triad Types (Chromatic)](#son-84-transition-between-triad-types-chromatic)
     - [Son-85?: Transition Between Triad Types (Diatonic)](#son-85-transition-between-triad-types-diatonic)
     - [Son-86?: Transition Between Triad Inversions (Chromatic)](#son-86-transition-between-triad-inversions-chromatic)
@@ -541,132 +541,140 @@ Length 12 * 6 = 72. Elements 0-5 represent the prevalence of sonorities with 1-6
 
 Length 12 * 6 = 72. Elements 0-5 represent the prevalence of sonorities with 1-6 unique simple diatonic intervals that have a lowest note with pitch class 0. Elements 6-11 represent the prevalence of sonorities with 1-6 unique simple diatonic intervals that have a lowest note with pitch class 1 and so on. Essentially, the feature represebts a 12 x 6 matrix where the row index represents the lowest note pitch class, whilst the column index represents the number of unique intervals. This matrix is flattened row-wise to obtain the feature values.
 
-### Son-58: Prevalence of Chromatic Intervals by Lowest Note Pitch Class
+### Son-58: Prevalence of Chromatic Intervals by Lowest Note Pitch Class ✓
 
 Length 12 * 12 = 144. Elements 0-11 represent the prevalence of sonorities with simple chromatic intervals 1-12 that have a lowest note with pitch class 0. Elements 12-23 represent the prevalence of sonorities with simple chromatic intervals 1-12 that have a lowest note with pitch class 1 and so on. Essentially, the feature represents a 12x12 matrix where the row index represents the lowest note pitch class, whilst the column index represents the specific chromatic interval contained in the sonority. This matrix is flattened row-wise to obtain the feature values.
 
-### Son-59: Prevalence of Diatonic Intervals by Lowest Note Pitch Class
+### Son-59: Prevalence of Diatonic Intervals by Lowest Note Pitch Class ✓
 
 Length 12 * 7 = 84. Elements 0-6 represent the prevalence of sonorities with simple diatonic intervals 2-8 that have a lowest note with pitch class 0. Elements 7-13 represent the prevalence of sonorities with simple diatonic intervals 2-8 that have a lowest note with pitch class 1 and so on. Essentially, the feature represents a 12x7 matrix where the row index represents the lowest note pitch class, whilst the column index represents the specific diatonic interval contained in the sonority. This matrix is flattened row-wise to obtain the feature values.
 
-### Son-60: Prevalence of Chromatic Triad Inversions by Lowest Note Pitch Class
+### Son-60: Prevalence of Chromatic Triad Inversions by Lowest Note Pitch Class ✓
 
 Length 12 * 12 = 144. This feature represents a 12x12 matrix that is flattened row-wise to obtain the feature values. Each row index of the matrix corresponds to the pitch class of the lowest note. The elements of each row represent the following, in order: the prevalence of root position minor triads, the prevalence of root position major triads, the combined prevalence of root position triads, the prevalence of first inversion minor triads, the prevalence of first inversion major triads, the combined prevalence of first inversion triads, the prevalence of second inversion minor triads, the prevalence of second inversion major triads, the combined prevalence of second inversion triads, the combined prevalence of all minor triads, the combined prevalence of all major triads and the total combined prevalence of minor and major triads. Every group of three elements therefore represents the prevalence of minor triads in the specified inversion, followed by the prevalence of major triads in the specified inversion, followed by the sum of these previous two values.
 
-### Son-61: Prevalence of Diatonic Triad Inversions by Lowest Note Pitch Class
+### Son-61: Prevalence of Diatonic Triad Inversions by Lowest Note Pitch Class ✓
 
 Length 12 * 4 = 48. This feature represents a 12x4 matrix that is flattened row-wise to obtain the feature values. Each row index of the matrix corresponds to the pitch class of the lowest note. The elements of each row correspond to the prevalence of diatonic triads in root position, first inversion, second inversion and their combined prevalence, in that order.
 
-### Son-62: Prevalence of Chromatic Tetrad Inversions by Lowest Note Pitch Class
+### Son-62: Prevalence of Chromatic Tetrad Inversions by Lowest Note Pitch Class ✓
 
 Length 12 * 40 = 480. This feature represents a 12x40 matrix that is flattened row-wise to obtain the feature values. Each row index of the matrix corresponds to the pitch class of the lowest note. Every group of eight elements on each row represents the prevalence of dominanth seventh tetrads in the specified inversion, followed by the prevalence of minor seventh tetrads, half-diminished seventh tetrads, major seventh tetrads, diminished seventh tetrads, minor major seventh tetrads, augmented major seventh tetrads and finally followed by the sum of the previous seven values. Element 0-7 of each row correspond to the prevalence of tetrad types in root position, 8-15 to those in first inversion, 16-23 in second inversion, 24-31 in third inversion and elements 32-39 correspond to the combined prevalence for each tetrad type.
 
-### Son-63: Prevalence of Diatonic Tetrad Inversions by Lowest Note Pitch Class
+### Son-63: Prevalence of Diatonic Tetrad Inversions by Lowest Note Pitch Class ✓
 
 Length 12 * 5 = 60. This feature represents a 12x5 matrix that is flattened row-wise to obtain the feature values. Each row index of the matrix corresponds to the pitch class of the lowest note. Element 0 of each row correspond to the prevalence of tetrads in root position, 1 to those in first inversion, 2 in second inversion, 3 in third inversion and 4 corresponds to the combined prevalence for tetrads with the specified lowest note pitch class.
 
-### Son-64: Unique Chromatic Sonority Transitions (Compound)
+### Son-64: Unique Chromatic Sonority Transitions (Compound) ✓
 
-### Son-65: Unique Chromatic Sonority Transitions (Simple)
+Number of unique chromatic compound sonority transitions.
 
-### Son-66: Unique Diatonic Sonority Transitions (Compound)
+### Son-65: Unique Chromatic Sonority Transitions (Simple) ✓
 
-### Son-67: Unique Diatonic Sonority Transitions (Simple)
+Number of unique chromatic simple sonority transitions.
 
-### Son-68: Transition Sparsity Change (Chromatic Compound)
+### Son-66: Unique Diatonic Sonority Transitions (Compound) ✓
+
+Number of unique diatonic compound sonority transitions.
+
+### Son-67: Unique Diatonic Sonority Transitions (Simple) ✓
+
+Number of unique diatonic simple sonority transitions.
+
+### Son-68: Transition Sparsity Change (Chromatic Compound) ✓
 
 Tracks the change in sparsity from one chromatic compound sonority to the next. Returns an array with three elements. The first element portrays the percentage of sonority transitions that feature a decrease in number of notes/intervals, or, equivalently, an increase in sparsity. The second element portrays the percentage of transitions for which sparsity stays constant and the third element portrays the percentage of transitions where an increase in number of notes/intervals, or, equivalently, a decrease in sparsity is observed. It can be schematically represented as follows:
 
 Transition sparsity change = [fewer notes, constant, more notes]
 
-### Son-69: Transition Sparsity Change (Chromatic Simple)
+### Son-69: Transition Sparsity Change (Chromatic Simple) ✓
 
 Tracks the change in sparsity from one chromatic simple sonority to the next. Returns an array with three elements. The first element portrays the percentage of sonority transitions that feature a decrease in number of notes/intervals, or, equivalently, an increase in sparsity. The second element portrays the percentage of transitions for which sparsity stays constant and the third element portrays the percentage of transitions where an increase in number of notes/intervals, or, equivalently, a decrease in sparsity is observed. It can be schematically represented as follows:
 
 Transition sparsity change = [fewer notes, constant, more notes]
 
-### Son-70: Transition Sparsity Change (Diatonic Compound)
+### Son-70: Transition Sparsity Change (Diatonic Compound) ✓
 
 Tracks the change in sparsity from one diatonic compound sonority to the next. Returns an array with three elements. The first element portrays the percentage of sonority transitions that feature a decrease in number of notes/intervals, or, equivalently, an increase in sparsity. The second element portrays the percentage of transitions for which sparsity stays constant and the third element portrays the percentage of transitions where an increase in number of notes/intervals, or, equivalently, a decrease in sparsity is observed. It can be schematically represented as follows:
 
 Transition sparsity change = [fewer notes, constant, more notes]
 
-### Son-71: Transition Sparsity Change (Diatonic Simple)
+### Son-71: Transition Sparsity Change (Diatonic Simple) ✓
 
 Tracks the change in sparsity from one diatonic simple sonority to the next. Returns an array with three elements. The first element portrays the percentage of sonority transitions that feature a decrease in number of notes/intervals, or, equivalently, an increase in sparsity. The second element portrays the percentage of transitions for which sparsity stays constant and the third element portrays the percentage of transitions where an increase in number of notes/intervals, or, equivalently, a decrease in sparsity is observed. It can be schematically represented as follows:
 
 Transition sparsity change = [fewer notes, constant, more notes]
 
-### Son-72: Transition Sparsity - Fewer Notes (Chromatic Compound)
+### Son-72: Transition Sparsity - Fewer Notes (Chromatic Compound) ✓
 
 Tracks the degree to which the sparsity increases for chromatic compound sonority transitions that feature a reduction in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity increase transitions for which this increase is of size 1, i.e. where the transition results in exactly one note/interval fewer than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
 Transition sparsity (fewer notes) = [-1, -2, -3, -4, -5, -6]
 
-### Son-73: Transition Sparsity - Fewer Notes (Chromatic Simple)
+### Son-73: Transition Sparsity - Fewer Notes (Chromatic Simple) ✓
 
 Tracks the degree to which the sparsity increases for chromatic simple sonority transitions that feature a reduction in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity increase transitions for which this increase is of size 1, i.e. where the transition results in exactly one note/interval fewer than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
 Transition sparsity (fewer notes) = [-1, -2, -3, -4, -5, -6]
 
-### Son-74: Transition Sparsity - Fewer Notes (Diatonic Compound)
+### Son-74: Transition Sparsity - Fewer Notes (Diatonic Compound) ✓
 
 Tracks the degree to which the sparsity increases for diatonic compound sonority transitions that feature a reduction in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity increase transitions for which this increase is of size 1, i.e. where the transition results in exactly one note/interval fewer than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
 Transition sparsity (fewer notes) = [-1, -2, -3, -4, -5, -6]
 
-### Son-75: Transition Sparsity - Fewer Notes (Diatonic Simple)
+### Son-75: Transition Sparsity - Fewer Notes (Diatonic Simple) ✓
 
 Tracks the degree to which the sparsity increases for diatonic simple sonority transitions that feature a reduction in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity increase transitions for which this increase is of size 1, i.e. where the transition results in exactly one note/interval fewer than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
 Transition sparsity (fewer notes) = [-1, -2, -3, -4, -5, -6]
 
-### Son-76: Transition Sparsity - More Notes (Chromatic Compound)
+### Son-76: Transition Sparsity - More Notes (Chromatic Compound) ✓
 
 Tracks the degree to which the sparsity decreases for chromatic compound sonority transitions that feature an increase in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity decrease transitions for which this decrease is of size 1, i.e. where the transition results in exactly one note/interval more than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
 Transition sparsity (more notes) = [+1, +2, +3, +4, +5, +6]
 
-### Son-77: Transition Sparsity - More Notes (Chromatic Simple)
+### Son-77: Transition Sparsity - More Notes (Chromatic Simple) ✓
 
 Tracks the degree to which the sparsity decreases for chromatic simple sonority transitions that feature an increase in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity decrease transitions for which this decrease is of size 1, i.e. where the transition results in exactly one note/interval more than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
 Transition sparsity (more notes) = [+1, +2, +3, +4, +5, +6]
 
-### Son-78: Transition Sparsity - More Notes (Diatonic Compound)
+### Son-78: Transition Sparsity - More Notes (Diatonic Compound) ✓
 
 Tracks the degree to which the sparsity decreases for diatonic compound sonority transitions that feature an increase in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity decrease transitions for which this decrease is of size 1, i.e. where the transition results in exactly one note/interval more than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
 Transition sparsity (more notes) = [+1, +2, +3, +4, +5, +6]
 
-### Son-79: Transition Sparsity - More Notes (Diatonic Simple)
+### Son-79: Transition Sparsity - More Notes (Diatonic Simple) ✓
 
 Tracks the degree to which the sparsity decreases for diatonic simple sonority transitions that feature an increase in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity decrease transitions for which this decrease is of size 1, i.e. where the transition results in exactly one note/interval more than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
 Transition sparsity (more notes) = [+1, +2, +3, +4, +5, +6]
 
-### Son-80: Transition Chromatic Consonance Change (Fourths Consonant)
+### Son-80: Transition Chromatic Consonance Change (Fourths Consonant) ✓
 
 Contains the percentage of chromatic sonority transitions that portray specific changes in consonance with fourths considered consonant. Returns an array with four elements. The first value contains the percentage of sonority changes that go from a consonant sonority to a consonant sonority. The second value contains the percentage of those that go from consonant to dissonant. The third goes drom dissonant to consonant and the fourth from dissonant to dissonant. Schematically:
 
                                           [cons -> cons, cons -> diss]
 Transition chromatic consonance change =  [diss -> cons, diss -> diss]
 
-### Son-81: Transition Diatonic Consonance Change (Fourths Consonant)
+### Son-81: Transition Diatonic Consonance Change (Fourths Consonant) ✓
 
 Contains the percentage of diatonic sonority transitions that portray specific changes in consonance with fourths considered consonant. Returns an array with four elements. The first value contains the percentage of sonority changes that go from a consonant sonority to a consonant sonority. The second value contains the percentage of those that go from consonant to dissonant. The third goes drom dissonant to consonant and the fourth from dissonant to dissonant. Schematically:
 
                                           [cons -> cons, cons -> diss]
 Transition chromatic consonance change =  [diss -> cons, diss -> diss]
 
-### Son-82: Transition Chromatic Consonance Change (Fourths Dissonant)
+### Son-82: Transition Chromatic Consonance Change (Fourths Dissonant) ✓
 
 Contains the percentage of chromatic sonority transitions that portray specific changes in consonance with fourths considered dissonant. Returns an array with four elements. The first value contains the percentage of sonority changes that go from a consonant sonority to a consonant sonority. The second value contains the percentage of those that go from consonant to dissonant. The third goes drom dissonant to consonant and the fourth from dissonant to dissonant. Schematically:
 
                                           [cons -> cons, cons -> diss]
 Transition chromatic consonance change =  [diss -> cons, diss -> diss]
 
-### Son-83: Transition Diatonic Consonance Change (Fourths Dissonant)
+### Son-83: Transition Diatonic Consonance Change (Fourths Dissonant) ✓
 
 Contains the percentage of diatonic sonority transitions that portray specific changes in consonance with fourths considered dissonant. Returns an array with four elements. The first value contains the percentage of sonority changes that go from a consonant sonority to a consonant sonority. The second value contains the percentage of those that go from consonant to dissonant. The third goes drom dissonant to consonant and the fourth from dissonant to dissonant. Schematically:
 

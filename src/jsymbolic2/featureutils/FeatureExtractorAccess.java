@@ -754,7 +754,27 @@ public final class FeatureExtractorAccess
 			new TriadInversionsByLowestNoteChromaticFeature(),
 			new TriadInversionsByLowestNoteDiatonicFeature(),
 			new TetradInversionsByLowestNoteChromaticFeature(),
-			new TetradInversionsByLowestNoteDiatonicFeature()
+			new TetradInversionsByLowestNoteDiatonicFeature(),
+			new UniqueChromaticCompoundSonorityTransitionsFeature(),
+			new UniqueChromaticSimpleSonorityTransitionsFeature(),
+			new UniqueDiatonicCompoundSonorityTransitionsFeature(),
+			new UniqueDiatonicSimpleSonorityTransitionsFeature(),
+			new TransitionSparsityChangeChromaticCompoundFeature(),
+			new TransitionSparsityChangeChromaticSimpleFeature(),
+			new TransitionSparsityChangeDiatonicCompoundFeature(),
+			new TransitionSparsityChangeDiatonicSimpleFeature(),
+			new TransitionSparsityFewerNotesChromaticCompoundFeature(),
+			new TransitionSparsityFewerNotesChromaticSimpleFeature(),
+			new TransitionSparsityFewerNotesDiatonicCompoundFeature(),
+			new TransitionSparsityFewerNotesDiatonicSimpleFeature(),
+			new TransitionSparsityMoreNotesChromaticCompoundFeature(),
+			new TransitionSparsityMoreNotesChromaticSimpleFeature(),
+			new TransitionSparsityMoreNotesDiatonicCompoundFeature(),
+			new TransitionSparsityMoreNotesDiatonicSimpleFeature(),
+			new TransitionChromaticConsonanceChangeWithFourthsConsonantFeature(),
+			new TransitionChromaticConsonanceChangeWithFourthsDissonantFeature(),
+			new TransitionDiatonicConsonanceChangeWithFourthsConsonantFeature(),
+			new TransitionDiatonicConsonanceChangeWithFourthsDissonantFeature()
 
 		};
 

@@ -5,15 +5,9 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.TreeSet;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
-
 import javax.sound.midi.*;
 import jsymbolic2.featureutils.CollectedNoteInfo;
 import jsymbolic2.ngrams.*;
@@ -976,6 +970,22 @@ public class MIDIIntermediateRepresentations
 	public double[][] vertical_sonority_histogram_by_lowest_note_diatonic_compound;
 
 	public double[][] vertical_sonority_histogram_by_lowest_note_diatonic_simple;
+
+	public int number_of_unique_sonority_transitions_chromatic_compound;
+
+	public int number_of_unique_sonority_transitions_chromatic_simple;
+
+	public int number_of_unique_sonority_transitions_diatonic_compound;
+
+	public int number_of_unique_sonority_transitions_diatonic_simple;
+
+	public HashMap<int[][], Integer> sonority_transition_histogram_chromatic_compound;
+
+	public HashMap<int[][], Integer> sonority_transition_histogram_chromatic_simple;
+
+	public HashMap<int[][], Integer> sonority_transition_histogram_diatonic_compound;
+
+	public HashMap<int[][], Integer> sonority_transition_histogram_diatonic_simple;
 
 	/**
 	 * An array that represents the ordering of all of the midi tracks and channels by average pitch, from high
@@ -3970,6 +3980,18 @@ public class MIDIIntermediateRepresentations
 		vertical_sonority_histogram_by_lowest_note_chromatic_simple = vertical_sonority_container.getChromaticSimpleSonorityHistogramByLowestNote();
 		vertical_sonority_histogram_by_lowest_note_diatonic_compound = vertical_sonority_container.getDiatonicCompoundSonorityHistogramByLowestNote();
 		vertical_sonority_histogram_by_lowest_note_diatonic_simple = vertical_sonority_container.getDiatonicSimpleSonorityHistogramByLowestNote();
+
+		// Get numbers of unique transitions
+		number_of_unique_sonority_transitions_chromatic_compound = vertical_sonority_container.getUniqueChromaticCompoundTransitions();
+		number_of_unique_sonority_transitions_chromatic_simple = vertical_sonority_container.getUniqueChromaticSimpleTransitions();
+		number_of_unique_sonority_transitions_diatonic_compound = vertical_sonority_container.getUniqueDiatonicCompoundTransitions();
+		number_of_unique_sonority_transitions_diatonic_simple = vertical_sonority_container.getUniqueDiatonicSimpleTransitions();
+
+		// Initialize transition histograms
+		sonority_transition_histogram_chromatic_compound = vertical_sonority_container.getChromaticCompoundTransitionHistogram();
+		sonority_transition_histogram_chromatic_simple = vertical_sonority_container.getChromaticSimpleTransitionHistogram();
+		sonority_transition_histogram_diatonic_compound = vertical_sonority_container.getDiatonicCompoundTransitionHistogram();
+		sonority_transition_histogram_diatonic_simple = vertical_sonority_container.getDiatonicSimpleTransitionHistogram();
 
 	}
 	
