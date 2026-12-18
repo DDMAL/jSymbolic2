@@ -105,16 +105,18 @@
     - [Son-81: Transition Diatonic Consonance Change (Fourths Consonant) ✓](#son-81-transition-diatonic-consonance-change-fourths-consonant-)
     - [Son-82: Transition Chromatic Consonance Change (Fourths Dissonant) ✓](#son-82-transition-chromatic-consonance-change-fourths-dissonant-)
     - [Son-83: Transition Diatonic Consonance Change (Fourths Dissonant) ✓](#son-83-transition-diatonic-consonance-change-fourths-dissonant-)
-    - [Son-84?: Transition Between Triad Types (Chromatic)](#son-84-transition-between-triad-types-chromatic)
-    - [Son-85?: Transition Between Triad Types (Diatonic)](#son-85-transition-between-triad-types-diatonic)
-    - [Son-86?: Transition Between Triad Inversions (Chromatic)](#son-86-transition-between-triad-inversions-chromatic)
-    - [Son-87?: Transition Between Triad Inversions (Diatonic)](#son-87-transition-between-triad-inversions-diatonic)
-    - [Son-88?: Transition Between Tetrad Types (Chromatic)](#son-88-transition-between-tetrad-types-chromatic)
-    - [Son-89?: Transition Between Tetrad Types (Diatonic)](#son-89-transition-between-tetrad-types-diatonic)
-    - [Son-90?: Transition Between Tetrad Inversions (Chromatic)](#son-90-transition-between-tetrad-inversions-chromatic)
-    - [Son-91?: Transition Between Tetrad Inversions (Diatonic)](#son-91-transition-between-tetrad-inversions-diatonic)
-    - [Son-92?: Transition Between Sonorities Containing Specific Intervals (Chromatic)](#son-92-transition-between-sonorities-containing-specific-intervals-chromatic)
-    - [Son-93?: Transition Between Sonorities Containing Specific Intervals (Diatonic)](#son-93-transition-between-sonorities-containing-specific-intervals-diatonic)
+    - [Son-84: Transition Chromatic Consonance Type Change (Fourths Consonant)](#son-84-transition-chromatic-consonance-type-change-fourths-consonant)
+    - [Son-85: Transition Diatonic Consonance Change (Fourths Consonant)](#son-85-transition-diatonic-consonance-change-fourths-consonant)
+    - [Son-86: Transition Chromatic Consonance Change (Fourths Dissonant)](#son-86-transition-chromatic-consonance-change-fourths-dissonant)
+    - [Son-87: Transition Diatonic Consonance Change (Fourths Dissonant)](#son-87-transition-diatonic-consonance-change-fourths-dissonant)
+    - [Son-88?: Transition Between Triad Types (Chromatic)](#son-88-transition-between-triad-types-chromatic)
+    - [Son-89?: Transition Between Triad Inversions (Chromatic)](#son-89-transition-between-triad-inversions-chromatic)
+    - [Son-90?: Transition Between Triad Inversions (Diatonic)](#son-90-transition-between-triad-inversions-diatonic)
+    - [Son-91?: Transition Between Tetrad Types (Chromatic)](#son-91-transition-between-tetrad-types-chromatic)
+    - [Son-92?: Transition Between Tetrad Inversions (Chromatic)](#son-92-transition-between-tetrad-inversions-chromatic)
+    - [Son-93?: Transition Between Tetrad Inversions (Diatonic)](#son-93-transition-between-tetrad-inversions-diatonic)
+    - [Son-94?: Transition Between Sonorities Containing Specific Intervals (Chromatic)](#son-94-transition-between-sonorities-containing-specific-intervals-chromatic)
+    - [Son-95?: Transition Between Sonorities Containing Specific Intervals (Diatonic)](#son-95-transition-between-sonorities-containing-specific-intervals-diatonic)
     - [Further ideas](#further-ideas)
   - [Cadence Features](#cadence-features)
     - [Number of Candidate Cadences ==\> should probably be scaled to something](#number-of-candidate-cadences--should-probably-be-scaled-to-something)
@@ -585,125 +587,160 @@ Number of unique diatonic simple sonority transitions.
 
 Tracks the change in sparsity from one chromatic compound sonority to the next. Returns an array with three elements. The first element portrays the percentage of sonority transitions that feature a decrease in number of notes/intervals, or, equivalently, an increase in sparsity. The second element portrays the percentage of transitions for which sparsity stays constant and the third element portrays the percentage of transitions where an increase in number of notes/intervals, or, equivalently, a decrease in sparsity is observed. It can be schematically represented as follows:
 
-Transition sparsity change = [fewer notes, constant, more notes]
+    Transition sparsity change = [fewer notes, constant, more notes]
 
 ### Son-69: Transition Sparsity Change (Chromatic Simple) ✓
 
 Tracks the change in sparsity from one chromatic simple sonority to the next. Returns an array with three elements. The first element portrays the percentage of sonority transitions that feature a decrease in number of notes/intervals, or, equivalently, an increase in sparsity. The second element portrays the percentage of transitions for which sparsity stays constant and the third element portrays the percentage of transitions where an increase in number of notes/intervals, or, equivalently, a decrease in sparsity is observed. It can be schematically represented as follows:
 
-Transition sparsity change = [fewer notes, constant, more notes]
+    Transition sparsity change = [fewer notes, constant, more notes]
 
 ### Son-70: Transition Sparsity Change (Diatonic Compound) ✓
 
 Tracks the change in sparsity from one diatonic compound sonority to the next. Returns an array with three elements. The first element portrays the percentage of sonority transitions that feature a decrease in number of notes/intervals, or, equivalently, an increase in sparsity. The second element portrays the percentage of transitions for which sparsity stays constant and the third element portrays the percentage of transitions where an increase in number of notes/intervals, or, equivalently, a decrease in sparsity is observed. It can be schematically represented as follows:
 
-Transition sparsity change = [fewer notes, constant, more notes]
+    Transition sparsity change = [fewer notes, constant, more notes]
 
 ### Son-71: Transition Sparsity Change (Diatonic Simple) ✓
 
 Tracks the change in sparsity from one diatonic simple sonority to the next. Returns an array with three elements. The first element portrays the percentage of sonority transitions that feature a decrease in number of notes/intervals, or, equivalently, an increase in sparsity. The second element portrays the percentage of transitions for which sparsity stays constant and the third element portrays the percentage of transitions where an increase in number of notes/intervals, or, equivalently, a decrease in sparsity is observed. It can be schematically represented as follows:
 
-Transition sparsity change = [fewer notes, constant, more notes]
+    Transition sparsity change = [fewer notes, constant, more notes]
 
 ### Son-72: Transition Sparsity - Fewer Notes (Chromatic Compound) ✓
 
 Tracks the degree to which the sparsity increases for chromatic compound sonority transitions that feature a reduction in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity increase transitions for which this increase is of size 1, i.e. where the transition results in exactly one note/interval fewer than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
-Transition sparsity (fewer notes) = [-1, -2, -3, -4, -5, -6]
+    Transition sparsity (fewer notes) = [-1, -2, -3, -4, -5, -6]
 
 ### Son-73: Transition Sparsity - Fewer Notes (Chromatic Simple) ✓
 
 Tracks the degree to which the sparsity increases for chromatic simple sonority transitions that feature a reduction in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity increase transitions for which this increase is of size 1, i.e. where the transition results in exactly one note/interval fewer than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
-Transition sparsity (fewer notes) = [-1, -2, -3, -4, -5, -6]
+    Transition sparsity (fewer notes) = [-1, -2, -3, -4, -5, -6]
 
 ### Son-74: Transition Sparsity - Fewer Notes (Diatonic Compound) ✓
 
 Tracks the degree to which the sparsity increases for diatonic compound sonority transitions that feature a reduction in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity increase transitions for which this increase is of size 1, i.e. where the transition results in exactly one note/interval fewer than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
-Transition sparsity (fewer notes) = [-1, -2, -3, -4, -5, -6]
+    Transition sparsity (fewer notes) = [-1, -2, -3, -4, -5, -6]
 
 ### Son-75: Transition Sparsity - Fewer Notes (Diatonic Simple) ✓
 
 Tracks the degree to which the sparsity increases for diatonic simple sonority transitions that feature a reduction in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity increase transitions for which this increase is of size 1, i.e. where the transition results in exactly one note/interval fewer than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
-Transition sparsity (fewer notes) = [-1, -2, -3, -4, -5, -6]
+    Transition sparsity (fewer notes) = [-1, -2, -3, -4, -5, -6]
 
 ### Son-76: Transition Sparsity - More Notes (Chromatic Compound) ✓
 
 Tracks the degree to which the sparsity decreases for chromatic compound sonority transitions that feature an increase in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity decrease transitions for which this decrease is of size 1, i.e. where the transition results in exactly one note/interval more than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
-Transition sparsity (more notes) = [+1, +2, +3, +4, +5, +6]
+    Transition sparsity (more notes) = [+1, +2, +3, +4, +5, +6]
 
 ### Son-77: Transition Sparsity - More Notes (Chromatic Simple) ✓
 
 Tracks the degree to which the sparsity decreases for chromatic simple sonority transitions that feature an increase in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity decrease transitions for which this decrease is of size 1, i.e. where the transition results in exactly one note/interval more than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
-Transition sparsity (more notes) = [+1, +2, +3, +4, +5, +6]
+    Transition sparsity (more notes) = [+1, +2, +3, +4, +5, +6]
 
 ### Son-78: Transition Sparsity - More Notes (Diatonic Compound) ✓
 
 Tracks the degree to which the sparsity decreases for diatonic compound sonority transitions that feature an increase in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity decrease transitions for which this decrease is of size 1, i.e. where the transition results in exactly one note/interval more than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
-Transition sparsity (more notes) = [+1, +2, +3, +4, +5, +6]
+    Transition sparsity (more notes) = [+1, +2, +3, +4, +5, +6]
 
 ### Son-79: Transition Sparsity - More Notes (Diatonic Simple) ✓
 
 Tracks the degree to which the sparsity decreases for diatonic simple sonority transitions that feature an increase in number of notes/intervals. Returns an array with six elements, where the first element represents the percentage of sparsity decrease transitions for which this decrease is of size 1, i.e. where the transition results in exactly one note/interval more than before. The second element represents sparsity change of size 2, the third of size 3 and so on. Schematically:
 
-Transition sparsity (more notes) = [+1, +2, +3, +4, +5, +6]
+    Transition sparsity (more notes) = [+1, +2, +3, +4, +5, +6]
 
 ### Son-80: Transition Chromatic Consonance Change (Fourths Consonant) ✓
 
 Contains the percentage of chromatic sonority transitions that portray specific changes in consonance with fourths considered consonant. Returns an array with four elements. The first value contains the percentage of sonority changes that go from a consonant sonority to a consonant sonority. The second value contains the percentage of those that go from consonant to dissonant. The third goes drom dissonant to consonant and the fourth from dissonant to dissonant. Schematically:
 
-                                          [cons -> cons, cons -> diss]
-Transition chromatic consonance change =  [diss -> cons, diss -> diss]
+                                              [cons -> cons, cons -> diss]
+    Transition chromatic consonance change =  [diss -> cons, diss -> diss]
 
 ### Son-81: Transition Diatonic Consonance Change (Fourths Consonant) ✓
 
 Contains the percentage of diatonic sonority transitions that portray specific changes in consonance with fourths considered consonant. Returns an array with four elements. The first value contains the percentage of sonority changes that go from a consonant sonority to a consonant sonority. The second value contains the percentage of those that go from consonant to dissonant. The third goes drom dissonant to consonant and the fourth from dissonant to dissonant. Schematically:
 
-                                          [cons -> cons, cons -> diss]
-Transition chromatic consonance change =  [diss -> cons, diss -> diss]
+                                              [cons -> cons, cons -> diss]
+    Transition chromatic consonance change =  [diss -> cons, diss -> diss]
 
 ### Son-82: Transition Chromatic Consonance Change (Fourths Dissonant) ✓
 
 Contains the percentage of chromatic sonority transitions that portray specific changes in consonance with fourths considered dissonant. Returns an array with four elements. The first value contains the percentage of sonority changes that go from a consonant sonority to a consonant sonority. The second value contains the percentage of those that go from consonant to dissonant. The third goes drom dissonant to consonant and the fourth from dissonant to dissonant. Schematically:
 
-                                          [cons -> cons, cons -> diss]
-Transition chromatic consonance change =  [diss -> cons, diss -> diss]
+                                              [cons -> cons, cons -> diss]
+    Transition chromatic consonance change =  [diss -> cons, diss -> diss]
 
 ### Son-83: Transition Diatonic Consonance Change (Fourths Dissonant) ✓
 
 Contains the percentage of diatonic sonority transitions that portray specific changes in consonance with fourths considered dissonant. Returns an array with four elements. The first value contains the percentage of sonority changes that go from a consonant sonority to a consonant sonority. The second value contains the percentage of those that go from consonant to dissonant. The third goes drom dissonant to consonant and the fourth from dissonant to dissonant. Schematically:
 
-                                          [cons -> cons, cons -> diss]
-Transition chromatic consonance change =  [diss -> cons, diss -> diss]
+                                              [cons -> cons, cons -> diss]
+    Transition chromatic consonance change =  [diss -> cons, diss -> diss]
 
-### Son-84?: Transition Between Triad Types (Chromatic)
+### Son-84: Transition Chromatic Consonance Type Change (Fourths Consonant)
 
-### Son-85?: Transition Between Triad Types (Diatonic)
+Contains the percentage of chromatic sonority transitions that portray specific changes in consonance with fourths considered consonant. Returns an array with 25 elements. Distinguishes between types of consonances and tracks transitions to and from rests and unisons. The first five elements contain the percentage of sonority changes that go from a perfect consonant sonority to another perfect consonance, an imperfect consonance, a dissonance, a rest and a unison in that order. The next five (els. 5, 6, 7, 8 and 9) contain the percentage of those that go from an imperfect consonance to the same order of sonorities and so on. Schematically:
 
-### Son-86?: Transition Between Triad Inversions (Chromatic)
+                              [pcon -> pcon, pcon -> icon, pcon -> diss, pcon -> rest, pcon -> unis]
+                              [icon -> pcon, icon -> icon, icon -> diss, icon -> rest, icon -> unis]
+    Consonance type change =  [diss -> pcon, diss -> icon, diss -> diss, diss -> rest, diss -> unis]
+                              [rest -> pcon, rest -> icon, rest -> diss, rest -> rest, rest -> unis]
+                              [unis -> pcon, unis -> icon, unis -> diss, unis -> rest, unis -> unis]
 
-### Son-87?: Transition Between Triad Inversions (Diatonic)
+### Son-85: Transition Diatonic Consonance Change (Fourths Consonant)
 
-### Son-88?: Transition Between Tetrad Types (Chromatic)
+Contains the percentage of diatonic sonority transitions that portray specific changes in consonance with fourths considered consonant. Returns an array with 25 elements. Distinguishes between types of consonances and tracks transitions to and from rests and unisons. The first five elements contain the percentage of sonority changes that go from a perfect consonant sonority to another perfect consonance, an imperfect consonance, a dissonance, a rest and a unison in that order. The next five (els. 5, 6, 7, 8 and 9) contain the percentage of those that go from an imperfect consonance to the same order of sonorities and so on. Schematically:
 
-### Son-89?: Transition Between Tetrad Types (Diatonic)
+                              [pcon -> pcon, pcon -> icon, pcon -> diss, pcon -> rest, pcon -> unis]
+                              [icon -> pcon, icon -> icon, icon -> diss, icon -> rest, icon -> unis]
+    Consonance type change =  [diss -> pcon, diss -> icon, diss -> diss, diss -> rest, diss -> unis]
+                              [rest -> pcon, rest -> icon, rest -> diss, rest -> rest, rest -> unis]
+                              [unis -> pcon, unis -> icon, unis -> diss, unis -> rest, unis -> unis]
 
-### Son-90?: Transition Between Tetrad Inversions (Chromatic)
+### Son-86: Transition Chromatic Consonance Change (Fourths Dissonant)
 
-### Son-91?: Transition Between Tetrad Inversions (Diatonic)
+Contains the percentage of chromatic sonority transitions that portray specific changes in consonance with fourths considered dissonant. Returns an array with 25 elements. Distinguishes between types of consonances and tracks transitions to and from rests and unisons. The first five elements contain the percentage of sonority changes that go from a perfect consonant sonority to another perfect consonance, an imperfect consonance, a dissonance, a rest and a unison in that order. The next five (els. 5, 6, 7, 8 and 9) contain the percentage of those that go from an imperfect consonance to the same order of sonorities and so on. Schematically:
 
-### Son-92?: Transition Between Sonorities Containing Specific Intervals (Chromatic)
+                              [pcon -> pcon, pcon -> icon, pcon -> diss, pcon -> rest, pcon -> unis]
+                              [icon -> pcon, icon -> icon, icon -> diss, icon -> rest, icon -> unis]
+    Consonance type change =  [diss -> pcon, diss -> icon, diss -> diss, diss -> rest, diss -> unis]
+                              [rest -> pcon, rest -> icon, rest -> diss, rest -> rest, rest -> unis]
+                              [unis -> pcon, unis -> icon, unis -> diss, unis -> rest, unis -> unis]
 
-### Son-93?: Transition Between Sonorities Containing Specific Intervals (Diatonic)
+### Son-87: Transition Diatonic Consonance Change (Fourths Dissonant)
+
+Contains the percentage of diatonic sonority transitions that portray specific changes in consonance with fourths considered dissonant. Returns an array with 25 elements. Distinguishes between types of consonances and tracks transitions to and from rests and unisons. The first five elements contain the percentage of sonority changes that go from a perfect consonant sonority to another perfect consonance, an imperfect consonance, a dissonance, a rest and a unison in that order. The next five (els. 5, 6, 7, 8 and 9) contain the percentage of those that go from an imperfect consonance to the same order of sonorities and so on. Schematically:
+
+                              [pcon -> pcon, pcon -> icon, pcon -> diss, pcon -> rest, pcon -> unis]
+                              [icon -> pcon, icon -> icon, icon -> diss, icon -> rest, icon -> unis]
+    Consonance type change =  [diss -> pcon, diss -> icon, diss -> diss, diss -> rest, diss -> unis]
+                              [rest -> pcon, rest -> icon, rest -> diss, rest -> rest, rest -> unis]
+                              [unis -> pcon, unis -> icon, unis -> diss, unis -> rest, unis -> unis]
+
+### Son-88?: Transition Between Triad Types (Chromatic)
+
+### Son-89?: Transition Between Triad Inversions (Chromatic)
+
+### Son-90?: Transition Between Triad Inversions (Diatonic)
+
+### Son-91?: Transition Between Tetrad Types (Chromatic)
+
+### Son-92?: Transition Between Tetrad Inversions (Chromatic)
+
+### Son-93?: Transition Between Tetrad Inversions (Diatonic)
+
+### Son-94?: Transition Between Sonorities Containing Specific Intervals (Chromatic)
+
+### Son-95?: Transition Between Sonorities Containing Specific Intervals (Diatonic)
 
 ### Further ideas
 
-- Transitions between sonorities
 - Average duration per sonority type
 
 ## Cadence Features

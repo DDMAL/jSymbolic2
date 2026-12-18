@@ -774,7 +774,11 @@ public final class FeatureExtractorAccess
 			new TransitionChromaticConsonanceChangeWithFourthsConsonantFeature(),
 			new TransitionChromaticConsonanceChangeWithFourthsDissonantFeature(),
 			new TransitionDiatonicConsonanceChangeWithFourthsConsonantFeature(),
-			new TransitionDiatonicConsonanceChangeWithFourthsDissonantFeature()
+			new TransitionDiatonicConsonanceChangeWithFourthsDissonantFeature(),
+			new TransitionChromaticConsonanceTypeChangeWithFourthsConsonantFeature(),
+			new TransitionDiatonicConsonanceTypeChangeWithFourthsConsonantFeature(),
+			new TransitionChromaticConsonanceTypeChangeWithFourthsDissonantFeature(),
+			new TransitionDiatonicConsonanceTypeChangeWithFourthsDissonantFeature()
 
 		};
 
