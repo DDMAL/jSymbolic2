@@ -5,7 +5,7 @@ import ace.datatypes.FeatureDefinition;
 import java.util.Arrays;
 
 import jsymbolic2.featureutils.MIDIFeatureExtractor;
-import jsymbolic2.featureutils.VerticalSonorityContainer;
+import static jsymbolic2.featureutils.VerticalSonorityContainer.containsOnly;
 import jsymbolic2.processing.MIDIIntermediateRepresentations;
 
 /**
@@ -79,7 +79,7 @@ public class ImperfectConsonanceOnlyDiatonicFeature
             for (int i = 0; i<unique_sonorities.length; i++){
 
                 // Boolean that determines whether or not the current sonority contains only imperfect consonances
-				boolean count = VerticalSonorityContainer.containsOnly(unique_sonorities[i], new int[] {3, 6});
+				boolean count = containsOnly(unique_sonorities[i], new int[] {3, 6});
                 if (count) {
                     result[0] += sonority_prevalence[i];
                 }

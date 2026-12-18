@@ -5,7 +5,8 @@ import ace.datatypes.FeatureDefinition;
 import java.util.Arrays;
 
 import jsymbolic2.featureutils.MIDIFeatureExtractor;
-import jsymbolic2.featureutils.VerticalSonorityContainer;
+import static jsymbolic2.featureutils.VerticalSonorityContainer.containsAllOf;
+import static jsymbolic2.featureutils.VerticalSonorityContainer.containsOnly;
 import jsymbolic2.processing.MIDIIntermediateRepresentations;
 
 /**
@@ -82,8 +83,8 @@ public class TriadSecondInversionChromaticFeature
 
                 // Boolean that determines whether or not the current sonority is a minor triad in second inversion.
 				// Checks if it contains a perfect fourth and a major sixth. Octaves are allowed but not required.
-				boolean count_min = VerticalSonorityContainer.containsAllOf(unique_sonorities[i], new int[] {5, 9}) &&
-				VerticalSonorityContainer.containsOnly(unique_sonorities[i], new int[] {5, 9, 12});
+				boolean count_min = containsAllOf(unique_sonorities[i], new int[] {5, 9}) &&
+			 		containsOnly(unique_sonorities[i], new int[] {5, 9, 12});
 
                 // If it is a minor triad in first inversion, add it to the first element of result
                 if (count_min) {
@@ -91,8 +92,8 @@ public class TriadSecondInversionChromaticFeature
                 } else {
                 // Boolean that determines whether or not the current sonority is a major triad in second inversion.
 				// Checks if it contains a perfect fourth and a minor sixth. Octaves are allowed but not required.
-                boolean count_maj = VerticalSonorityContainer.containsAllOf(unique_sonorities[i], new int[] {5, 8}) &&
-				VerticalSonorityContainer.containsOnly(unique_sonorities[i], new int[] {5, 8, 12});
+                boolean count_maj = containsAllOf(unique_sonorities[i], new int[] {5, 8}) &&
+			 		containsOnly(unique_sonorities[i], new int[] {5, 8, 12});
 
 					// If it is a major triad in second inversion, add it to the second element of result
 					if (count_maj) {

@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import jsymbolic2.featureutils.MIDIFeatureExtractor;
-import jsymbolic2.featureutils.VerticalSonorityContainer;
+import static jsymbolic2.featureutils.VerticalSonorityContainer.containsAnyOf;
 import jsymbolic2.processing.MIDIIntermediateRepresentations;
 import mckay.utilities.staticlibraries.MathAndStatsMethods;
 
@@ -84,17 +84,20 @@ public class TransitionDiatonicConsonanceChangeWithFourthsConsonantFeature
 			HashMap<int[][], Integer> trans_map = sequence_info.sonority_transition_histogram_diatonic_simple;
 
 			for (Map.Entry<int[][], Integer> transition : trans_map.entrySet()) {
+				// Get number of notes in both sonorities of transition
+				int size_before = (int) Arrays.stream(transition.getKey()[0]).filter(num -> num != -1).count();
+				int size_after = (int) Arrays.stream(transition.getKey()[1]).filter(num -> num != -1).count();
+
+				// Only count sonorities that contain at least 2 notes.
+				if(size_before < 2 || size_after < 2) continue;
 
 				int[] diss_intervals = new int[] {2, 7};
 
 				// Whas the sonority before the translation dissonant?
-				boolean diss_before = VerticalSonorityContainer.containsAnyOf(
-					Arrays.copyOfRange(transition.getKey()[0], 1, 5), // sonority before
+				boolean diss_before = containsAnyOf(Arrays.copyOfRange(transition.getKey()[0], 1, 5), 
 					diss_intervals);
-
 				// Whas the sonority after the translation dissonant?
-				boolean diss_after = VerticalSonorityContainer.containsAnyOf(
-					Arrays.copyOfRange(transition.getKey()[1], 1, 5), // sonority after
+				boolean diss_after = containsAnyOf(Arrays.copyOfRange(transition.getKey()[1], 1, 5), 
 					diss_intervals);
 
 				if (!diss_before && !diss_after) result[0] += transition.getValue();

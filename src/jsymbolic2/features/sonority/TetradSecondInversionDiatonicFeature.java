@@ -5,7 +5,8 @@ import ace.datatypes.FeatureDefinition;
 import java.util.Arrays;
 
 import jsymbolic2.featureutils.MIDIFeatureExtractor;
-import jsymbolic2.featureutils.VerticalSonorityContainer;
+import static jsymbolic2.featureutils.VerticalSonorityContainer.containsAllOf;
+import static jsymbolic2.featureutils.VerticalSonorityContainer.containsOnly;
 import jsymbolic2.processing.MIDIIntermediateRepresentations;
 
 /**
@@ -79,8 +80,8 @@ public class TetradSecondInversionDiatonicFeature
 
                 // Boolean that determines whether or not the current sonority is a Tetrad in second inversion.
 				// Checks if it contains a fourth and a sixth. Octaves are allowed but not required.
-				boolean count = VerticalSonorityContainer.containsAllOf(unique_sonorities[i], new int[] {3, 4, 6}) &&
-				VerticalSonorityContainer.containsOnly(unique_sonorities[i], new int[] {3, 4, 6, 8});
+				boolean count = containsAllOf(unique_sonorities[i], new int[] {3, 4, 6}) &&
+			 		containsOnly(unique_sonorities[i], new int[] {3, 4, 6, 8});
 
                 if (count) {
                     result[0] += sonority_prevalence[i];

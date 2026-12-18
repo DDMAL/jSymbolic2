@@ -5,7 +5,7 @@ import ace.datatypes.FeatureDefinition;
 import java.util.Arrays;
 
 import jsymbolic2.featureutils.MIDIFeatureExtractor;
-import jsymbolic2.featureutils.VerticalSonorityContainer;
+import static jsymbolic2.featureutils.VerticalSonorityContainer.containsAnyOf;
 import jsymbolic2.processing.MIDIIntermediateRepresentations;
 
 /**
@@ -79,7 +79,7 @@ public class DissonantChromaticSonoritiesFourthsIncludedFeature
             for (int i = 0; i<unique_sonorities.length; i++){
 
                 // Boolean that determines whether or not the current sonority contains a dissonance
-				boolean count = VerticalSonorityContainer.containsAnyOf(unique_sonorities[i], new int[] {1, 2, 5, 6, 10, 11});
+				boolean count = containsAnyOf(unique_sonorities[i], new int[] {1, 2, 5, 6, 10, 11});
                 if (count) {
                     result[0] += sonority_prevalence[i];
                 }

@@ -6,7 +6,8 @@ import java.util.Arrays;
 import java.util.stream.IntStream;
 
 import jsymbolic2.featureutils.MIDIFeatureExtractor;
-import jsymbolic2.featureutils.VerticalSonorityContainer;
+import static jsymbolic2.featureutils.VerticalSonorityContainer.containsAllOf;
+import static jsymbolic2.featureutils.VerticalSonorityContainer.containsOnly;
 import jsymbolic2.processing.MIDIIntermediateRepresentations;
 
 /**
@@ -85,10 +86,11 @@ public class TriadInversionsByLowestNoteChromaticFeature
                         for (int j = 0; j<inversion_key.length; j++){
                             // Get all inversions
                             int[] required_intervals = inversion_key[j];
-                            boolean count = VerticalSonorityContainer.containsAllOf(sons[lowest_note][i],
+                            boolean count = containsAllOf(sons[lowest_note][i],
                                                 required_intervals) &&
-                                            VerticalSonorityContainer.containsOnly(sons[lowest_note][i],
-                                                IntStream.concat(Arrays.stream(required_intervals), IntStream.of(12)).toArray());
+                                            containsOnly(sons[lowest_note][i],
+                                                IntStream.concat(Arrays.stream(required_intervals),
+												IntStream.of(12)).toArray());
                             if (count) {
                                 result[lowest_note*12 + (j/2) * 3 + j % 2] += hists[lowest_note][i];
                             }
