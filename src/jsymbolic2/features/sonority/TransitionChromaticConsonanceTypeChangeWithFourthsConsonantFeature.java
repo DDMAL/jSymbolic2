@@ -137,13 +137,7 @@ public class TransitionChromaticConsonanceTypeChangeWithFourthsConsonantFeature
 			}
 
 			// normalize over the entire matrix
-			// result = MathAndStatsMethods.normalize(result);
-
-			// normalize over individual rows
-			for (int i = 0; i < result.length; i+= 5) {
-				double[] normalized_row = MathAndStatsMethods.normalize(Arrays.copyOfRange(result, i, i+5));
-				System.arraycopy(normalized_row, 0, result, i, 5);
-			}
+			result = MathAndStatsMethods.normalize(result);
 		}
 		return result;
 	}

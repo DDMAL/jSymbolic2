@@ -6,10 +6,9 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.IntStream;
 
 import mckay.utilities.staticlibraries.MathAndStatsMethods;
 
@@ -44,6 +43,44 @@ public class VerticalSonorityContainer {
 	 */
 	public final int NUMBER_OF_SIMPLE_DIATONIC_SONORITIES;
 
+    public enum triad_type {
+            minor,
+            major,
+            none
+        }
+
+    public enum triad_inversion {
+            root,
+            first,
+            second,
+            no_triad
+        }
+
+    
+    public record TriadData(triad_type type, triad_inversion inversion) {}
+
+    public enum tetrad_type {
+            dominant_seventh,
+            minor_seventh,
+            half_diminished_seventh,
+            major_seventh,
+            minor_major_seventh,
+            augmented_major_seventh,
+            diminished_seventh,
+            none
+        }
+
+    public enum tetrad_inversion {
+            root,
+            first,
+            second,
+            third,
+            diminished_seventh, // inversions of diminished sevenths are not enharmonically distinct
+            no_tetrad
+        }
+
+    
+    public record TetradData(tetrad_type type, tetrad_inversion inversion) {}
 	
 	/* PRIVATE FIELDS ***************************************************************************************/
 
@@ -763,5 +800,151 @@ public class VerticalSonorityContainer {
 
         // If loop is exited because all intervals were allowed, return true
         return true;
+    }
+
+
+    /******** Functions required for triad features ********/
+
+    public static boolean isTriad(int[] sonority, boolean is_chromatic) {   
+        return getTriadData(sonority, is_chromatic).inversion != triad_inversion.no_triad;
+    }
+
+    public static triad_type getTriadType(int[] sonority, boolean is_chromatic) {
+        return getTriadData(sonority, is_chromatic).type;
+    }
+
+    public static triad_inversion getTriadInversion(int[] sonority, boolean is_chromatic) {
+        return getTriadData(sonority, is_chromatic).inversion;
+    }
+
+    public static TriadData getTriadData(int[] sonority, boolean is_chromatic) {
+        if (is_chromatic) {
+            // root position minor
+            if (containsAllOf(sonority, new int[]{3, 7}) &&
+                containsOnly(sonority, new int[]{3, 7, 12}))
+                return new TriadData(triad_type.minor, triad_inversion.root);
+            // root position major
+            else if (containsAllOf(sonority, new int[]{4, 7}) &&
+                containsOnly(sonority, new int[]{4, 7, 12}))
+                return new TriadData(triad_type.major, triad_inversion.root);
+            // first inversion minor
+            else if (containsAllOf(sonority, new int[]{4, 9}) &&
+                containsOnly(sonority, new int[]{4, 9, 12}))
+                return new TriadData(triad_type.minor, triad_inversion.first);
+            // first inversion major
+            else if (containsAllOf(sonority, new int[]{3, 8}) &&
+                containsOnly(sonority, new int[]{3, 8, 12}))
+                return new TriadData(triad_type.major, triad_inversion.first);
+            // second inversion minor
+            else if (containsAllOf(sonority, new int[]{5, 9}) &&
+                containsOnly(sonority, new int[]{5, 9, 12}))
+                return new TriadData(triad_type.minor, triad_inversion.second);
+            // second inversion major
+            else if (containsAllOf(sonority, new int[]{5, 8}) &&
+                containsOnly(sonority, new int[]{5, 8, 12})) 
+                return new TriadData(triad_type.major, triad_inversion.second);
+            else return new TriadData(triad_type.none, triad_inversion.no_triad);
+        }
+        else { // diatonic
+            // root position
+            if (containsAllOf(sonority, new int[]{3, 5}) &&
+                containsOnly(sonority, new int[]{3, 5, 8}))
+                return new TriadData(triad_type.none, triad_inversion.root);
+            // first inversion
+            else if (containsAllOf(sonority, new int[]{3, 6}) &&
+                containsOnly(sonority, new int[]{3, 6, 8}))
+                return new TriadData(triad_type.none, triad_inversion.first);
+            // second inversion
+            else if (containsAllOf(sonority, new int[]{4, 6}) &&
+                containsOnly(sonority, new int[]{4, 6, 8}))
+                return new TriadData(triad_type.none, triad_inversion.second);
+            else return new TriadData(triad_type.none, triad_inversion.no_triad);
+        }
+    }
+
+
+    /******** Functions required for tetrad features ********/
+
+    public static boolean isTetrad(int[] sonority, boolean is_chromatic) {   
+        return getTetradData(sonority, is_chromatic).inversion != tetrad_inversion.no_tetrad;
+    }
+
+    public static tetrad_type getTetradType(int[] sonority, boolean is_chromatic) {
+        return getTetradData(sonority, is_chromatic).type;
+    }
+
+    public static tetrad_inversion getTetradInversion(int[] sonority, boolean is_chromatic) {
+        return getTetradData(sonority, is_chromatic).inversion;
+    }
+
+    public static TetradData getTetradData(int[] sonority, boolean is_chromatic) {
+        if (is_chromatic) {
+            int[][] chromatic_tetrad_intervals = {
+                // === root position ===
+                {4, 7, 10}, // Dominanth seventh
+                {3, 7, 10}, // Minor seventh
+                {3, 6, 10}, // Half-diminished seventh
+                {4, 7, 11}, // Major seventh
+                {3, 7, 11}, // Minor-major seventh
+                {4, 8, 11}, // Augmented major seventh
+
+                // === first inversion ===
+                {3, 6, 8},  // Dominanth seventh
+                {4, 7, 9},  // Minor seventh
+                {3, 7, 9},  // Half-diminished seventh
+                {3, 7, 8},  // Major seventh
+                {4, 8, 9},  // Minor-major seventh
+                {4, 7, 8},  // Augmented major seventh
+
+                // === second inversion ===
+                {3, 5, 9},  // Dominanth seventh
+                {3, 5, 8},  // Minor seventh
+                {4, 6, 9},  // Half-diminished seventh
+                {4, 5, 9},  // Major seventh
+                {4, 5, 8},  // Minor-major seventh
+                {3, 4, 8},  // Augmented major seventh
+
+                // === third inversion ===
+                {2, 6, 9},  // Dominanth seventh
+                {2, 5, 9},  // Minor seventh
+                {2, 5, 8},  // Half-diminished seventh
+                {1, 5, 8},  // Major seventh
+                {1, 4, 8},  // Minor-major seventh
+                {1, 5, 9}   // Augmented major seventh
+            };
+
+            // Diminished Seventh treated separately due to its inversion not being enharmonically distinct
+            if (containsAllOf(sonority, new int[]{3, 6, 9}) &&
+                containsOnly(sonority, new int[]{3, 6, 9, 12}))
+                return new TetradData(tetrad_type.diminished_seventh, tetrad_inversion.diminished_seventh);
+            else {
+                for (int i = 0; i < chromatic_tetrad_intervals.length; i++) {
+                    if (containsAllOf(sonority, chromatic_tetrad_intervals[i]) && 
+                        containsOnly(sonority, IntStream.concat(Arrays.stream(chromatic_tetrad_intervals[i]),
+                                                IntStream.of(12)).toArray()))
+                        return new TetradData(tetrad_type.values()[i % 6],
+                            tetrad_inversion.values()[i / 6]);
+                }
+            }
+            return new TetradData(tetrad_type.none, tetrad_inversion.no_tetrad);
+        }
+        else { // diatonic
+
+            int[][] diatonic_tetrad_intervals = {
+                {3, 5, 7}, // root position
+                {3, 5, 6}, // first inversion
+                {3, 4, 6}, // second inversion
+                {2, 4, 6}  // third inversion
+            };
+
+
+            for (int i = 0; i < diatonic_tetrad_intervals.length; i++) {
+                if (containsAllOf(sonority, diatonic_tetrad_intervals[i]) && 
+                    containsOnly(sonority, IntStream.concat(Arrays.stream(diatonic_tetrad_intervals[i]),
+                                            IntStream.of(8)).toArray()))
+                    return new TetradData(tetrad_type.none, tetrad_inversion.values()[i]);
+            }
+            return new TetradData(tetrad_type.none, tetrad_inversion.no_tetrad);
+        }
     }
 }

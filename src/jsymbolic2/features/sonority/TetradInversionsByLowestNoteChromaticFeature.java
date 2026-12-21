@@ -70,39 +70,39 @@ public class TetradInversionsByLowestNoteChromaticFeature
             double[][] hists = sequence_info.vertical_sonority_histogram_by_lowest_note_chromatic_simple;
 
             // Define which intervals to search in which order
-            int[][] inversion_key = new int[24][];
-            // root position
-            inversion_key[0] = new int[]{4, 7, 10}; // Dominanth seventh
-            inversion_key[1] = new int[]{3, 7, 10}; // Minor seventh
-            inversion_key[2] = new int[]{3, 6, 10}; // Half-diminished seventh
-            inversion_key[3] = new int[]{4, 7, 11}; // Major seventh
-                // Diminished Seventh not included as inversions are not distinguishable from midi pitch information
-            inversion_key[4] = new int[]{3, 7, 11}; // Minor-major seventh
-            inversion_key[5] = new int[]{4, 8, 11}; // Augmented major seventh
-            // first inversion
-            inversion_key[6] = new int[]{3, 6, 8};  // Dominanth seventh
-            inversion_key[7] = new int[]{4, 7, 9};  // Minor seventh
-            inversion_key[8] = new int[]{3, 7, 9};  // Half-diminished seventh
-            inversion_key[9] = new int[]{3, 7, 8}; // Major seventh
-                // Diminished Seventh not included as inversions are not distinguishable from midi pitch information
-            inversion_key[10] = new int[]{4, 8, 9}; // Minor-major seventh
-            inversion_key[11] = new int[]{4, 7, 8}; // Augmented major seventh
-            // second inversion
-            inversion_key[12] = new int[]{3, 5, 9}; // Dominanth seventh
-            inversion_key[13] = new int[]{3, 5, 8}; // Minor seventh
-            inversion_key[14] = new int[]{4, 6, 9}; // Half-diminished seventh
-            inversion_key[15] = new int[]{4, 5, 9}; // Major seventh
-                // Diminished Seventh not included as inversions are not distinguishable from midi pitch information
-            inversion_key[16] = new int[]{4, 5, 8}; // Minor-major seventh
-            inversion_key[17] = new int[]{3, 4, 8}; // Augmented major seventh
-            // third inversion
-            inversion_key[18] = new int[]{2, 6, 9}; // Dominanth seventh
-            inversion_key[19] = new int[]{2, 5, 9}; // Minor seventh
-            inversion_key[20] = new int[]{2, 5, 8}; // Half-diminished seventh
-            inversion_key[21] = new int[]{1, 5, 8}; // Major seventh
-                // Diminished Seventh not included as inversions are not distinguishable from midi pitch information
-            inversion_key[22] = new int[]{1, 4, 8}; // Minor-major seventh
-            inversion_key[23] = new int[]{1, 5, 9}; // Augmented major seventh
+            int[][] inversion_key = {
+                // === root position ===
+                {4, 7, 10}, // Dominanth seventh
+                {3, 7, 10}, // Minor seventh
+                {3, 6, 10}, // Half-diminished seventh
+                {4, 7, 11}, // Major seventh
+                {3, 7, 11}, // Minor-major seventh
+                {4, 8, 11}, // Augmented major seventh
+
+                // === first inversion ===
+                {3, 6, 8},  // Dominanth seventh
+                {4, 7, 9},  // Minor seventh
+                {3, 7, 9},  // Half-diminished seventh
+                {3, 7, 8},  // Major seventh
+                {4, 8, 9},  // Minor-major seventh
+                {4, 7, 8},  // Augmented major seventh
+
+                // === second inversion ===
+                {3, 5, 9},  // Dominanth seventh
+                {3, 5, 8},  // Minor seventh
+                {4, 6, 9},  // Half-diminished seventh
+                {4, 5, 9},  // Major seventh
+                {4, 5, 8},  // Minor-major seventh
+                {3, 4, 8},  // Augmented major seventh
+                
+                // === third inversion ===
+                {2, 6, 9},  // Dominanth seventh
+                {2, 5, 9},  // Minor seventh
+                {2, 5, 8},  // Half-diminished seventh
+                {1, 5, 8},  // Major seventh
+                {1, 4, 8},  // Minor-major seventh
+                {1, 5, 9}   // Augmented major seventh
+            };
 
             // Iterate through lowest note pitch classes
             for (int lowest_note = 0; lowest_note < sons.length; lowest_note++){

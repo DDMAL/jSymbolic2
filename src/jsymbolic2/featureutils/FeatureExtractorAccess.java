@@ -778,7 +778,19 @@ public final class FeatureExtractorAccess
 			new TransitionChromaticConsonanceTypeChangeWithFourthsConsonantFeature(),
 			new TransitionDiatonicConsonanceTypeChangeWithFourthsConsonantFeature(),
 			new TransitionChromaticConsonanceTypeChangeWithFourthsDissonantFeature(),
-			new TransitionDiatonicConsonanceTypeChangeWithFourthsDissonantFeature()
+			new TransitionDiatonicConsonanceTypeChangeWithFourthsDissonantFeature(),
+			new TransitionsBetweenChromaticTriadsFeature(),
+			new TransitionsBetweenDiatonicTriadsFeature(),
+			new TransitionsBetweenChromaticTriadTypesFeature(),
+			new TransitionsBetweenDiatonicTriadTypesFeature(),
+			new TransitionsBetweenChromaticTriadInversionFeature(),
+			new TransitionsBetweenDiatonicTriadInversionFeature(),
+			new TransitionsBetweenChromaticTetradsFeature(),
+			new TransitionsBetweenDiatonicTetradsFeature(),
+			new TransitionsBetweenChromaticTetradTypesFeature(),
+			new TransitionsBetweenDiatonicTetradTypesFeature(),
+			new TransitionsBetweenChromaticTetradInversionFeature(),
+			new TransitionsBetweenDiatonicTetradInversionFeature()	
 
 		};
 
