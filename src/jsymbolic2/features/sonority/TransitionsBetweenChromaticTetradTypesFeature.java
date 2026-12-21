@@ -140,10 +140,8 @@ public class TransitionsBetweenChromaticTetradTypesFeature
 						type_after = 2;
 					else if (cons_tetrad_type == tetrad_type.major_seventh)
 						type_after = 3;
-					else if (cons_tetrad_type == tetrad_type.minor_major_seventh){
-						System.out.println(Arrays.toString(son_after));
+					else if (cons_tetrad_type == tetrad_type.minor_major_seventh)
 						type_after = 4;
-					}
 					else if (cons_tetrad_type == tetrad_type.augmented_major_seventh)
 						type_after = 5;
 					else if (cons_tetrad_type == tetrad_type.diminished_seventh)

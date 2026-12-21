@@ -790,7 +790,9 @@ public final class FeatureExtractorAccess
 			new TransitionsBetweenChromaticTetradTypesFeature(),
 			new TransitionsBetweenDiatonicTetradTypesFeature(),
 			new TransitionsBetweenChromaticTetradInversionFeature(),
-			new TransitionsBetweenDiatonicTetradInversionFeature()	
+			new TransitionsBetweenDiatonicTetradInversionFeature(),
+			new TransitionsWithSpecificChromaticIntevalsFeature(),
+			new TransitionsWithSpecificDiatonicIntevalsFeature()
 
 		};
 

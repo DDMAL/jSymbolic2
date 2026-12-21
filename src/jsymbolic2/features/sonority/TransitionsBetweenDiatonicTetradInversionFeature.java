@@ -148,11 +148,11 @@ public class TransitionsBetweenDiatonicTetradInversionFeature
 			result = MathAndStatsMethods.normalize(result);
 
 			// for debugging
-			System.out.println("Transitions between diatonic tetrad inversion:");
-			for (int i = 0; i < 49; i += 7)
-				System.out.println(Arrays.stream(result, i, i + 7)
-					.mapToObj(v -> "%.4f".formatted(v))
-					.collect(Collectors.joining(" ")));
+			// System.out.println("Transitions between diatonic tetrad inversion:");
+			// for (int i = 0; i < 49; i += 7)
+			// 	System.out.println(Arrays.stream(result, i, i + 7)
+			// 		.mapToObj(v -> "%.4f".formatted(v))
+			// 		.collect(Collectors.joining(" ")));
 
 		}
 		return result;
