@@ -24,7 +24,7 @@ public class UniqueDiatonicSimpleSonorityTransitionsFeature
 	public UniqueDiatonicSimpleSonorityTransitionsFeature()
 	{
 		String name = "Unique Diatonic Sonority Transitions (Simple)";
-		String code = "Son-67";
+		String code = "Son-68";
 		String description = "The number of unique diatonic simple sonority transitions.";
 		boolean is_sequential = true;
 		int dimensions = 1;

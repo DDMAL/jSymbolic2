@@ -36,7 +36,7 @@ public class TransitionSparsityChangeChromaticSimpleFeature
 	 */
 	public TransitionSparsityChangeChromaticSimpleFeature() {
 		String name = "Transition Sparsity Change (Chromatic Simple)";
-		String code = "Son-69";
+		String code = "Son-70";
 		String description = "Transition sparsity change = [fewer notes, constant, more notes]";
 		boolean is_sequential = true;
 		int dimensions = 3;

@@ -35,7 +35,7 @@ public class TransitionSparsityMoreNotesDiatonicSimpleFeature
 	 */
 	public TransitionSparsityMoreNotesDiatonicSimpleFeature() {
 		String name = "Transition Sparsity - More Notes (Diatonic Simple)";
-		String code = "Son-79";
+		String code = "Son-80";
 		String description = "Tracks the degree to which the sparsity decreases for diatonic simple sonority transitions that feature an increase in number of notes/intervals.";
 		boolean is_sequential = true;
 		int dimensions = 6;

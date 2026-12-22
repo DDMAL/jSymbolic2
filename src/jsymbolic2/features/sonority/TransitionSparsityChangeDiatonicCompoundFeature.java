@@ -36,7 +36,7 @@ public class TransitionSparsityChangeDiatonicCompoundFeature
 	 */
 	public TransitionSparsityChangeDiatonicCompoundFeature() {
 		String name = "Transition Sparsity Change (Diatonic Compound)";
-		String code = "Son-70";
+		String code = "Son-71";
 		String description = "Transition sparsity change = [fewer notes, constant, more notes]";
 		boolean is_sequential = true;
 		int dimensions = 3;

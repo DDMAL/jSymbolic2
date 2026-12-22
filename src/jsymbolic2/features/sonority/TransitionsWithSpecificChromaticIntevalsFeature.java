@@ -28,7 +28,7 @@ public class TransitionsWithSpecificChromaticIntevalsFeature
 	 */
 	public TransitionsWithSpecificChromaticIntevalsFeature() {
 		String name = "Transition Between Sonorities Containing Specific Intervals (Chromatic)";
-		String code = "Son-100";
+		String code = "Son-101";
 		String description = "";
 		boolean is_sequential = true;
 		int dimensions = 144;

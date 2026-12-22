@@ -65,7 +65,7 @@ public class TransitionsBetweenChromaticTriadInversionFeature
 	 */
 	public TransitionsBetweenChromaticTriadInversionFeature() {
 		String name = "Transitions Between Triad Inversions (Chromatic)";
-		String code = "Son-92";
+		String code = "Son-93";
 		String description = "Contains the percentage of chromatic sonority transitions that portray specific changes between triad types and inversions.";
 		boolean is_sequential = true;
 		int dimensions = 81;

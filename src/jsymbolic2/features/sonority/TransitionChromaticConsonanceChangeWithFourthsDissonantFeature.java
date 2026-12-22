@@ -37,7 +37,7 @@ public class TransitionChromaticConsonanceChangeWithFourthsDissonantFeature
 	 */
 	public TransitionChromaticConsonanceChangeWithFourthsDissonantFeature() {
 		String name = "Transition Chromatic Consonance Change (Fourths Dissonant)";
-		String code = "Son-81";
+		String code = "Son-82";
 		String description = "Contains the percentage of chromatic sonority transitions that portray specific changes in consonance with fourths considered dissonant. Returns an array with four elements.";
 		boolean is_sequential = true;
 		int dimensions = 4;

@@ -43,7 +43,7 @@ public class TransitionDiatonicConsonanceTypeChangeWithFourthsConsonantFeature
 	 */
 	public TransitionDiatonicConsonanceTypeChangeWithFourthsConsonantFeature() {
 		String name = "Transition Diatonic Consonance Type Change (Fourths Consonant)";
-		String code = "Son-85";
+		String code = "Son-86";
 		String description = "Contains the percentage of diatonic sonority transitions that portray specific changes in consonance with fourths considered consonant. Returns an array with 25 elements. Distinguishes between types of consonances and tracks transitions to and from rests and unisons.";
 		boolean is_sequential = true;
 		int dimensions = 25;

@@ -33,7 +33,7 @@ public class TransitionsBetweenDiatonicTetradInversionFeature
 	 */
 	public TransitionsBetweenDiatonicTetradInversionFeature() {
 		String name = "Transitions Between Tetrad Inversions (Diatonic)";
-		String code = "Son-99";
+		String code = "Son-100";
 		String description = "";
 		boolean is_sequential = true;
 		int dimensions = 49;

@@ -24,7 +24,7 @@ public class UniqueChromaticCompoundSonorityTransitionsFeature
 	public UniqueChromaticCompoundSonorityTransitionsFeature()
 	{
 		String name = "Unique Chromatic Sonority Transitions (Compound)";
-		String code = "Son-64";
+		String code = "Son-65";
 		String description = "The number of unique chromatic compound sonority transitions.";
 		boolean is_sequential = true;
 		int dimensions = 1;

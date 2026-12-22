@@ -37,7 +37,7 @@ public class TransitionsBetweenChromaticTriadsFeature
 	 */
 	public TransitionsBetweenChromaticTriadsFeature() {
 		String name = "Transitions Between Triads (Chromatic)";
-		String code = "Son-88";
+		String code = "Son-89";
 		String description = "Contains the percentage of chromatic sonority transitions that portray transitions to and from chromatic triads.";
 		boolean is_sequential = true;
 		int dimensions = 4;

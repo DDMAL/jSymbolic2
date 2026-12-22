@@ -35,7 +35,7 @@ public class TransitionSparsityMoreNotesChromaticSimpleFeature
 	 */
 	public TransitionSparsityMoreNotesChromaticSimpleFeature() {
 		String name = "Transition Sparsity - More Notes (Chromatic Simple)";
-		String code = "Son-77";
+		String code = "Son-78";
 		String description = "Tracks the degree to which the sparsity decreases for chromatic simple sonority transitions that feature an increase in number of notes/intervals.";
 		boolean is_sequential = true;
 		int dimensions = 6;

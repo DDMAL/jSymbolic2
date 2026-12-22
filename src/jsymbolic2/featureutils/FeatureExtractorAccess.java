@@ -754,6 +754,7 @@ public final class FeatureExtractorAccess
 			new TriadInversionsByLowestNoteChromaticFeature(),
 			new TriadInversionsByLowestNoteDiatonicFeature(),
 			new TetradInversionsByLowestNoteChromaticFeature(),
+			new TetradDiminishedSeventhsByLowestNoteFeature(),
 			new TetradInversionsByLowestNoteDiatonicFeature(),
 			new UniqueChromaticCompoundSonorityTransitionsFeature(),
 			new UniqueChromaticSimpleSonorityTransitionsFeature(),

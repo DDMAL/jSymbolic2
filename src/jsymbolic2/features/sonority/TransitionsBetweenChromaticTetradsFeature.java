@@ -29,7 +29,7 @@ public class TransitionsBetweenChromaticTetradsFeature
 	 */
 	public TransitionsBetweenChromaticTetradsFeature() {
 		String name = "Transitions Between Tetrads (Chromatic)";
-		String code = "Son-94";
+		String code = "Son-95";
 		String description = "";
 		boolean is_sequential = true;
 		int dimensions = 4;

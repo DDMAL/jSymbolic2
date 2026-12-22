@@ -28,7 +28,7 @@ public class TransitionsWithSpecificDiatonicIntevalsFeature
 	 */
 	public TransitionsWithSpecificDiatonicIntevalsFeature() {
 		String name = "Transition Between Sonorities Containing Specific Intervals (Diatonic)";
-		String code = "Son-101";
+		String code = "Son-102";
 		String description = "";
 		boolean is_sequential = true;
 		int dimensions = 49;

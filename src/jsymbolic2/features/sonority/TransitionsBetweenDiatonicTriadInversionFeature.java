@@ -55,7 +55,7 @@ public class TransitionsBetweenDiatonicTriadInversionFeature
 	 */
 	public TransitionsBetweenDiatonicTriadInversionFeature() {
 		String name = "Transitions Between Triad Inversions (Diatonic)";
-		String code = "Son-93";
+		String code = "Son-94";
 		String description = "Contains the percentage of diatonic sonority transitions that portray specific changes between triad types and inversions.";
 		boolean is_sequential = true;
 		int dimensions = 36;
